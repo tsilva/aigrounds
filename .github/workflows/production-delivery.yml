@@ -52,9 +52,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-delivery.yml@c262be7b75fe4654c170eb5e13240808a70b9936
-    with:
-      sync_only: true
+    uses: tsilva/.github/.github/workflows/production-runtime-sync.yml@main
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
@@ -86,7 +84,8 @@ jobs:
           claims=json.loads(base64.urlsafe_b64decode(jwt.split('.')[1]+'==='))
           assert claims['workflow_ref']=='tsilva/aigrounds/.github/workflows/production-delivery.yml@refs/heads/main'
           assert claims['repository_id']=='1176162073' and claims['environment']=='Production'
-          assert claims.get('job_workflow_ref') != 'tsilva/.github/.github/workflows/production-delivery.yml@c262be7b75fe4654c170eb5e13240808a70b9936'
+          job_workflow_path = claims.get('job_workflow_ref', '').partition('@')[0]
+          assert job_workflow_path != 'tsilva/.github/.github/workflows/production-delivery.yml'
           r=urllib.request.Request('https://app.infisical.com/api/v1/auth/oidc-auth/login',data=json.dumps({'identityId':'672c01c3-c025-40f9-b89b-5abcc03e8261','jwt':jwt}).encode(),headers={'Content-Type':'application/json'},method='POST')
           try:
            with urllib.request.urlopen(r,timeout=20) as resp:resp.read()
@@ -108,13 +107,12 @@ jobs:
         github.event.workflow_run.path == '.github/workflows/ci.yml' &&
         github.event.workflow_run.repository.id == github.repository_id &&
         github.event.workflow_run.head_repository.id == github.repository_id))
-    uses: tsilva/.github/.github/workflows/vercel-prebuilt.yml@22bb600ee7e3b22d238b284c132a3ad64a968719
+    uses: tsilva/.github/.github/workflows/production-sentry-prebuilt.yml@main
     with:
       project_id: prj_Ktcv99ngBNGKzh3hFdM1XbzEl1PS
       project_name: aigrounds
       production_domains: '["aigrounds.tsilva.eu"]'
       public_environment: '["NEXT_PUBLIC_GA_MEASUREMENT_ID","NEXT_PUBLIC_SENTRY_DSN","SENTRY_ORG","SENTRY_PROJECT"]'
-      source_maps: true
       promote: ${{ !inputs.stage_prebuilt }}
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

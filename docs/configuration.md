@@ -14,17 +14,16 @@ OPENROUTER_SITE_URL=https://aigrounds.tsilva.eu
 OPENROUTER_APP_NAME=AI Grounds
 ```
 
-Sentry error monitoring is wired through `@sentry/nextjs`. Configure the runtime DSN and source map upload token:
+Sentry error monitoring is wired through `@sentry/nextjs`. Configure the runtime DSN:
 
 ```dotenv
 SENTRY_DSN=...
 NEXT_PUBLIC_SENTRY_DSN=...
 SENTRY_ORG=tsilva
 SENTRY_PROJECT=aigrounds
-SENTRY_AUTH_TOKEN=...
 ```
 
-Use the same Sentry project DSN for `SENTRY_DSN` and `NEXT_PUBLIC_SENTRY_DSN`. Set `SENTRY_DSN` for server and edge errors, `NEXT_PUBLIC_SENTRY_DSN` for browser errors, and `SENTRY_AUTH_TOKEN` in the hosted Vercel build environment so production source maps can be uploaded. Do not commit real values.
+Use the same Sentry project DSN for `SENTRY_DSN` and `NEXT_PUBLIC_SENTRY_DSN`. Set `SENTRY_DSN` for server and edge errors, `NEXT_PUBLIC_SENTRY_DSN` for browser errors,. The [Production delivery workflow](production-delivery.md) handles source-map uploads using the central Sentry credential.
 
 ## Analytics
 

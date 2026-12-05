@@ -26,7 +26,7 @@ for (const expected of [
   "brace-expansion@5.0.12:",
   "fast-uri@3.1.9:",
   "glob@14.0.6:",
-  "minimatch@11.0.8:",
+  "minimatch@11.0.10:",
   "js-yaml@4.3.2:",
   "nanoid@3.3.19:",
   "postcss@8.5.23:",

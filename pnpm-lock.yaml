@@ -9,8 +9,8 @@ overrides:
   '@sentry/bundler-plugins@10.76.2>glob': 14.0.6
   '@sentry/bundler-plugins@11>glob': 14.0.6
   glob@14.0.6>path-scurry: 3.0.0
-  minimatch@11.0.8>@isaacs/nonrecursive-glob-match: 1.1.0
-  minimatch: 11.0.8
+  minimatch@11.0.10>@isaacs/nonrecursive-glob-match: 1.1.0
+  minimatch: 11.0.10
   brace-expansion@>=1.0.0 <1.1.21: 1.1.21
   brace-expansion@>=4.0.0 <5.0.12: 5.0.12
   fast-uri@>=3.0.0 <3.1.9: 3.1.9
@@ -19,14 +19,14 @@ overrides:
   zod@>=4.0.0 <4.6.6: 4.6.6
   '@next/eslint-plugin-next>fast-glob': npm:tinyglobby@0.2.17
   '@isaacs/nonrecursive-glob-match@<1.1.0': 1.1.0
-  cross-spawn@>=7.0.0 <7.1.0: 7.1.0
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1
   glob@>=13.0.5 <14.0.6: 14.0.6
   terser@>=5.0.0 <5.51.3: 5.51.3
 
 patchedDependencies:
-  minimatch@11.0.8:
-    hash: 7b9bf138514e514fd8ea0119f1f4aa5ccf32f7ff21f609640ba956e947e986da
-    path: patches/minimatch@11.0.8.patch
+  minimatch@11.0.10:
+    hash: afdb45dbf6b1f5f9249c9ffdfe96e943754716e709a702cba23dfa33c6935a67
+    path: patches/minimatch@11.0.10.patch
 
 importers:
 
@@ -1547,8 +1547,8 @@ packages:
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
-  cross-spawn@7.1.0:
-    resolution: {integrity: sha512-/PHUIV1x/hZLpJN8KmyV2aYkT8pll4RjQ59TmhwkL/9B4HdOtlBQ2pos6iB2cfVRzpGHk3HXlRa8sdVYrPjIYw==}
+  cross-spawn@7.1.1:
+    resolution: {integrity: sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA==}
     engines: {node: '>= 8'}
 
   csstype@3.2.3:
@@ -2306,8 +2306,8 @@ packages:
     resolution: {integrity: sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ==}
     engines: {node: '>= 0.6'}
 
-  minimatch@11.0.8:
-    resolution: {integrity: sha512-nFQuYSTVrGvysVBps5Ih+0BdnYFN/Cj3C816r6+p7yK+FHrVLGE4O4N9AFwykrlNlvM2HYt+Rad1Uiro6h88Ig==}
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -3040,7 +3040,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 2.1.7
       debug: 4.4.3
-      minimatch: 11.0.8(patch_hash=7b9bf138514e514fd8ea0119f1f4aa5ccf32f7ff21f609640ba956e947e986da)
+      minimatch: 11.0.10(patch_hash=afdb45dbf6b1f5f9249c9ffdfe96e943754716e709a702cba23dfa33c6935a67)
     transitivePeerDependencies:
       - supports-color
 
@@ -3061,7 +3061,7 @@ snapshots:
       ignore: 5.3.2
       import-fresh: 3.3.1
       js-yaml: 4.3.2
-      minimatch: 11.0.8(patch_hash=7b9bf138514e514fd8ea0119f1f4aa5ccf32f7ff21f609640ba956e947e986da)
+      minimatch: 11.0.10(patch_hash=afdb45dbf6b1f5f9249c9ffdfe96e943754716e709a702cba23dfa33c6935a67)
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
       - supports-color
@@ -3827,7 +3827,7 @@ snapshots:
       '@typescript-eslint/types': 8.71.2
       '@typescript-eslint/visitor-keys': 8.71.2
       debug: 4.4.3
-      minimatch: 11.0.8(patch_hash=7b9bf138514e514fd8ea0119f1f4aa5ccf32f7ff21f609640ba956e947e986da)
+      minimatch: 11.0.10(patch_hash=afdb45dbf6b1f5f9249c9ffdfe96e943754716e709a702cba23dfa33c6935a67)
       semver: 7.8.5
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -4235,7 +4235,7 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
-  cross-spawn@7.1.0:
+  cross-spawn@7.1.1:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -4537,7 +4537,7 @@ snapshots:
       hasown: 2.0.4
       is-core-module: 2.17.0
       is-glob: 4.0.3
-      minimatch: 11.0.8(patch_hash=7b9bf138514e514fd8ea0119f1f4aa5ccf32f7ff21f609640ba956e947e986da)
+      minimatch: 11.0.10(patch_hash=afdb45dbf6b1f5f9249c9ffdfe96e943754716e709a702cba23dfa33c6935a67)
       object.fromentries: 2.0.8
       object.groupby: 1.0.3
       object.values: 1.2.1
@@ -4565,7 +4565,7 @@ snapshots:
       hasown: 2.0.4
       jsx-ast-utils: 3.3.5
       language-tags: 1.0.9
-      minimatch: 11.0.8(patch_hash=7b9bf138514e514fd8ea0119f1f4aa5ccf32f7ff21f609640ba956e947e986da)
+      minimatch: 11.0.10(patch_hash=afdb45dbf6b1f5f9249c9ffdfe96e943754716e709a702cba23dfa33c6935a67)
       object.fromentries: 2.0.8
       safe-regex-test: 1.1.0
       string.prototype.includes: 2.0.1
@@ -4593,7 +4593,7 @@ snapshots:
       estraverse: 5.3.0
       hasown: 2.0.4
       jsx-ast-utils: 3.3.5
-      minimatch: 11.0.8(patch_hash=7b9bf138514e514fd8ea0119f1f4aa5ccf32f7ff21f609640ba956e947e986da)
+      minimatch: 11.0.10(patch_hash=afdb45dbf6b1f5f9249c9ffdfe96e943754716e709a702cba23dfa33c6935a67)
       object.entries: 1.1.9
       object.fromentries: 2.0.8
       object.values: 1.2.1
@@ -4636,7 +4636,7 @@ snapshots:
       '@types/estree': 1.0.9
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.1.0
+      cross-spawn: 7.1.1
       debug: 4.4.3
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
@@ -4653,7 +4653,7 @@ snapshots:
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
       lodash.merge: 4.6.2
-      minimatch: 11.0.8(patch_hash=7b9bf138514e514fd8ea0119f1f4aa5ccf32f7ff21f609640ba956e947e986da)
+      minimatch: 11.0.10(patch_hash=afdb45dbf6b1f5f9249c9ffdfe96e943754716e709a702cba23dfa33c6935a67)
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -4782,7 +4782,7 @@ snapshots:
 
   glob@14.0.6:
     dependencies:
-      minimatch: 11.0.8(patch_hash=7b9bf138514e514fd8ea0119f1f4aa5ccf32f7ff21f609640ba956e947e986da)
+      minimatch: 11.0.10(patch_hash=afdb45dbf6b1f5f9249c9ffdfe96e943754716e709a702cba23dfa33c6935a67)
       minipass: 7.1.3
       path-scurry: 3.0.0
 
@@ -5117,7 +5117,7 @@ snapshots:
   mime-db@1.54.0:
     optional: true
 
-  minimatch@11.0.8(patch_hash=7b9bf138514e514fd8ea0119f1f4aa5ccf32f7ff21f609640ba956e947e986da):
+  minimatch@11.0.10(patch_hash=afdb45dbf6b1f5f9249c9ffdfe96e943754716e709a702cba23dfa33c6935a67):
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12

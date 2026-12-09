@@ -63,7 +63,7 @@ type OpenRouterStreamChunk = {
   };
 };
 
-const DEFAULT_MODEL = "openai/gpt-5.5";
+const DEFAULT_MODEL = "openai/gpt-6.1-terra";
 const MAX_MESSAGES = 16;
 const MAX_CONTENT_LENGTH = 4000;
 const MAX_COMPLETION_TOKENS = 700;

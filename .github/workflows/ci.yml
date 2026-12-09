@@ -18,23 +18,20 @@ permissions:
   contents: read
 
 jobs:
+  node-pnpm:
+    uses: tsilva/.github/.github/workflows/node-pnpm-ci.yml@main
+    with:
+      node-version: "24"
+      timeout-minutes: 20
+      cache-dependency-path: pnpm-lock.yaml
+
   test:
+    needs: node-pnpm
+    if: ${{ always() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    permissions: {}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm audit --audit-level low
-      - run: pnpm run test:deps
-      - run: pnpm run test:home
-      - run: pnpm run lint
-      - run: pnpm run typecheck
-      - run: pnpm run check:cycles
-      - run: pnpm run build
+      - name: Require successful shared CI
+        env:
+          CI_RESULT: ${{ needs.node-pnpm.result }}
+        run: test "$CI_RESULT" = success

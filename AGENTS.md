@@ -15,7 +15,7 @@ AI Grounds is an interactive educational web app for learning AI concepts throug
 - `pnpm check:cycles` — verify local imports are acyclic
 - `pnpm start` — serve production build locally
 
-Use `$aigrounds_build-release` at `.codex/skills/aigrounds_build-release/SKILL.md`
+Use `$aigrounds_build-release` at `.agents/skills/aigrounds_build-release/SKILL.md`
 for website build, publication and delivery verification.
 
 No test framework is configured yet.
@@ -24,9 +24,9 @@ After application changes, run `pnpm typecheck`, `pnpm lint`, `pnpm check:cycles
 
 ## Browser and Server Verification
 
-Reuse an existing development server. Otherwise run `pnpm dev --port auto` and report its printed URL. Never kill or restart an existing server; if startup or automatic port selection fails, stop and warn instead of choosing a fixed port.
+Reuse an existing development server. Otherwise run the configured development command with `--port auto` and report its printed URL. Never kill or restart an existing server; if startup or automatic port selection fails, stop and warn instead of choosing a fixed port.
 
-Follow the global Browser Use and Testing policy for rendered checks: use Brave Stable’s Agents profile unless the user explicitly requests another browser. Load the bundled runtime, select `agent.browsers.get("brave")`, read its documentation, and use its documented APIs. If Brave is unavailable, report the connection problem without falling back to another browser.
+For rendered checks, follow the global Browser Use and Testing policy for browser/profile selection, runtime setup, and availability.
 
 ## Architecture
 
@@ -68,14 +68,14 @@ Modules are described in `src/lib/playground-metadata.ts` and wired to component
 
 ## Product Specifications
 
-When specifications exist, use `$specs-author` for substantive work and
+When specifications exist, use `$private-skills_specs-author` for substantive work and
 specification changes. Follow its shared read/reuse cadence, provisional-scenario
 guidance, proportional detail, decision-based approval, and closing intent check.
-The maintained procedure is `/Users/tsilva/.codex/skills/private-skills/specs-author/SKILL.md`.
+The maintained procedure is `/Users/tsilva/.agents/skills/private-skills_specs-author/SKILL.md`.
 
 ## Learning Page Workflows
 
-Use `$aigrounds_lesson` at `.codex/skills/aigrounds_lesson/SKILL.md` for creating, auditing, fixing, optimizing, or redesigning an individual playground and its AI Guide. Its Redesign mode handles migrations of older lessons to the shared scheme. Use `$aigrounds_curriculum` at `.codex/skills/aigrounds_curriculum/SKILL.md` for cross-lesson sequencing, live/planned reconciliation, prerequisite gaps, and lesson splits or merges.
+Use `$aigrounds_lesson` at `.agents/skills/aigrounds_lesson/SKILL.md` for creating, auditing, fixing, optimizing, or redesigning an individual playground and its AI Guide. Its Redesign mode handles migrations of older lessons to the shared scheme. Use `$aigrounds_curriculum` at `.agents/skills/aigrounds_curriculum/SKILL.md` for cross-lesson sequencing, live/planned reconciliation, prerequisite gaps, and lesson splits or merges.
 
 ## Learning Page Design System
 

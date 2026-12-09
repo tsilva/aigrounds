@@ -26,13 +26,17 @@ pnpm build
 
 The learning-design check validates every published lesson's shared shell and layout metadata, resolves CSS-module references, and rejects duplicated evidence styling and the obsolete monospace font token.
 
-Reuse an existing development server. Otherwise, run `pnpm dev --port auto` and open its printed URL. Do not kill or restart an existing server; report startup or automatic port-selection failures instead.
+Reuse an existing development server. For development,
+otherwise run `pnpm dev --port auto` and open its printed URL. Do not kill
+or restart an existing server; report startup or automatic port-selection failures instead.
+
+
 
 ## Lessons and shared controls
 
 Guided-discovery lessons use the shared [learning-page design system](../DESIGN_SYSTEM.md): a continuous white workbench, lavender experiment rail, matching scenario controls and summaries, and an AI Guide CTA below the exercise. The reusable shell includes scenario/reset controls, exact-value editing, accessible experiment choices and feedback, and pointer/keyboard number-line controls. New lessons and material redesigns compose these components from `src/components/learning-page/`, keeping mathematical visuals and experiment logic in each module.
 
-Project-local Codex workflows are [aigrounds_lesson](../.codex/skills/aigrounds_lesson/SKILL.md) for creating, auditing, fixing, optimizing, or redesigning one lesson and [aigrounds_curriculum](../.codex/skills/aigrounds_curriculum/SKILL.md) for sequencing, prerequisites, and live/planned reconciliation. Detailed lesson protocols are loaded only for the selected mode.
+Project-local Codex workflows are [aigrounds_lesson](../.agents/skills/aigrounds_lesson/SKILL.md) for creating, auditing, fixing, optimizing, or redesigning one lesson and [aigrounds_curriculum](../.agents/skills/aigrounds_curriculum/SKILL.md) for sequencing, prerequisites, and live/planned reconciliation. Detailed lesson protocols are loaded only for the selected mode.
 
 The home dashboard is the canonical current and future lesson plan. `activePlaygroundMetadata` holds published lessons, `upcomingPlaygrounds` holds planned lessons, and `dashboardLessonPlanOrder` controls their combined order.
 

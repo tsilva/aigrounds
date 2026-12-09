@@ -1,26 +1,26 @@
-name: AIGrounds checks
-description: Run the dependency, home catalogue, and application checks.
+name: Run repository checks
+description: Run the repository-specific CI commands.
 runs:
   using: composite
   steps:
-    - name: Audit dependencies
-      shell: bash
-      run: pnpm audit --audit-level low
-    - name: Test dependency boundaries
-      shell: bash
-      run: pnpm run test:deps
-    - name: Test home catalogue
-      shell: bash
-      run: pnpm run test:home
-    - name: Lint
-      shell: bash
-      run: pnpm run lint
-    - name: Type-check
-      shell: bash
-      run: pnpm run typecheck
-    - name: Check import cycles
-      shell: bash
-      run: pnpm run check:cycles
-    - name: Build
-      shell: bash
-      run: pnpm run build
+  - run: pnpm audit --audit-level low
+    name: pnpm audit --audit-level low
+    shell: bash -e {0}
+  - run: pnpm run test:deps
+    name: pnpm run test:deps
+    shell: bash -e {0}
+  - run: pnpm run test:home
+    name: pnpm run test:home
+    shell: bash -e {0}
+  - run: pnpm run lint
+    name: pnpm run lint
+    shell: bash -e {0}
+  - run: pnpm run typecheck
+    name: pnpm run typecheck
+    shell: bash -e {0}
+  - run: pnpm run check:cycles
+    name: pnpm run check:cycles
+    shell: bash -e {0}
+  - run: pnpm run build
+    name: pnpm run build
+    shell: bash -e {0}

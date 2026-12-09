@@ -1,5 +1,7 @@
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
+  # Owner-approved exact security update on 2026-12-02.
+  - cross-spawn@7.1.0
   # Audited November 2026 Next.js security release. Remove after normal eligibility.
   - '@next/env@16.4.5'
   - '@next/eslint-plugin-next@16.4.5'
@@ -25,22 +27,23 @@ minimumReleaseAgeExclude:
 blockExoticSubdeps: true
 
 overrides:
-  '@sentry/bundler-plugin-core@5.3.0>glob': 14.0.2
-  '@sentry/bundler-plugins@10.76.2>glob': 14.0.2
-  '@sentry/bundler-plugins@11>glob': 14.0.2
-  'glob@14.0.2>path-scurry': 3.0.0
-  'minimatch@11.0.1>@isaacs/nonrecursive-glob-match': 1.0.1
-  'minimatch': 11.0.1
-  'brace-expansion@>=1.0.0 <1.1.21': 1.1.21
-  'brace-expansion@>=4.0.0 <5.0.12': 5.0.12
-  'fast-uri@>=3.0.0 <3.1.9': 3.1.9
-  'js-yaml@>=4.0.0 <4.3.2': 4.3.2
-  'source-map-js@>=1.0.0 <1.2.2': 1.2.2
-  'zod@>=4.0.0 <4.6.6': 4.6.6
-  # The Next ESLint plugin only uses globSync with onlyDirectories. Tinyglobby
-  # supports that API without the unpatched braces dependency (GHSA-vfj7-8cjw-p6xm).
+  '@sentry/bundler-plugin-core@5.3.0>glob': 14.0.6
+  '@sentry/bundler-plugins@10.76.2>glob': 14.0.6
+  '@sentry/bundler-plugins@11>glob': 14.0.6
+  glob@14.0.6>path-scurry: 3.0.0
+  minimatch@11.0.10>@isaacs/nonrecursive-glob-match: 1.1.0
+  minimatch: 11.0.10
+  brace-expansion@>=1.0.0 <1.1.21: 1.1.21
+  brace-expansion@>=4.0.0 <5.0.12: 5.0.12
+  fast-uri@>=3.0.0 <3.1.9: 3.1.9
+  js-yaml@>=4.0.0 <4.3.2: 4.3.2
+  source-map-js@>=1.0.0 <1.2.2: 1.2.2
+  zod@>=4.0.0 <4.6.6: 4.6.6
   '@next/eslint-plugin-next>fast-glob': npm:tinyglobby@0.2.17
+  '@isaacs/nonrecursive-glob-match@<1.1.0': 1.1.0
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1
+  glob@>=13.0.5 <14.0.6: 14.0.6
+  terser@>=5.0.0 <5.51.3: 5.51.3
 
-# Keep legacy lint callers working with the fixed minimatch CommonJS export.
 patchedDependencies:
-  minimatch@11.0.1: patches/minimatch@11.0.1.patch
+  minimatch@11.0.10: patches/minimatch@11.0.10.patch

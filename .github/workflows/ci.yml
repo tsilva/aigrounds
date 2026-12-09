@@ -18,20 +18,9 @@ permissions:
   contents: read
 
 jobs:
-  node-pnpm:
-    uses: tsilva/.github/.github/workflows/node-pnpm-ci.yml@main
-    with:
-      node-version: "24"
-      timeout-minutes: 20
-      cache-dependency-path: pnpm-lock.yaml
-
   test:
-    needs: node-pnpm
-    if: ${{ always() }}
-    runs-on: ubuntu-latest
-    permissions: {}
-    steps:
-      - name: Require successful shared CI
-        env:
-          CI_RESULT: ${{ needs.node-pnpm.result }}
-        run: test "$CI_RESULT" = success
+    uses: tsilva/.github/.github/workflows/node-pnpm-ci.yml@0838d117e99dd59e0b4c6cf1764ddbb949bb0415
+    with:
+      node-version: '24'
+      cache-dependency-path: pnpm-lock.yaml
+      timeout-minutes: 20

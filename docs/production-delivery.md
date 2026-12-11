@@ -39,3 +39,12 @@ Production delivery classifies public settings through the pinned `configNames` 
 Use **Actions → Production delivery → Run workflow → main** with **stage_prebuilt** selected to build and verify a Vercel deployment while production domains keep serving the live release. Leave the option clear for a production delivery.
 
 GitHub Actions seals the source maps from the exact Production build and removes them from the prebuilt deployment. The trusted shared upload job reads the central Sentry upload token from Infisical and confirms that Sentry processed the bundle before Production promotion. The build receives only public Sentry configuration.
+
+## Documentation-only changes
+
+CI still runs on `main`. Before automatic delivery, GitHub compares the candidate
+with the previous successful automatic run. Changes confined to Markdown under
+`docs/` and the root documentation files listed in the workflow skip deployment.
+The check considers both names of a renamed file. Mixed changes, missing history,
+divergent commits and comparisons of 300 or more files follow normal delivery.
+Manual and secret-change dispatches still require successful CI and bypass this filter.

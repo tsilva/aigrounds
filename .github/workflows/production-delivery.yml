@@ -169,7 +169,7 @@ jobs:
         github.event.workflow_run.path == '.github/workflows/ci.yml' &&
         github.event.workflow_run.repository.id == github.repository_id &&
         github.event.workflow_run.head_repository.id == github.repository_id))
-    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@f201aa52fd38341a442cfd57744129c4dfc2114e
+    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@178993ff903dc1e6713d8d5422993d81e183e775
     with:
       project_id: prj_Ktcv99ngBNGKzh3hFdM1XbzEl1PS
       project_name: aigrounds

@@ -1,21 +1,22 @@
 # Curriculum
 
-The recommended AI core has 22 steps. Specialist paths share foundations and
-have their own local order. Paths recommend study; they never restrict access.
+Foundations consists of 60 lessons in eight phases. The 28 specializations
+and 19 optional branches reuse relevant foundations and add deeper topics.
+All published lessons are open regardless of previous progress.
 The dashboard is the learner-facing lesson plan. `src/lib/curriculum.ts` defines
 its order, path membership, chapter groups and prerequisite concepts; metadata
 defines published versus planned status.
 
 ## Applied structure
 
-- The full catalog opens with the 22 core steps. Choose a learning path or
-  search for its exact title to see its local order. **Available now** hides
-  planned cards without renumbering the remaining steps.
-- The picker includes 28 specialist paths and 19 optional branches alongside
-  the core. Path counts distinguish available cards from passed cards.
-  A paired card counts as passed once both chapters have passed tests.
-- Optional probability refreshers keep the core together. Sampling and token
-  normalization refreshers show their planned status until available.
+- The full catalog begins with the foundations in order. Select **Foundations**
+  for the complete 60-step route or choose a numbered phase for its question
+  and local order. The existing `?path=core` link opens Foundations.
+- Select a specialization or search for its exact title to follow its own order.
+  **Available now** hides unwritten steps and preserves the remaining numbers.
+  Progress counts a paired card as passed when both chapters have passed tests.
+- A refresher marked coming soon names the concept without linking to a missing
+  route. Optional refreshers never force a later topic into an earlier phase.
 - The dashboard owns lesson navigation. Lessons retain chapter
   links and prerequisite refreshers; experiment rails end at the AI Guide invitation
   without a continuation or review footer. No account is required.
@@ -30,59 +31,156 @@ defines published versus planned status.
 - The Concept Atlas and Zero Knowledge Proofs appear in the gallery as reference
   and extra entries outside the numbered course.
 
-Each of these five published cards keeps two linked chapters with their
+Each of these three published cards keeps two linked chapters with their
 original engines, scenarios, guided experiments and AI Guides.
 
 | Group | Chapter 1 | Chapter 2 |
 | --- | --- | --- |
 | Fit a Line & Understand Its Loss | Linear Regression Line Fitting | Least Squares Loss Landscape |
 | Classification Decisions & Metrics | Classification Metrics Foundations | Confusion Matrix & Thresholds |
-| Probability Predictions & Cross Entropy | Log Loss Confidence Penalties | Cross Entropy Loss |
-| Confidence Intervals & Precision | Confidence Intervals Explorer | Margin of Error & Sample Size Lab |
 | Errors, Power & Sample Planning | Type I & Type II Errors Lab | Power, Effect Size & Sample Size Lab |
 
-The five pairs retain their separate routes. The catalog has 82 published
-playgrounds on 77 cards, including two reference or extra entries.
+The 67 published playgrounds share 64 cards, including two reference or extra entries.
 
-## Core
+## Foundations
 
-The 18 available steps and four planned steps share one sequence.
+28 lessons are available and 32 are planned. The numbers below refer to the
+complete path. Each phase can also be studied independently.
 
-1. Mean, Median & Mode
-2. Variance & Standard Deviation
-3. Sampling & Representativeness **(planned)**
-4. Fit a Line & Understand Its Loss
-5. Gradient Descent
-6. From Regression Loss to Parameter Updates **(planned)**
-7. Train/Test Split & Generalization
-8. Overfitting
-9. Class Scores & Logits
-10. Linear Classification & Decision Boundaries
-11. Softmax & Temperature
-12. Probability Predictions & Cross Entropy
-13. Training a Logistic Classifier **(planned)**
-14. Classification Decisions & Metrics
-15. Regularization
-16. Why Linear Models Fail **(planned)**
-17. Activation Functions
-18. Neural Network Forward Pass
-19. Autograd & the Chain Rule
-20. Backpropagation
-21. The Training Loop
-22. MNIST: inspect a real model
+### 1. Understanding data
+
+How do we describe and understand data?
+
+1. Mean, Median & Mode Lab
+2. Variance & Standard Deviation Lab
+3. Quartiles, Distributions & Outliers **(planned)**
+4. Sampling & Representativeness **(planned)**
+5. Covariance & Correlation Map
+6. Simpson's Paradox & Confounding Lab
+
+### 2. Understanding uncertainty
+
+How do we reason about uncertainty?
+
+7. Probability Rules Simulator
+8. Conditional Probability & Independence Lab
+9. Bayes Rule Playground
+10. Random Variables & Distributions **(planned)**
+11. Expected Value & Risk Lab
+12. Normal Distribution & Z-Scores Lab
+13. Sampling Uncertainty & Confidence Intervals **(planned)**
+
+### 3. Mathematical representations
+
+How do we represent information mathematically?
+
+14. Functions & Composition **(planned)**
+15. Vectors & Geometry **(planned)**
+16. Vector Geometry & Similarity Lab
+17. Matrices & Linear Transformations **(planned)**
+18. Matrix Multiplication Lab
+19. Tensor Shape & Broadcasting Lab
+
+### 4. How machines learn
+
+How does a machine learn?
+
+20. Fit a Line & Understand Its Loss
+21. Regression Losses: MSE vs MAE **(planned)**
+22. Derivatives & Local Sensitivity **(planned)**
+23. Partial Derivatives & Gradients **(planned)**
+24. Gradient Descent Playground
+25. From Regression Loss to Parameter Updates **(planned)**
+26. Learning Rates & Convergence **(planned)**
+27. Stochastic Gradient Descent & Mini-Batches **(planned)**
+
+### 5. Classification and generalization
+
+How do we know whether a model learned anything useful?
+
+28. Train/Test Split & Generalization Lab
+29. Overfitting & Bias–Variance **(planned)**
+30. Linear Classification & Decision Boundaries
+31. Logits, Sigmoid & Softmax **(planned)**
+32. Cross Entropy & Logistic Regression **(planned)**
+33. Classification Decisions & Metrics
+34. Regularization Lab
+35. Cross-Validation & Baselines **(planned)**
+
+### 6. Deep learning
+
+How do neural networks learn complex relationships?
+
+36. Why Linear Models Fail **(planned)**
+37. Activation Functions Lab
+38. Neural Network Forward Pass Lab
+39. Autograd Graphs
+40. Backpropagation Inspector
+41. The Training Loop
+42. Vanishing & Exploding Gradients **(planned)**
+43. Adaptive Optimizers: RMSprop & Adam **(planned)**
+44. Representation Learning & Model Inspection **(planned)**
+
+### 7. Modern AI
+
+How do modern AI architectures work?
+
+45. Convolutions & Receptive Fields **(planned)**
+46. Embeddings **(planned)**
+47. Byte Pair Encoding Lab
+48. Transformer Attention
+49. Multi-Head Attention & Learned Projections **(planned)**
+50. Positional Encoding & Attention Masks **(planned)**
+51. Normalization & Residual Connections **(planned)**
+52. Inside a Transformer Block
+53. How Tokens Become an Answer
+54. Diffusion: Noise & Reverse Denoising **(planned)**
+
+### 8. Experimental thinking
+
+How do we design reliable ML experiments?
+
+55. Data Leakage & Selection Bias **(planned)**
+56. Distribution Shift **(planned)**
+57. Label Noise & Data Quality **(planned)**
+58. Reproducibility & Fair Experiment Comparison **(planned)**
+59. Hypothesis Testing Basics
+60. Ablation Studies & Causal Attribution **(planned)**
+
+The vector geometry lab covers dot products and cosine similarity. Autograd
+Graphs covers the chain rule. Hypothesis Testing Basics compares statistical
+significance with effect magnitude. The inference specialization goes deeper
+into power and sample planning.
+
+## Specializations
+
+Use the relevant path to go deeper without repeating familiar foundations.
+The dashboard includes statistical inference, classical ML, optimization,
+vision, language models, retrieval, generative models, reinforcement learning,
+model efficiency and other focused paths. Exponentials and logarithms are in
+Math & implementation tools. Maximum likelihood is in Data & probability.
+Bayesian and frequentist inference is in Statistical inference. Inductive bias
+is in Classical machine learning.
 
 ## Consolidated plans
 
-Each replacement is a single unwritten lesson with a new identity. The
-standalone routes for the first four pairs have been removed. The recurrent
-memory pair was previously planned. Earlier progress stays with the original
-lesson IDs and does not count towards a replacement.
+Each row names one unwritten lesson. Its predecessors have no standalone
+cards or routes. Earlier progress stays with the original IDs.
 
 | Planned lesson | Topics combined |
 | --- | --- |
+| Quartiles, Distributions & Outliers | Range, IQR, skew and outliers |
+| Sampling Uncertainty & Confidence Intervals | Sampling distributions, standard error, coverage, margin of error and sample size |
+| Overfitting & Bias–Variance | Overfitting and repeated-fit error decomposition |
+| Logits, Sigmoid & Softmax | Class scores, confidence, temperature and ranking |
+| Cross Entropy & Logistic Regression | Binary log loss, categorical cross entropy and training a logistic classifier |
+| Cross-Validation & Baselines | Fold design and training-fold predictors |
+| Representation Learning & Model Inspection | Checkpoint comparisons and MNIST inference |
+| Convolutions & Receptive Fields | Image filters, pooling, stride, padding and dilation |
+| Positional Encoding & Attention Masks | Positional signals, relative offsets, context windows and masking |
+| Normalization & Residual Connections | LayerNorm, RMSNorm and residual additions |
 | Sampling & Representativeness | Sample size and sampling bias |
 | Evaluating Classifier Rankings | ROC/AUC and precision-recall curves |
-| Normalizing Token Representations | LayerNorm and RMSNorm |
 | Visualizing High-Dimensional Data | t-SNE and UMAP |
 | Gated Recurrent Memory | LSTM and GRU gates |
 
@@ -110,18 +208,18 @@ blocked. Local implementation does not imply deployment or learner validation.
 
 ## Planned curriculum
 
-The 235 cards include 158 coming-soon cards covering 161 planned units.
-Five extensions to published playgrounds are tracked separately.
+The 240 cards include 176 coming-soon cards covering 179 planned units.
+Three extensions to published playgrounds are tracked separately.
 The build queue in `curriculumCreationPriorities` is independent of study
 order. The following ten lessons lead the queue.
 
 1. From Regression Loss to Parameter Updates
-2. Training a Logistic Classifier
-3. Why Linear Models Fail
-4. Cross-Validation & Fold Design
-5. Baselines: Is Your Model Actually Good?
+2. Logits, Sigmoid & Softmax
+3. Cross Entropy & Logistic Regression
+4. Why Linear Models Fail
+5. Cross-Validation & Baselines
 6. Decision Trees & Information Gain
-7. Batch Size & Gradient Noise
+7. Stochastic Gradient Descent & Mini-Batches
 8. Adaptive Optimizers: RMSprop & Adam
 9. Sequential Decisions & Discounted Returns
 10. Multi-Head Attention & Learned Projections
@@ -198,7 +296,7 @@ refreshers rather than being silently treated as completed.
   from policy gradients through actor–critic and GAE to PPO. Tree search and
   model-based updates belong to planning. A shared environment should let
   learners compare trajectories and the effects of reusing rollout data.
-- Cross-Validation adds an optional unseen-group case alongside the existing
+- Cross-Validation & Baselines includes an optional unseen-group case alongside the existing
   time-order counterexample. The target explicitly distinguishes unseen entities
   from new observations of known entities; row-wise splitting is not declared
   universally wrong.
@@ -208,7 +306,7 @@ refreshers rather than being silently treated as completed.
 ### Planned linked-chapter cards
 
 These group navigation without discarding distinct teaching units or claiming a
-shared implemented engine. The existing five published chapter groups are unchanged.
+shared implemented engine. Three other chapter groups are published.
 
 | Coming-soon card | Planned chapters |
 | --- | --- |
@@ -226,7 +324,7 @@ promising training while teaching only path collapse.
 
 | Planned unit | Core chapter outlines | Optional depth |
 | --- | --- | --- |
-| Cross-Validation & Fold Design | K-Fold & Stratified Folds | Time-Ordered Counterexample; Validation on Unseen Groups |
+| Cross-Validation & Baselines | Training-Fold Baselines → K-Fold & Stratified Folds | Time-Ordered Counterexample; Validation on Unseen Groups |
 | Adaptive Optimizers: RMSprop & Adam | RMSprop: Track Squared Gradients → Adam: Combine Gradient Moments | — |
 | Decision Trees & Information Gain | Choose One Split → Grow the Tree | Gini versus Entropy |
 | Soft Clustering & Expectation-Maximization | Soft Memberships → One EM Cycle | Full Covariance |
@@ -247,19 +345,48 @@ Source identifiers refer to active files at
 `../aiml-notebooks/notebooks/<identifier>.ipynb`. A plan does not establish
 implementation, deployment, mathematical validation or learner effectiveness.
 
-### Start here: the AI core
+### Foundations inventory
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
+| Quartiles, Distributions & Outliers (`quartiles-distributions-outliers`) | Roadmap |
 | Sampling & Representativeness (`sampling-representativeness`) | Roadmap |
+| Random Variables & Distributions (`random-variables-distributions`) | Roadmap |
+| Sampling Uncertainty & Confidence Intervals (`sampling-uncertainty-intervals`) | `confidence-intervals` |
+| Functions & Composition (`functions-composition`) | Roadmap |
+| Vectors & Geometry (`vectors-geometry`) | Roadmap |
+| Matrices & Linear Transformations (`matrices-linear-transformations`) | Roadmap |
+| Regression Losses: MSE vs MAE (`mse-mae-regression-losses`) | `loss-functions` |
+| Derivatives & Local Sensitivity (`derivatives-sensitivity`) | Roadmap |
+| Partial Derivatives & Gradients (`partial-derivatives-gradients`) | Roadmap |
 | From Regression Loss to Parameter Updates (`regression-gradient-updates`) | `linear-regression` |
-| Training a Logistic Classifier (`training-logistic-classifier`) | Roadmap |
+| Learning Rates & Convergence (`learning-rates-convergence`) | Roadmap |
+| Stochastic Gradient Descent & Mini-Batches (`stochastic-gradient-noise`) | `mini-batch-gradient-descent` |
+| Overfitting & Bias–Variance (`overfitting-bias-variance`) | `bias-variance-overfitting` |
+| Logits, Sigmoid & Softmax (`logits-sigmoid-softmax`) | `softmax-multiclass` |
+| Cross Entropy & Logistic Regression (`cross-entropy-logistic-regression`) | `kl-divergence`, `logistic-regression`, `loss-functions`, `softmax-multiclass` |
+| Cross-Validation & Baselines (`cross-validation-baselines`) | `cross-validation`, `train-test-val-split` |
 | Why Linear Models Fail (`why-linear-models-fail`) | Roadmap |
+| Vanishing & Exploding Gradients (`vanishing-exploding-gradients`) | Roadmap |
+| Adaptive Optimizers: RMSprop & Adam (`adaptive-optimizers`) | `optimizers` |
+| Representation Learning & Model Inspection (`representations-model-inspection`) | Roadmap |
+| Convolutions & Receptive Fields (`convolutions-receptive-fields`) | `alexnet-breakthrough`, `image-classification-basics`, `lenet-limitations`, `pooling-operations`, `tensors-convolution` |
+| Embeddings (`embedding-foundations`) | Roadmap |
+| Multi-Head Attention & Learned Projections (`multi-head-attention`) | `attention-mechanism`, `transformer-from-scratch` |
+| Positional Encoding & Attention Masks (`positions-masking`) | `attention-mechanism`, `embeddings`, `gpt-architecture`, `positional-encodings` |
+| Normalization & Residual Connections (`normalization-residuals`) | `layer-normalization` |
+| Diffusion: Noise & Reverse Denoising (`diffusion-denoising`) | `diffusion-models` |
+| Data Leakage & Selection Bias (`leakage-selection-bias`) | Roadmap |
+| Distribution Shift (`distribution-shift`) | Roadmap |
+| Label Noise & Data Quality (`label-noise`) | Roadmap |
+| Reproducibility & Fair Experiment Comparison (`experiment-reproducibility`) | `reproducibility-and-experiment-tracking` |
+| Ablation Studies & Causal Attribution (`ablation-studies`) | Roadmap |
 
 ### Data & probability
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
+| Maximum Likelihood Estimation (`maximum-likelihood`) | Roadmap |
 | Bayesian Parameters & Posterior Uncertainty (`bayesian-parameter-estimation`) | `bayesian-ml-basics` |
 
 ### Statistical inference
@@ -267,12 +394,12 @@ implementation, deployment, mathematical validation or learner effectiveness.
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | Student-t Intervals & Estimated Spread (`student-t-intervals`) | `confidence-intervals` |
+| Bayesian & Frequentist Inference (`bayesian-frequentist`) | Roadmap |
 
 ### Relationships & diagnostics
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
-| Regression Losses: MSE vs MAE (`mse-mae-regression-losses`) | `loss-functions` |
 | Learning Curves & Data Budgets (`learning-curves-data-budgets`) | `bias-variance-overfitting` |
 
 ### Relationships · optional Bayesian regression
@@ -285,7 +412,6 @@ implementation, deployment, mathematical validation or learner effectiveness.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
-| Baselines: Is Your Model Actually Good? (`prediction-baselines`) | Roadmap |
 | Cost-Sensitive Threshold Selection (`cost-sensitive-thresholds`) | `calibration-and-thresholding` |
 | Evaluating Classifier Rankings (`evaluating-classifier-rankings`) | `metrics` |
 | Multiclass Metrics & Averaging (`multiclass-metric-averaging`) | `metrics` |
@@ -295,9 +421,6 @@ implementation, deployment, mathematical validation or learner effectiveness.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
-| Distribution Shift (`distribution-shift`) | Roadmap |
-| Cross-Validation & Fold Design (`cross-validation`) | `cross-validation` |
-| Reproducibility & Fair Experiment Comparison (`experiment-reproducibility`) | `reproducibility-and-experiment-tracking` |
 | Hyperparameter Search & Validation Budgets (`hyperparameter-search`) | `hyperparameter-tuning` |
 | Bayesian Hyperparameter Search (`bayesian-hyperparameter-search`) | `hyperparameter-tuning` |
 
@@ -307,10 +430,7 @@ implementation, deployment, mathematical validation or learner effectiveness.
 | --- | --- |
 | Network Capacity: Width & Depth (`network-capacity-width-depth`) | `neural-network-fundamentals` |
 | Weight Initialization & Signal Scale (`weight-initialization`) | `z2h-04-optimization-pt1` |
-| Batch Size & Gradient Noise (`stochastic-gradient-noise`) | `mini-batch-gradient-descent` |
-| Adaptive Optimizers: RMSprop & Adam (`adaptive-optimizers`) | `optimizers` |
 | Learning-Rate Schedules & Warmup (`learning-rate-schedules`) | `learning-rate-schedules` |
-| Vanishing & Exploding Gradients (`vanishing-exploding-gradients`) | Roadmap |
 | Gradient Flow & Clipping (`gradient-flow-clipping`) | `gradient-flow-and-stabilization` |
 | Dropout: Training With Missing Activations (`dropout`) | `regularization` |
 | Early Stopping & Checkpoint Selection (`early-stopping`) | `regularization` |
@@ -322,7 +442,6 @@ implementation, deployment, mathematical validation or learner effectiveness.
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | Missing Data & Imputation (`missing-data-imputation`) | Roadmap |
-| Label Noise & Data Quality (`label-noise`) | Roadmap |
 | Categorical Features & Safe Pipelines (`categorical-feature-engineering`) | `feature-engineering` |
 | Feature Binning & Boundary Effects (`feature-binning`) | `feature-engineering` |
 | Class-Weighted Training Loss (`class-weighting`) | `imbalanced-data` |
@@ -336,6 +455,7 @@ implementation, deployment, mathematical validation or learner effectiveness.
 | k-Nearest-Neighbor Classification (`knn-classification`) | `bias-variance-overfitting` |
 | Feature Engineering & Nonlinear Features (`nonlinear-features`) | Roadmap |
 | Decision Trees & Information Gain (`decision-trees`) | `decision-trees` |
+| Inductive Bias (`inductive-bias`) | Roadmap |
 | Bagging, Diversity & Random Forests (`bagging-random-forests`) | `ensemble-methods` |
 | Boosting & Sequential Error Correction (`boosting`) | `ensemble-methods` |
 | Stacking & Out-of-Fold Predictions (`stacking`) | `ensemble-methods` |
@@ -390,6 +510,7 @@ implementation, deployment, mathematical validation or learner effectiveness.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
+| Exponentials & Logarithms (`exponentials-logarithms`) | Roadmap |
 | Floating-Point Precision & Range (`floating-point-precision`) | `int8-fp16-quantization` |
 | Stable Softmax & Log-Sum-Exp (`stable-softmax-logsumexp`) | `z2h-03-mlp-lm` |
 
@@ -397,7 +518,6 @@ implementation, deployment, mathematical validation or learner effectiveness.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
-| Pooling & Receptive Fields (`pooling-receptive-fields`) | `pooling-operations` |
 | CNN Residual Connections & Gradient Paths (`cnn-residual-connections`) | `resnet-skip-connections` |
 | Neural Style Transfer & Feature Losses (`neural-style-transfer`) | `neural-style-transfer` |
 
@@ -428,14 +548,7 @@ implementation, deployment, mathematical validation or learner effectiveness.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
-| Multi-Head Attention & Learned Projections (`multi-head-attention`) | `attention-mechanism`, `transformer-from-scratch` |
 | Vision Transformers: From Patches to Tokens (`vision-transformer-patches`) | `vision-transformers` |
-
-### Understand transformers
-
-| Planned teaching unit | Notebook source |
-| --- | --- |
-| Normalizing Token Representations (`normalizing-token-representations`) | `layer-normalization` |
 
 ### Transformers · optional masked objectives
 
@@ -469,7 +582,6 @@ implementation, deployment, mathematical validation or learner effectiveness.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
-| Representation Learning (`representation-learning`) | Roadmap |
 | Word2Vec & Negative Sampling (`word2vec-negative-sampling`) | `word2vec-from-scratch` |
 | Autoencoders & the Latent Bottleneck (`autoencoders-latent-bottleneck`) | `autoencoders` |
 | Denoising Autoencoders & Corrupted Inputs (`denoising-autoencoders`) | `denoising-image`, `autoencoders` |
@@ -532,7 +644,6 @@ implementation, deployment, mathematical validation or learner effectiveness.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
-| Diffusion: Noise & Reverse Denoising (`diffusion-denoising`) | `diffusion-models` |
 | Diffusion Samplers & Step Budgets (`diffusion-sampling-budgets`) | `diffusion-models` |
 | Latent Diffusion & Conditioning (`latent-diffusion`) | `latent-diffusion` |
 
@@ -638,15 +749,13 @@ implementation, deployment, mathematical validation or learner effectiveness.
 These changes are planned even though their owners already have live routes.
 They extend existing interactions rather than adding duplicate cards. The
 k-means extension has separate optional chapters for initialization/k-means++
-and choosing k/inertia. The other four extension contracts are unchanged.
+and choosing k/inertia. Dilation and relative position bias now belong to their respective consolidated plans.
 
 | Existing workbench | Planned extension | Notebook source |
 | --- | --- | --- |
 | Feature Scaling Lab (`feature-scaling`) | Add a median/IQR scaling comparison to the existing raw/min–max/z-score workbench, including an extreme-value and zero-IQR case. | `data-normalization` |
 | Activation Functions Lab (`activation-functions`) | Extend the existing function-and-gradient comparison with smooth and nonzero-negative variants; keep training diagnosis in Gradient Flow & Clipping. | `activation-functions` |
-| Positional Encoding & Token Order (`positional-encoding-token-order`) | Add a relative-distance attention-score bias comparison to the existing additive and rotary position experiments. | `positional-encodings` |
 | K-Means Clustering Studio (`k-means-clustering`) | Extend centroid initialization and cluster-count comparisons with seeded k-means++ and an inertia curve, without treating an elbow as a guaranteed correct k. | `kmeans-from-scratch` |
-| Convolution Filter Lab (`convolution-filter-lab`) | Add dilation to the existing kernel/stride/padding sampling-grid experiment; transposed scatter-add geometry remains a separate planned lesson. | `tensors-convolution` |
 
 ### Unit boundaries and retained decisions
 
@@ -690,7 +799,7 @@ specification together when refining placeholders.
 
 ## Remaining learning work
 
-The navigation refactor leaves existing teaching mechanics intact. The next
+The next
 lesson-level work includes a regression-objective follow-up after scalar
 gradient descent, short probability/weighted-sum refreshers at their points of
 use, mixed milestone challenges and guidance that fades after prerequisite
@@ -704,6 +813,6 @@ intermediate learners on the same outcomes. Measure time to an independently
 explained insight, unnecessary navigation, misconception recovery, near
 transfer and delayed retention. Analyze skip-ahead separately. Fewer clicks
 and completion alone do not establish better learning; no learner study has
-yet validated the 22-step route.
+yet validated the 60-step route.
 
 The Vision path includes **OCR Line Detection** after the convolution and tensor-shape lessons. It applies dense prediction and stride-two geometry to real PDF pixels, with the activation lesson linked as a sigmoid refresher.

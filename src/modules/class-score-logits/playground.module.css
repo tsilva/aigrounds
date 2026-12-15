@@ -1,8 +1,0 @@
-.chart { width: 100%; min-width: 0; margin: 20px 0 0; }
-.chart svg { display: block; width: 100%; }
-.chart line { stroke: #dfe4f4; stroke-width: 1; }
-.chart line.zero { stroke: #536487; }
-.chart text { fill: #33486d; font: 12px var(--font-ibm-plex-mono), monospace; }
-.chart text.inside { fill: white; }
-.score { fill: #5031dc; }
-.table { --table-min-width: 720px; }

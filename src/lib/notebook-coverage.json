@@ -37,8 +37,7 @@
     {
       "notebook": "alexnet-breakthrough",
       "lessons": [
-        "convolution-filter-lab",
-        "pooling-receptive-fields",
+        "convolutions-receptive-fields",
         "dropout",
         "neural-network-training-loop"
       ],
@@ -49,7 +48,7 @@
       "notebook": "attention-mechanism",
       "lessons": [
         "transformer-attention",
-        "context-windows-attention-masks",
+        "positions-masking",
         "multi-head-attention"
       ],
       "sourceSha256": "c0cdb3569a5fdba669b68c0e11948b992b4d7049aa3ea63f054f1500b4bca14d"
@@ -97,8 +96,7 @@
     {
       "notebook": "bias-variance-overfitting",
       "lessons": [
-        "overfitting",
-        "bias-variance-tradeoff",
+        "overfitting-bias-variance",
         "learning-curves-data-budgets",
         "knn-classification"
       ],
@@ -164,8 +162,7 @@
     {
       "notebook": "confidence-intervals",
       "lessons": [
-        "confidence-intervals",
-        "margin-of-error-sample-size",
+        "sampling-uncertainty-intervals",
         "hypothesis-testing-basics",
         "student-t-intervals"
       ],
@@ -192,7 +189,7 @@
     {
       "notebook": "cross-validation",
       "lessons": [
-        "cross-validation"
+        "cross-validation-baselines"
       ],
       "sourceSha256": "aec0b9c7bd67b90b6e9848730496d6cdeba3bb297d2497936a37d7acb4f6d4ea"
     },
@@ -288,7 +285,7 @@
         "vector-geometry-similarity",
         "embedding-retrieval",
         "word2vec-negative-sampling",
-        "positional-encoding-token-order"
+        "positions-masking"
       ],
       "sourceSha256": "a140a64215c0b14b9d539fae613a889a7e8ede964486fc39683c20f618d65bcf"
     },
@@ -351,7 +348,7 @@
       "lessons": [
         "transformer-attention",
         "multi-head-attention",
-        "context-windows-attention-masks",
+        "positions-masking",
         "transformer-block-residual-stream",
         "autoregressive-generation-decoding"
       ],
@@ -421,7 +418,7 @@
       "notebook": "image-classification-basics",
       "lessons": [
         "neural-network-training-loop",
-        "convolution-filter-lab",
+        "convolutions-receptive-fields",
         "classification-metrics-foundations",
         "experiment-reproducibility"
       ],
@@ -465,7 +462,7 @@
       "notebook": "kl-divergence",
       "lessons": [
         "entropy-information",
-        "categorical-cross-entropy",
+        "cross-entropy-logistic-regression",
         "kl-divergence"
       ],
       "sourceSha256": "137a48376071491c586f1f40e714c3bc50743b942615ef5fe63d9bc85472c81d"
@@ -505,7 +502,7 @@
     {
       "notebook": "layer-normalization",
       "lessons": [
-        "normalizing-token-representations"
+        "normalization-residuals"
       ],
       "sourceSha256": "d3d698bb66e0467201838d1cca9ae85f3744ff606f2afb9511d3b45e5f046bbe"
     },
@@ -519,8 +516,7 @@
     {
       "notebook": "lenet-limitations",
       "lessons": [
-        "convolution-filter-lab",
-        "pooling-receptive-fields",
+        "convolutions-receptive-fields",
         "activation-functions",
         "neural-network-training-loop"
       ],
@@ -564,7 +560,7 @@
       "notebook": "logistic-regression",
       "lessons": [
         "linear-classification-boundaries",
-        "log-loss-confidence-penalties",
+        "cross-entropy-logistic-regression",
         "gradient-descent",
         "neural-network-training-loop"
       ],
@@ -584,8 +580,7 @@
       "notebook": "loss-functions",
       "lessons": [
         "least-squares-loss-landscape",
-        "log-loss-confidence-penalties",
-        "categorical-cross-entropy",
+        "cross-entropy-logistic-regression",
         "svm-margins",
         "mse-mae-regression-losses"
       ],
@@ -750,17 +745,14 @@
     {
       "notebook": "pooling-operations",
       "lessons": [
-        "pooling-receptive-fields"
+        "convolutions-receptive-fields"
       ],
       "sourceSha256": "e3cbb94e6f8bbee97883f805e520a3a1deb2e5fa77e746f0d5638d154c709ed3"
     },
     {
       "notebook": "positional-encodings",
       "lessons": [
-        "positional-encoding-token-order"
-      ],
-      "plannedExtensions": [
-        "positional-encoding-token-order"
+        "positions-masking"
       ],
       "sourceSha256": "0a2c7952ec60de7c78d8eb98ffda74aadb908d8ebb94639179cefca7baead89a"
     },
@@ -904,8 +896,8 @@
     {
       "notebook": "softmax-multiclass",
       "lessons": [
-        "softmax-temperature",
-        "categorical-cross-entropy",
+        "logits-sigmoid-softmax",
+        "cross-entropy-logistic-regression",
         "multiclass-metric-averaging"
       ],
       "sourceSha256": "1e120234b9ede436f2f0463e14062f9f7638a2d65a79822cc71bacae69b2233d"
@@ -951,11 +943,8 @@
     {
       "notebook": "tensors-convolution",
       "lessons": [
-        "convolution-filter-lab",
+        "convolutions-receptive-fields",
         "transposed-convolution-geometry"
-      ],
-      "plannedExtensions": [
-        "convolution-filter-lab"
       ],
       "sourceSha256": "a1ce7db99bcba87a37abee52ec4147c66293cdb6986a3ec41b10ff7b4f5eaebe"
     },
@@ -980,7 +969,7 @@
       "notebook": "train-test-val-split",
       "lessons": [
         "train-test-generalization",
-        "cross-validation"
+        "cross-validation-baselines"
       ],
       "sourceSha256": "eccf816161d88503467351e75fd125a024eed4063ad2cc74f129672b6da35526"
     },

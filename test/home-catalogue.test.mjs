@@ -32,3 +32,17 @@ test("path search and selection use local steps, including gaps for planned less
   assert.deepEqual(select({}).visible, original);
   assert.equal(select({ selectedPath: 0, sortOrder: "updated" }).visible[0].status, "live");
 });
+
+test("Foundations retains phase labels and a single phase uses local numbering", () => {
+  const cards = original.slice(0, 3).map((card, i) => ({
+    ...card, level: i === 0 ? "Phase 1. Data" : "Phase 2. Uncertainty",
+    pathSteps: i === 0 ? [[0, 1]] : [[0, i + 1], [1, i]],
+  }));
+  const titles = ["Foundations", "2. Uncertainty"];
+  const view = (selectedPath, availableOnly) => selectCatalogue(cards, titles, {
+    selectedPath, availableOnly, query: "", sortOrder: "curriculum",
+  }).visible;
+  assert.deepEqual(view(0, false).map(card => card.level), cards.map(card => card.level));
+  assert.deepEqual(view(0, true).map(card => card.step), [1, 3]);
+  assert.deepEqual(view(1, true).map(card => card.step), [2]);
+});

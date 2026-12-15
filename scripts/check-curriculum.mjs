@@ -62,8 +62,8 @@ for (const lesson of all) {
   assert.ok(lesson.concepts.length >= 2, `Missing concepts: ${lesson.slug}`);
 }
 const expectedPriorities = [
-  "regression-gradient-updates", "training-logistic-classifier", "why-linear-models-fail",
-  "cross-validation", "prediction-baselines", "decision-trees",
+  "regression-gradient-updates", "logits-sigmoid-softmax", "cross-entropy-logistic-regression",
+  "why-linear-models-fail", "cross-validation-baselines", "decision-trees",
   "stochastic-gradient-noise", "adaptive-optimizers", "sequential-decisions-returns",
   "multi-head-attention",
 ];
@@ -76,29 +76,46 @@ modules.delete("curriculum");
 assert.deepEqual(Array.from(loadData("curriculum").dashboardLessonPlanOrder), Array.from(c.dashboardLessonPlanOrder), "Creation queue leaked into study order");
 planning.curriculumCreationPriorities = priorities;
 modules.set("curriculum", c);
-const core = [
-  "mean-median-mode", "variance-standard-deviation", "sampling-representativeness",
-  "linear-regression-line-fitting", "gradient-descent", "regression-gradient-updates",
-  "train-test-generalization", "overfitting", "class-score-logits",
-  "linear-classification-boundaries", "softmax-temperature", "log-loss-confidence-penalties",
-  "training-logistic-classifier", "classification-metrics-foundations", "regularization",
-  "why-linear-models-fail", "activation-functions", "neural-network-forward-pass",
-  "autograd-graphs", "backpropagation-inspector", "neural-network-training-loop",
-  "mnist-mlp-inference-debugger",
-];
-assert.deepEqual(Array.from(c.coreLessonOrder), core, "The approved core changed");
-assert.deepEqual(Array.from(c.dashboardLessonPlanOrder.slice(0, core.length)), core, "Core must open the catalog in order");
+const core = Array.from(c.coreLessonOrder);
+assert.equal(new Set(core).size, 60, "Foundations must contain 60 distinct lessons");
+assert.deepEqual(Array.from(c.foundationPhases, phase => phase.lessons.length), [6, 7, 6, 8, 8, 9, 10, 6]);
+assert.deepEqual(Array.from(c.getLearningPath("core").lessons), core);
+assert.deepEqual(Array.from(c.learningPaths.slice(0, 9), path => path.id),
+  ["core", ...Array.from(c.foundationPhases, phase => phase.id)], "Foundation picker order changed");
+const specializations = c.learningPaths.slice(9);
+assert.equal(specializations.length, 47);
+for (const slug of c.dashboardLessonPlanOrder.slice(core.length)) {
+  assert.ok(c.referenceSlugs.includes(slug) || specializations.some(path => path.lessons.includes(slug)),
+    "Lesson has no specialization: " + slug);
+}
+assert.deepEqual(Array.from(c.dashboardLessonPlanOrder.slice(0, core.length)), core, "Foundations must open the catalog in order");
+for (const phase of c.foundationPhases) {
+  assert.deepEqual(Array.from(c.getLearningPath(phase.id).lessons), Array.from(phase.lessons), phase.title);
+}
 assert.deepEqual(core.filter(slug => !liveSlugs.has(slug)), [
-  "sampling-representativeness", "regression-gradient-updates", "training-logistic-classifier", "why-linear-models-fail",
+  "quartiles-distributions-outliers", "sampling-representativeness", "random-variables-distributions",
+  "sampling-uncertainty-intervals", "functions-composition", "vectors-geometry",
+  "matrices-linear-transformations", "mse-mae-regression-losses", "derivatives-sensitivity",
+  "partial-derivatives-gradients", "regression-gradient-updates", "learning-rates-convergence",
+  "stochastic-gradient-noise", "overfitting-bias-variance", "logits-sigmoid-softmax",
+  "cross-entropy-logistic-regression", "cross-validation-baselines", "why-linear-models-fail",
+  "vanishing-exploding-gradients", "adaptive-optimizers", "representations-model-inspection",
+  "convolutions-receptive-fields", "embedding-foundations", "multi-head-attention",
+  "positions-masking", "normalization-residuals", "diffusion-denoising",
+  "leakage-selection-bias", "distribution-shift", "label-noise",
+  "experiment-reproducibility", "ablation-studies",
 ]);
 for (const slug of [
-  "normalizing-token-representations",
-  "sampling-representativeness",
-  "visualizing-high-dimensional-data",
-  "evaluating-classifier-rankings",
-  "gated-recurrent-memory",
+  "quartiles-distributions-outliers", "sampling-uncertainty-intervals", "overfitting-bias-variance",
+  "logits-sigmoid-softmax", "cross-entropy-logistic-regression", "cross-validation-baselines",
+  "representations-model-inspection", "convolutions-receptive-fields", "positions-masking",
+  "normalization-residuals", "sampling-representativeness", "visualizing-high-dimensional-data",
+  "evaluating-classifier-rankings", "gated-recurrent-memory",
 ]) {
-  assert.ok(plannedSlugs.has(slug) && !c.getLessonGroup(slug), 'Expected a single planned merger: ' + slug);
+  assert.ok(plannedSlugs.has(slug) && !c.getLessonGroup(slug), "Expected a single planned merger: " + slug);
+}
+for (const slug of plannedSlugs) {
+  assert.ok(!existsSync(resolve(root, "src/modules", slug)), "Planned lesson has a module: " + slug);
 }
 const allGroupedUnits = c.lessonGroups.flatMap(group => Array.from(group.chapters));
 assert.equal(new Set(allGroupedUnits).size, allGroupedUnits.length, "A unit belongs to multiple chapter groups");
@@ -187,9 +204,12 @@ for (const [pathId, excluded] of [
   ["nlp-applications", ["token-classification-entities", "crf-sequence-decoding", "extractive-question-answering"]],
   ["generative", ["mse-mae-regression-losses"]],
 ]) assert.ok(!pathById.get(pathId).lessons.some(slug => excluded.includes(slug)), `Elective entered main path: ${pathId}`);
-assert.ok(planned.find(lesson => lesson.slug === "cross-validation").optionalTopics.some(topic => topic.id === "grouped-validation"));
+assert.ok(planned.find(lesson => lesson.slug === "cross-validation-baselines").optionalTopics.some(topic => topic.id === "grouped-validation"));
 assert.ok(planned.find(lesson => lesson.slug === "mel-frequency-features").optionalTopics.some(topic => topic.id === "mfcc-compression"));
 // Check real component imports so metadata alone cannot establish live coverage.
+assert.deepEqual(readdirSync(resolve(root, "src/modules"), { withFileTypes: true })
+  .filter(entry => entry.isDirectory()).map(entry => entry.name).sort(), [...liveSlugs].sort(),
+  "Module folders differ from published lessons");
 const registry = sourceFile("src/lib/playgrounds.ts");
 const imports = new Map();
 for (const statement of registry.statements) {
@@ -251,5 +271,5 @@ const result = {
   cards: cards.length, paths: c.learningPaths.length, notebooks: notebooks.size,
   excluded: coverage.notebooks.filter(entry => entry.excludedReason).length,
 };
-if (process.argv.includes("--json")) console.log(JSON.stringify({ ...result, order: c.dashboardLessonPlanOrder, paths: c.learningPaths, liveLessons: live, plannedLessons: planned, extensionPlans: extensions, groups: c.lessonGroups, coverage }));
-else console.log(`Curriculum verified: ${result.live} live routes, ${result.planned} planned units / ${result.plannedCards} planned cards, ${result.extensions} planned extensions, ${result.cards} cards, ${result.paths} paths; ${result.notebooks} notebook dispositions (${result.excluded} excluded).`);
+if (process.argv.includes("--json")) console.log(JSON.stringify({ ...result, order: c.dashboardLessonPlanOrder, phases: c.foundationPhases, paths: c.learningPaths, liveLessons: live, plannedLessons: planned, extensionPlans: extensions, groups: c.lessonGroups, coverage }));
+else console.log(`Curriculum verified: ${core.length} foundations in ${c.foundationPhases.length} phases, ${specializations.length} specialization paths, ${result.live} live routes, ${result.planned} planned units / ${result.plannedCards} planned cards, ${result.extensions} planned extensions, ${result.cards} cards, ${result.paths} paths; ${result.notebooks} notebook dispositions (${result.excluded} excluded).`);

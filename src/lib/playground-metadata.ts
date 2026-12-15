@@ -187,30 +187,6 @@ const activePlaygroundDefinitions = [
 
 
   {
-    slug: "positional-encoding-token-order",
-    layout: "guided-discovery",
-    kicker: "Rearrange tokens. Compare identity with position signals.",
-    estimatedDuration: "7 to 10 minutes",
-    learningGoals: ["Separate token identity from zero-based position.", "Compare unchanged, additive and rotary query/key vectors.", "Explain raw-score dependence on relative offsets.", "Transfer a reordered and shifted sequence without language-understanding claims."],
-    title: "Positional Encoding & Token Order",
-    tag: "transformers",
-    summary:
-      "Rearrange tokens and compare position signals that let attention recover word order.",
-    concepts: ["Token order", "Position encodings", "Sequence representations"],
-  },
-  {
-    slug: "context-windows-attention-masks",
-    layout: "guided-discovery",
-    kicker: "Move the context window. See which keys each query may use.",
-    estimatedDuration: "6 to 9 minutes",
-    learningGoals: ["Read query rows and key columns with self-inclusive causal direction.", "Intersect window, direction and padding-key eligibility.", "Separate key exclusion from padding-query policy.", "Transfer to new masks without inventing attention weights."],
-    title: "Context Windows & Attention Masks",
-    tag: "transformers",
-    summary:
-      "Slide a context window and apply masks to see which tokens can attend to which past text.",
-    concepts: ["Context windows", "Attention masks", "Token visibility"],
-  },
-  {
     slug: "llm-loss-perplexity",
     layout: "guided-discovery",
     kicker: "Change a token probability. Compare local cost with sequence cost.",
@@ -323,41 +299,7 @@ const activePlaygroundDefinitions = [
       "Compare predicted confidence bins with observed frequencies to spot overconfident classifiers and LLM answers.",
     concepts: ["Calibration", "Reliability diagrams", "ECE", "Abstention"],
   },
-  {
-    slug: "log-loss-confidence-penalties",
-    layout: "guided-discovery",
-    kicker: "Same labels; different penalties.",
-    estimatedDuration: "6 to 9 minutes",
-    learningGoals: [
-      "Use each known true outcome to determine its probability penalty.",
-      "Explain increasing confident-mistake loss at unchanged accuracy.",
-      "Handle zero and one probabilities without hiding infinite loss.",
-      "Average all examples without omitting mistakes or zero terms.",
-    ],
-    title: "Log Loss Confidence Penalties",
-    tag: "loss",
-    summary:
-      "Move probability mass onto and away from the true class to see confident mistakes get punished.",
-    concepts: ["Log loss", "Confidence", "Prediction penalties"],
-  },
 
-  {
-    slug: "class-score-logits",
-    layout: "guided-discovery",
-    kicker: "Move scores; separate the winner from its gap.",
-    estimatedDuration: "6 to 9 minutes",
-    learningGoals: [
-      "Edit one raw class score and reconstruct the winner and top-two gap.",
-      "Explain common-shift invariance, including negative scores.",
-      "Separate positive scale-dependent margins from probabilities or correctness.",
-      "Handle tied maxima and deterministic class selection.",
-    ],
-    title: "Class Scores & Logits Lab",
-    tag: "classification",
-    summary:
-      "Move raw class scores before converting them into probabilities.",
-    concepts: ["Class scores", "Logits", "Decision margins"],
-  },
   {
     slug: "entropy-information",
     layout: "guided-discovery",
@@ -508,23 +450,6 @@ const activePlaygroundDefinitions = [
     ],
   },
   {
-    slug: "bias-variance-tradeoff",
-    layout: "guided-discovery",
-    title: "Bias-Variance Tradeoff Lab",
-    tag: "generalization",
-    kicker: "Compare repeated fits, not just one training score.",
-    estimatedDuration: "7 to 10 minutes",
-    summary:
-      "Tune model flexibility and see underfitting, useful fit, and overfitting as bias and variance move.",
-    concepts: ["Bias", "Variance", "Model flexibility"],
-    learningGoals: [
-      "Separate average-fit bias from repeated-training variance at a fixed prediction location.",
-      "Reconstruct expected squared error with independent response noise.",
-      "Reject zero-training-error and universal model-complexity guarantees.",
-      "Transfer to a new noise and probe condition without conflating one fit with an expectation.",
-    ],
-  },
-  {
     slug: "train-test-generalization",
     layout: "guided-discovery",
     title: "Train/Test Split & Generalization Lab",
@@ -662,28 +587,6 @@ const activePlaygroundDefinitions = [
     ],
   },
   {
-    slug: "range-quartiles-iqr",
-    layout: "guided-discovery",
-    title: "Range, Quartiles & IQR Explorer",
-    tag: "statistics",
-    kicker:
-      "Move one value and compare the full span with the middle half.",
-    summary:
-      "Predict, move one value, and explain how range and IQR change. Read aligned number lines, a box plot, and the sorted pairs that determine each quartile.",
-    estimatedDuration: "5 to 7 minutes",
-    concepts: [
-      "Range",
-      "Quartiles",
-      "Interquartile range",
-      "Box plots",
-    ],
-    learningGoals: [
-      "Understand range as the distance from minimum to maximum.",
-      "See how quartiles split sorted data into lower, middle, and upper sections.",
-      "Recognize why IQR describes the middle 50% and resists outliers better than range.",
-    ],
-  },
-  {
     slug: "variance-standard-deviation",
     layout: "guided-discovery",
     title: "Variance & Standard Deviation Lab",
@@ -703,28 +606,6 @@ const activePlaygroundDefinitions = [
       "Understand deviations as signed distances from the mean.",
       "See why squaring deviations makes far-away values dominate variance.",
       "Recognize standard deviation as a typical distance from the mean in the original units.",
-    ],
-  },
-  {
-    slug: "shape-skew-outliers",
-    layout: "guided-discovery",
-    title: "Shape, Skew & Outliers Lab",
-    tag: "statistics",
-    kicker:
-      "Move one point and read piles, tails, and gaps before choosing a summary.",
-    summary:
-      "Explore four distribution shapes, compare the same points before and after a move, and discover what histograms, box plots, and robust summaries reveal or hide.",
-    estimatedDuration: "5 to 7 minutes",
-    concepts: [
-      "Histograms",
-      "Skew",
-      "Outliers",
-      "Robust summaries",
-    ],
-    learningGoals: [
-      "Recognize distribution shape from pile-ups, tails, and clusters.",
-      "See how outliers can pull the mean and range more than the median and IQR.",
-      "Understand why a histogram and box plot explain what one summary number hides.",
     ],
   },
   {
@@ -959,38 +840,6 @@ const activePlaygroundDefinitions = [
     ],
   },
   {
-    slug: "confidence-intervals",
-    layout: "guided-discovery",
-    title: "Confidence Intervals Explorer",
-    tag: "inference",
-    kicker: "See which repeated intervals capture the fixed true mean.",
-    summary: "Run many simulated samples and show which intervals capture the true population value.",
-    estimatedDuration: "7 to 10 minutes",
-    concepts: ["Confidence intervals", "Coverage", "Interval width"],
-    learningGoals: [
-      "Distinguish fixed population truth from moving sample means and intervals.",
-      "Separate finite coverage from a selected repeated-procedure confidence level.",
-      "Explain confidence-width and size-precision tradeoffs under a stated model.",
-      "Reject posterior, individual-value and guaranteed-coverage claims while transferring to another batch.",
-    ],
-  },
-  {
-    slug: "margin-of-error-sample-size",
-    layout: "guided-discovery",
-    title: "Margin of Error & Sample Size Lab",
-    tag: "inference",
-    kicker: "Trade sample size against confidence and interval width.",
-    summary: "Change sample size and confidence level to see interval width expand or shrink.",
-    estimatedDuration: "6 to 9 minutes",
-    concepts: ["Margin of error", "Sample size", "Confidence level"],
-    learningGoals: [
-      "Use the square-root size rule without changing selected confidence.",
-      "Explain higher confidence through critical distance and interval width.",
-      "Separate known spread, SE, half-width, full width and unobserved actual error.",
-      "Transfer precision tradeoffs to different size, spread and confidence settings.",
-    ],
-  },
-  {
     slug: "central-limit-theorem",
     layout: "guided-discovery",
     title: "Central Limit Theorem Lab",
@@ -1004,44 +853,6 @@ const activePlaygroundDefinitions = [
       "Compare approximate mean distributions from discrete non-normal observations.",
       "Reject standardization-as-normality and universal finite-size thresholds.",
       "Interpret source-dependent approximation without exact finite or monotone guarantees and transfer to another interval.",
-    ],
-  },
-  {
-    slug: "sampling-distributions-standard-error",
-    layout: "guided-discovery",
-    title: "Sampling Distributions & Standard Error",
-    tag: "inference",
-    kicker: "Repeat samples. Measure how their means vary.",
-    summary: "Repeat samples and watch estimate-to-estimate spread become standard error.",
-    estimatedDuration: "6 to 9 minutes",
-    concepts: ["Sampling distributions", "Standard error", "Estimate spread"],
-    learningGoals: [
-      "Distinguish individual values from sample means and their sampling distribution.",
-      "Use the square-root size rule under independent replacement sampling.",
-      "Separate source mean and spread, repetition count and within-sample size.",
-      "Distinguish theoretical SE, finite batch SD and one selected error without guaranteed bounds.",
-    ],
-  },
-  {
-    slug: "overfitting",
-    layout: "guided-discovery",
-    title: "Overfitting Lab",
-    tag: "generalization",
-    kicker:
-      "Raise model complexity and watch memorization beat training loss while future error gets worse.",
-    summary:
-      "Fit polynomial curves to noisy training dots, then compare them against held-out test dots. The lab shows why the lowest training loss can be the wrong model when a wiggly curve starts chasing noise.",
-    estimatedDuration: "5 to 7 minutes",
-    concepts: [
-      "Model complexity",
-      "Training loss",
-      "Test loss",
-      "Generalization",
-    ],
-    learningGoals: [
-      "See how higher model complexity can keep reducing training error.",
-      "Understand why test error can rise when a curve memorizes noisy training examples.",
-      "Recognize the useful middle between underfitting and overfitting.",
     ],
   },
   {
@@ -1064,50 +875,6 @@ const activePlaygroundDefinitions = [
       "See how a score threshold converts model confidence into a yes/no prediction.",
       "Understand why lowering a threshold usually raises recall while adding false positives.",
       "Recognize how precision, recall, and F1 summarize different mistake costs.",
-    ],
-  },
-  {
-    slug: "softmax-temperature",
-    layout: "guided-discovery",
-    title: "Softmax Temperature Lab",
-    tag: "probability",
-    kicker:
-      "Separate score changes from temperature changes and compare normalized probabilities.",
-    summary:
-      "Edit four class logits and tune positive temperature to explore normalization, concentration, ranking and ties. Compare equal-score and close-call cases without treating a sharp distribution as proof of correctness.",
-    estimatedDuration: "5 to 7 minutes",
-    concepts: [
-      "Raw logits",
-      "Softmax normalization",
-      "Temperature scaling",
-      "Confidence",
-    ],
-    learningGoals: [
-      "Understand how softmax turns raw logits into a probability distribution.",
-      "See why temperature changes confidence while preserving the class ranking.",
-      "Recognize the difference between a sharp and a high-entropy prediction.",
-    ],
-  },
-  {
-    slug: "categorical-cross-entropy",
-    layout: "guided-discovery",
-    title: "Cross Entropy Loss",
-    tag: "loss",
-    kicker:
-      "Move probability mass around and watch classification penalties update instantly.",
-    summary:
-      "Switch between binary, categorical, and multi-label cross entropy. Choose targets, edit predicted probabilities, and see why the loss rewards confidence on the outcomes that are actually true.",
-    estimatedDuration: "5 to 7 minutes",
-    concepts: [
-      "Binary targets",
-      "One-hot targets",
-      "Multi-hot targets",
-      "Predicted probabilities",
-    ],
-    learningGoals: [
-      "Understand how binary cross entropy penalizes a yes/no prediction.",
-      "See why categorical cross entropy uses the predicted probability assigned to the one true class.",
-      "Recognize that multi-label cross entropy treats every label as an independent binary question.",
     ],
   },
   {
@@ -1285,30 +1052,6 @@ const activePlaygroundDefinitions = [
     ],
   },
   {
-    slug: "convolution-filter-lab",
-    layout: "guided-discovery",
-    title: "Convolution Filter Lab",
-    tag: "computer vision",
-    kicker:
-      "Slide a small grid of weights and trace one image patch into one output.",
-    summary:
-      "Compare Edge, Blur, and Sharpen on three tiny images. Trace exact patch products into a selectable output map, then predict how stride and zero padding change it.",
-    estimatedDuration: "7 to 10 minutes",
-    concepts: [
-      "Convolution kernels",
-      "Stride",
-      "Padding",
-      "Feature maps",
-    ],
-    learningGoals: [
-      "Explain one convolution output cell as a weighted sum of a local patch and kernel.",
-      "Connect the highlighted image window to the patch, product table, formula, and feature-map cell.",
-      "Compare how different 3x3 kernels ask different local questions of the same image.",
-      "Explain how stride changes sampled windows and output size.",
-      "Explain zero padding and recognize filter responses caused by border zeros.",
-    ],
-  },
-  {
     slug: "pytorch-image-augmentations",
     title: "PyTorch Image Transforms",
     layout: "guided-discovery",
@@ -1357,23 +1100,6 @@ const activePlaygroundDefinitions = [
       "Distinguish scale’s effect on spread from shift’s effect on center.",
       "Show how an outlier changes its batchmates during training.",
       "Explain why frozen inference statistics remove dependence on batchmates without forcing an arriving batch to zero mean.",
-    ],
-  },
-  {
-    slug: "mnist-mlp-inference-debugger",
-    layout: "guided-discovery",
-    title: "MNIST MLP Inference Debugger",
-    tag: "neural networks",
-    kicker: "Draw an input, trace fixed weights, and question the prediction.",
-    summary: "Inspect real WebGPU inference from input preprocessing to hidden neuron sums, softmax probabilities and local score saliency. Sampled views never change the model.",
-    estimatedDuration: "6 to 9 minutes",
-    concepts: ["MLP inference", "Input preprocessing", "WebGPU", "Softmax", "Local score saliency"],
-    learningGoals: [
-      "Trace 28×28 brightness values through the default model’s input contract and fixed weights.",
-      "Distinguish relative class probabilities from correctness or digit presence.",
-      "Reconcile signed contributions, remaining terms, bias and activation from the actual GPU trace.",
-      "Distinguish sampled graph filtering from model pruning or training.",
-      "Interpret local score sensitivity and rerun a finite pixel intervention.",
     ],
   },
   {

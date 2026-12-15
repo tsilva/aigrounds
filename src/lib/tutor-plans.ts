@@ -10,8 +10,6 @@ import { ragTutorPlan } from "@/modules/rag-groundedness-metrics/learning-experi
 import { preferenceTutorPlan } from "@/modules/preference-judge-metrics/learning-experiments";
 import { benchmarkTutorPlan } from "@/modules/benchmark-scores-pass-k/learning-experiments";
 import { referenceTutorPlan } from "@/modules/reference-answer-metrics/learning-experiments";
-import { positionTutorPlan } from "@/modules/positional-encoding-token-order/learning-experiments";
-import { maskTutorPlan } from "@/modules/context-windows-attention-masks/learning-experiments";
 import { perplexityTutorPlan } from "@/modules/llm-loss-perplexity/learning-experiments";
 import { forwardTutorPlan } from "@/modules/neural-network-forward-pass/learning-experiments";
 import { activationTutorPlan } from "@/modules/activation-functions/learning-experiments";
@@ -20,8 +18,6 @@ import { kmeansTutorPlan } from "@/modules/k-means-clustering/learning-experimen
 import { regularizationTutorPlan } from "@/modules/regularization/learning-experiments";
 import { contrastiveTutorPlan } from "@/modules/contrastive-loss/learning-experiments";
 import { calibrationTutorPlan } from "@/modules/calibration-reliability-diagrams/learning-experiments";
-import { penaltyTutorPlan } from "@/modules/log-loss-confidence-penalties/learning-experiments";
-import { scoreTutorPlan } from "@/modules/class-score-logits/learning-experiments";
 import { entropyTutorPlan } from "@/modules/entropy-information/learning-experiments";
 import { rankingTutorPlan } from "@/modules/retrieval-ranking-metrics/learning-experiments";
 import { retrievalTutorPlan } from "@/modules/embedding-retrieval/learning-experiments";
@@ -31,7 +27,6 @@ import { vectorTutorPlan } from "@/modules/vector-geometry-similarity/learning-e
 import { distanceTutorPlan } from "@/modules/distance-metrics/learning-experiments";
 import { scalingTutorPlan } from "@/modules/feature-scaling/learning-experiments";
 import { classificationTutorPlan } from "@/modules/classification-metrics-foundations/learning-experiments";
-import { biasTutorPlan as tradeoffTutorPlan } from "@/modules/bias-variance-tradeoff/learning-experiments";
 import { generalizationTutorPlan } from "@/modules/train-test-generalization/learning-experiments";
 import { diagnosticsTutorPlan } from "@/modules/r-squared-residual-diagnostics/learning-experiments";
 import { landscapeTutorPlan } from "@/modules/least-squares-loss-landscape/learning-experiments";
@@ -42,10 +37,7 @@ import { covarianceTutorPlan } from "@/modules/covariance-correlation/learning-e
 import { powerTutorPlan } from "@/modules/power-effect-size-sample-size/learning-experiments";
 import { errorsTutorPlan } from "@/modules/type-i-type-ii-errors/learning-experiments";
 import { testingTutorPlan } from "@/modules/hypothesis-testing-basics/learning-experiments";
-import { intervalTutorPlan } from "@/modules/confidence-intervals/learning-experiments";
-import { marginTutorPlan } from "@/modules/margin-of-error-sample-size/learning-experiments";
 import { cltTutorPlan } from "@/modules/central-limit-theorem/learning-experiments";
-import { seTutorPlan } from "@/modules/sampling-distributions-standard-error/learning-experiments";
 import { normalTutorPlan } from "@/modules/normal-distribution-z-scores/learning-experiments";
 import { areaTutorPlan } from "@/modules/pdf-cdf-probability-area/learning-experiments";
 import { llnTutorPlan } from "@/modules/law-large-numbers-simulation/learning-experiments";
@@ -53,17 +45,13 @@ import { mctsTutorPlan } from "@/modules/monte-carlo-tree-search/learning-experi
 import { atlasTutorPlan } from "@/modules/ai-concept-atlas/learning-experiments";
 import { proofTutorPlan } from "@/modules/zero-knowledge-proofs/learning-experiments";
 import { autogradTutorPlan } from "@/modules/autograd-graphs/learning-experiments";
-import { mnistTutorPlan } from "@/modules/mnist-mlp-inference-debugger/learning-experiments";
 import { quantizationTutorPlan } from "@/modules/linear-quantization-int4/learning-experiments";
 import { attentionTutorPlan } from "@/modules/transformer-attention/learning-experiments";
 import { bpeTutorPlan } from "@/modules/byte-pair-encoding/learning-experiments";
 import { tensorTutorPlan } from "@/modules/tensor-shape-broadcasting/learning-experiments";
 import { gradientTutorPlan } from "@/modules/gradient-descent/learning-experiments";
 import { klTutorPlan } from "@/modules/kl-divergence/learning-experiments";
-import { lossTutorPlan } from "@/modules/categorical-cross-entropy/learning-experiments";
-import { softmaxTutorPlan } from "@/modules/softmax-temperature/learning-experiments";
 import { thresholdTutorPlan } from "@/modules/confusion-matrix-thresholds/learning-experiments";
-import { fitTutorPlan } from "@/modules/overfitting/learning-experiments";
 import { arrivalTutorPlan } from "@/modules/waiting-arrival-distributions/learning-experiments";
 import { distributionTutorPlan } from "@/modules/bernoulli-categorical-binomial/learning-experiments";
 import { payoffTutorPlan } from "@/modules/expected-value-risk/learning-experiments";
@@ -118,8 +106,6 @@ export const playgroundTutorPlans = {
   "preference-judge-metrics": preferenceTutorPlan,
   "benchmark-scores-pass-k": benchmarkTutorPlan,
   "reference-answer-metrics": referenceTutorPlan,
-  "positional-encoding-token-order": positionTutorPlan,
-  "context-windows-attention-masks": maskTutorPlan,
   "llm-loss-perplexity": perplexityTutorPlan,
   "neural-network-forward-pass": forwardTutorPlan,
   "activation-functions": activationTutorPlan,
@@ -128,8 +114,6 @@ export const playgroundTutorPlans = {
   "regularization": regularizationTutorPlan,
   "contrastive-loss": contrastiveTutorPlan,
   "calibration-reliability-diagrams": calibrationTutorPlan,
-  "log-loss-confidence-penalties": penaltyTutorPlan,
-  "class-score-logits": scoreTutorPlan,
   "entropy-information": entropyTutorPlan,
   "retrieval-ranking-metrics": rankingTutorPlan,
   "embedding-retrieval": retrievalTutorPlan,
@@ -139,7 +123,6 @@ export const playgroundTutorPlans = {
   "distance-metrics": distanceTutorPlan,
   "feature-scaling": scalingTutorPlan,
   "classification-metrics-foundations": classificationTutorPlan,
-  "bias-variance-tradeoff": tradeoffTutorPlan,
   "train-test-generalization": generalizationTutorPlan,
   "r-squared-residual-diagnostics": diagnosticsTutorPlan,
   "least-squares-loss-landscape": landscapeTutorPlan,
@@ -198,56 +181,6 @@ export const playgroundTutorPlans = {
       },
     ],
   },
-  "range-quartiles-iqr": {
-    intro:
-      "Predict, move one value, and explain the change in range and IQR. Follow the three on-page experiments or discuss them here.",
-    whyItMatters:
-      "A center value does not tell you how scattered the data is. Range measures the full span; IQR measures the span between the two quartiles, so the two can react differently to the same change.",
-    openingMessage:
-      "You need only number order, subtraction, and averaging two numbers. The on-page experiments work independently of this chat.\n\nRange is maximum minus minimum. The median is the fifth sorted value in this nine-value lesson. To find quartiles, exclude the median: Q1 averages the middle two values of the lower half; Q3 averages the middle two of the upper half. IQR means interquartile range: Q3 minus Q1. The box spans Q1 to Q3, with the median marked inside. This lesson's whiskers show min and max. Other quartile and whisker conventions exist.\n\nChoose Experiment, then Reset to begin Move an edge. Before moving I from 58 to 92, predict which measure changes: only range, only IQR, both, or neither. Choose your prediction on the page, or tell me your reasoning here.",
-    masteryCriteria: [
-      "Computes range as maximum minus minimum and connects it to the full span.",
-      "Finds Q1 and Q3 from the middle pairs of the sorted halves, excluding the overall median.",
-      "Computes IQR as Q3 minus Q1 and connects it to the box width.",
-      "Explains why moving the largest value farther outward can change range while preserving IQR.",
-      "Predicts and explains IQR changes when a quartile contributor moves or sorted positions change.",
-    ],
-    steps: [
-      {
-        title: "Move an edge",
-        experiment:
-          "Choose Experiment and Reset if starting over. In Move an edge, choose a prediction; this restores the starting values. Move only I from 58 to 92 using its dot, arrow keys, or Point I value. Compare the Range and IQR before/now calculations and the outlined pairs in Sorted values. Choose an explanation, then press Check explanation.",
-        predictionQuestion:
-          "If I moves from 58 to 92, which spread measure will change?",
-        observationPrompt:
-          "What changed in range? Did either outlined quartile pair change? Explain before proceeding.",
-        takeaway:
-          "Range grows from 40 to 74. IQR stays at 20 because Q1 remains 26 and Q3 remains 46. This outward move leaves their contributing pairs unchanged.",
-      },
-      {
-        title: "Move a quartile",
-        experiment:
-          "After explaining the first experiment, press Next: Move a quartile. Choose a prediction, then move only H from 48 to 68 using its dot or Point H value. Read Q3's calculation in Sorted values and compare Range with IQR. Choose an explanation and press Check explanation.",
-        predictionQuestion:
-          "If H moves from 48 to 68 while I stays at 92, which spread measure will change?",
-        observationPrompt:
-          "How did H change Q3? Why did the range stay at 74?",
-        takeaway:
-          "Q3 changes from (44 + 48) / 2 = 46 to (44 + 68) / 2 = 56. IQR grows from 20 to 30; range stays at 74 because the extremes are unchanged.",
-      },
-      {
-        title: "Try new data",
-        experiment:
-          "After explaining Move a quartile, press Next: Try new data. Inspect the new values. Choose a prediction, then move only I from 88 to 30 using its dot or Point I value. Find its new position in Sorted values, identify the new maximum and the new upper-half pair, choose an explanation, and press Check explanation. Wide Middle and Outlier are optional free-exploration presets; Return to experiment restores the current exercise.",
-        predictionQuestion:
-          "In this new dataset, I moves from 88 to 30, into the middle. Which spread measure will change?",
-        observationPrompt:
-          "Which point became the maximum? Which two values now determine Q3? Why did IQR change this time?",
-        takeaway:
-          "H at 44 becomes the maximum. Q3 changes from (40 + 44) / 2 = 42 to (36 + 40) / 2 = 38. Range falls from 78 to 34 and IQR from 20 to 16. Resistance to extremes does not mean IQR never changes.",
-      },
-    ],
-  },
   "variance-standard-deviation": {
     intro:
       "Work through three spread experiments. Predict how distances from the mean behave, then connect deviations, variance, and standard deviation.",
@@ -301,54 +234,10 @@ export const playgroundTutorPlans = {
   },
   "transformer-attention": attentionTutorPlan,
   "byte-pair-encoding": bpeTutorPlan,
-  "shape-skew-outliers": {
-    intro: "Four experiments and a transfer check compare shape and summaries while moving only point M.",
-    whyItMatters: "A center or spread number can hide tails, gaps and groups. Seeing the distribution helps choose evidence for the question instead of treating one statistic as the whole story.",
-    openingMessage: "You need averages, sorted middles and subtraction. A histogram groups values into intervals; skew names the direction of a sparse tail. IQR is Q3 minus Q1, the spread of the middle half. Robust means less sensitive to extreme points, not unchanging.\n\nThere are 12 fixed points and one movable point M. Choose a rail prediction to restore the experiment’s start, move M with its dot or Point M value, then explain. Reset restarts the current experiment. Start comparisons always use the same 13 points.\n\nExperiment 1 starts at Right Skew with M = 94. Predict what changes when M moves to 100 before trying it. Share your prediction here or in the rail.",
-    masteryCriteria: [
-      "Reads skew direction from the tail rather than the main pile or a mean cutoff.",
-      "Explains why moving within one histogram bin can leave counts unchanged.",
-      "Compares mean/range sensitivity with median/IQR without claiming invariance.",
-      "Uses histogram and exact values to identify groups and gaps hidden by a center or box.",
-      "Distinguishes a movable point from an outlier flag and chooses evidence for a new point.",
-    ],
-    steps: [
-      {
-        title: "Follow a tail",
-        experiment: "In Right Skew, choose a prediction and move Point M value from 94 to 100. Compare the last histogram bin and M on the number line.",
-        predictionQuestion: "What changes when M moves from 94 to 100?",
-        observationPrompt: "Did the bin count change? Which exact endpoint moved?",
-        takeaway: "The high-value endpoint extends but the 90–100 bin still contains one point. Skew refers to the tail direction; bins hide movement within their interval.",
-      },
-      {
-        title: "Stretch one edge",
-        experiment: "Choose Balanced or Next experiment. Predict, then move M from 50 to 100. Compare all four Start values and changes in Live shape summaries.",
-        predictionQuestion: "Which pair changes more here: mean/range or median/IQR?",
-        observationPrompt: "What changed in the extremes, sum and middle sorted positions?",
-        takeaway: "Mean uses every value and range uses extremes. Median and IQR follow middle positions and can change less without being fixed.",
-      },
-      {
-        title: "Read the other direction",
-        experiment: "In Left Skew, predict then move M from 6 to 0. Locate the main high-value pile and the sparse low-value tail.",
-        predictionQuestion: "Which direction does the tail extend?",
-        observationPrompt: "Where are most values and where does the sparse tail reach?",
-        takeaway: "The left tail reaches toward small values. The mean–median gap alone cannot prove shape.",
-      },
-      {
-        title: "Find what a center hides",
-        experiment: "In Two Clusters, predict then move M from 96 to 50. Compare the histogram and sorted values with the center and box. Then use Try the transfer check and set M to 60.",
-        predictionQuestion: "Does placing one point in the gap merge the two groups?",
-        observationPrompt: "How many points remain below 40 and above 60? What evidence would you report for M = 60?",
-        takeaway: "The two groups remain. A center or box cannot reveal every gap. Report shape alongside appropriate center and spread. The optional screening rule flags values beyond 1.5 IQR fences for investigation; the displayed whiskers span min to max, not Tukey fences.",
-      },
-    ],
-  },
-  "categorical-cross-entropy": lossTutorPlan,
   "kl-divergence": klTutorPlan,
   "probability-rules": probabilityTutorPlan,
   "conditional-probability": conditionalTutorPlan,
   "bayes-rule": bayesTutorPlan,
-  "softmax-temperature": softmaxTutorPlan,
   "gradient-descent": gradientTutorPlan,
   "expected-value-risk": payoffTutorPlan,
   "law-large-numbers-simulation": llnTutorPlan,
@@ -357,15 +246,11 @@ export const playgroundTutorPlans = {
   "power-effect-size-sample-size": powerTutorPlan,
   "type-i-type-ii-errors": errorsTutorPlan,
   "hypothesis-testing-basics": testingTutorPlan,
-  "confidence-intervals": intervalTutorPlan,
-  "margin-of-error-sample-size": marginTutorPlan,
   "central-limit-theorem": cltTutorPlan,
-  "sampling-distributions-standard-error": seTutorPlan,
   "bernoulli-categorical-binomial": distributionTutorPlan,
   "waiting-arrival-distributions": arrivalTutorPlan,
   "monte-carlo-tree-search": mctsTutorPlan,
   "confusion-matrix-thresholds": thresholdTutorPlan,
-  overfitting: fitTutorPlan,
   "matrix-multiplication": {
     intro:
       "Work through three matrix multiplication experiments. Predict which shapes work, pick one output cell, then connect every product cell to a row-column dot product.",
@@ -431,7 +316,6 @@ export const playgroundTutorPlans = {
       { title: "Use a frozen reference", experiment: "Next experiment starts Outlier, Batch size 8, Training. Predict first, then choose Inference. Read Used mean/variance, z mean and optional Per-example exact values and both references.", predictionQuestion: "Must the arriving batch have normalized mean zero in Inference?", observationPrompt: "Compare current mean1.3125 with frozen1.05 and reference variance3.4225; why is mean(z) about .142?", takeaway: "With tracked running statistics, evaluation uses a frozen reference and still applies Scale/Shift. Current batch mean need not match it. Presets are illustrative frozen estimates, not simulated training history. Transfer check: in Outlier Inference, increase Batch size7→8 while holding Scale1.5, Shift−.5 and Example1: existing z/y stay fixed although aggregate statistics can change." },
     ],
   },
-  "mnist-mlp-inference-debugger": mnistTutorPlan,
   "backpropagation-inspector": {
     intro:
       "Inspect one sigmoid output layer through four Predict → Try → Explain experiments. Compare local gradients, flip only the target, scale a previewed step, and follow signals to cached hidden activations. The visual computation sits above its equivalent matrix form so learners can compare the same values.",
@@ -550,89 +434,6 @@ export const playgroundTutorPlans = {
         }
     ]
 },
-  "convolution-filter-lab": {
-    intro:
-      "Use five prediction → try → explanation experiments, then a border-response transfer check. The image window, exact products, and selected output are linked.",
-    whyItMatters:
-      "Image models reuse a small grid of weights across local neighborhoods. Tracing one weighted sum reveals what a filter detects and why stride and boundary assumptions matter.",
-    openingMessage:
-      "You only need addition, signed multiplication, and averages; no computer-vision background. A kernel is a small grid of weights. An output map contains one weighted sum per image window. Rows and columns count from 0.\n\nThe rail has five experiments and a transfer check. Choose a prediction there to restore its starting settings, try the named control, then explain the result. Reset restarts the current experiment. You can explore any image or filter at any time.\n\nStart with Experiment 1, Ramp, Edge, Stride 1, Zero padding 1, y[1,1]. First prediction: switching to Blur, what will y[1,1] become: 2, 6, or 18? Share your prediction before trying it.",
-    masteryCriteria: [
-      "Calculates one output by multiplying matching patch and kernel positions and adding all nine products.",
-      "Maps a selected output cell to its image window and explains that moving reuses fixed weights.",
-      "Compares Edge column differences, Blur averaging, and Sharpen local contrast without assuming outputs stay in the image range.",
-      "Explains stride as window step and uses floor((5 + 2p - 3) / s) + 1 to predict output dimensions.",
-      "Explains zero padding as an outside-image assumption and identifies a border-created negative Edge response.",
-    ],
-    steps: [
-      {
-        title: "One patch, one number",
-        experiment:
-          "In Experiment 1 choose a prediction, which restores Ramp, Edge, Stride 1, Zero padding 1, Output row 1 and Output column 1. Select Blur. Inspect Image patch, Kernel weights, Products, Row sums, and Selected sum. Answer the rail explanation before Next experiment.",
-        predictionQuestion:
-          "Switching to Blur on the three rows of 1, 2, 3, what will y[1,1] become: 2, 6, or 18?",
-        observationPrompt:
-          "How do the nine exact Products and Row sums produce the selected output?",
-        takeaway:
-          "Blur weights each value by 1/9; the patch total is 18 and the output is 2. The center happens to equal this average, but all nine values contribute. Products are elementwise, not matrix multiplication.",
-      },
-      {
-        title: "Same weights, new patch",
-        experiment:
-          "Use Next experiment and choose a prediction in Experiment 2. Use Move window right once or set Output column to 2. Keep Ramp, Blur, Stride 1, Zero padding 1 and Output row 1. Compare the patch and weights.",
-        predictionQuestion:
-          "Moving one output cell right, does the patch change, do the weights change, or do both change?",
-        observationPrompt:
-          "What changed in Image patch and Kernel weights as the selected output moved from y[1,1] to y[1,2]?",
-        takeaway:
-          "The patch rows change from 1,2,3 to 2,3,4 and the Blur output becomes 3. The same weights are reused. The complete output map is computed immediately; selection inspects a calculation, not a visit/completion state.",
-      },
-      {
-        title: "Choose the local question",
-        experiment:
-          "Use Next experiment and choose a prediction in Experiment 3. This restores Single spot, Blur, Stride 1, Zero padding 1, Output row 2 and Output column 2. Select Sharpen, leaving the position unchanged. Compare the center product and Selected sum.",
-        predictionQuestion:
-          "For a center pixel of 9 with zero neighbors, will Sharpen output 45, 9, or 1?",
-        observationPrompt:
-          "What is the center product, and which neighbor products contribute?",
-        takeaway:
-          "Sharpen gives 9×5=45 while Blur gives 9/9=1 on this patch. Edge compares the right and left columns. Outputs can exceed the input range or be negative. These are fixed demonstration filters; changing filters does not train or replace the image.",
-      },
-      {
-        title: "Skip window positions",
-        experiment:
-          "Use Next experiment and choose a prediction in Experiment 4. Set Stride to 2; keep Ramp, Edge and Zero padding 1. Read Output size and inspect the highlighted window. Use Output row and Output column or arrow keys on an output cell to inspect other sampled positions.",
-        predictionQuestion:
-          "Keeping zero padding at 1, does Stride 2 produce a 3×3, 5×5, or 2×2 output?",
-        observationPrompt:
-          "What start positions can a 3×3 window use on the 7×7 padded image when stepping by two?",
-        takeaway:
-          "Positions 0,2,4 fit, producing 3×3. Stride samples fewer windows without resizing the image or averaging output cells. The dimension formula assumes this 5×5 image, fixed 3×3 kernel and no dilation.",
-      },
-      {
-        title: "Give borders a neighborhood",
-        experiment:
-          "Use Next experiment and choose a prediction in Experiment 5. This restores Ramp, Blur, Stride 1, Zero padding 0 and y[0,0]. Set Zero padding to 1. Compare padded-image and output sizes and trace the new top-left patch.",
-        predictionQuestion:
-          "With Stride 1, does adding one ring of zero padding make the output 5×5, 3×3, or 7×7?",
-        observationPrompt:
-          "Which zeros are padding, and what do their products contribute to the new y[0,0]?",
-        takeaway:
-          "The input becomes 7×7 and output becomes 5×5. The new top-left patch has six padded zeros and Blur output 2/3. The same output index now covers a different image window. Padding enables border-centered windows, assumes zero outside the image, and can affect responses; it does not recover true missing pixels.",
-      },
-      {
-        title: "A border can look like an edge",
-        experiment:
-          "Use Try the transfer check and choose a prediction. The start is Step edge, Edge, Stride 1, Zero padding 1, Output row 2 and Output column 3. Use Move window right once. Trace Products at y[2,4], then explain in the rail. Restart experiments is available after the explanation succeeds.",
-        predictionQuestion:
-          "Moving right from a flat patch of fives into the padded border, will Edge output a negative value, zero, or a positive value?",
-        observationPrompt:
-          "Why did a flat part of the original image give a negative response?",
-        takeaway:
-          "The patch has rows of 5, 5, 0. The right-column sum of 0 minus the left-column sum of 15 gives −15. Padding created the apparent drop; negative responses are valid. The layer uses displayed weights without flipping, the cross-correlation convention used in CNNs; one input channel, no bias or activation.",
-      },
-    ],
-  },
   "label-mixing-image-transforms": {
     "intro": "Five prediction \u2192 try \u2192 explanation experiments and transfer connect paired pixel construction, actual CutMix area, class targets and numeric fixed-model loss.",
     "whyItMatters": "Mixing inputs requires a matching target rule. Measuring real patch area and tracing weighted loss prevents confusion between requested coefficients, semantic content and model probabilities.",

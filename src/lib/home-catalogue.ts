@@ -69,7 +69,7 @@ export function selectCatalogue(
   const pathCards = pathIndex < 0 ? cards : cards.flatMap(card => {
     const membership = card.pathSteps.find(([index]) => index === pathIndex);
     if (!membership) return [];
-    return [{ ...card, step: membership[1], level: "path step" }];
+    return [{ ...card, step: membership[1], level: pathIndex === 0 ? card.level : "path step" }];
   });
   const visible = pathCards.filter(card => {
     if (filters.availableOnly && card.status !== "live") return false;

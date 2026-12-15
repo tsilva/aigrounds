@@ -10,8 +10,6 @@ import { RagPlayground } from "@/modules/rag-groundedness-metrics/RagPlayground"
 import { PreferencePlayground } from "@/modules/preference-judge-metrics/PreferencePlayground";
 import { BenchmarkPlayground } from "@/modules/benchmark-scores-pass-k/BenchmarkPlayground";
 import { ReferencePlayground } from "@/modules/reference-answer-metrics/ReferencePlayground";
-import { PositionPlayground } from "@/modules/positional-encoding-token-order/PositionPlayground";
-import { MaskPlayground } from "@/modules/context-windows-attention-masks/MaskPlayground";
 import { PerplexityPlayground } from "@/modules/llm-loss-perplexity/PerplexityPlayground";
 import { ForwardPassPlayground } from "@/modules/neural-network-forward-pass/ForwardPassPlayground";
 import { ActivationPlayground } from "@/modules/activation-functions/ActivationPlayground";
@@ -20,8 +18,6 @@ import { KMeansPlayground } from "@/modules/k-means-clustering/KMeansPlayground"
 import { RegularizationPlayground } from "@/modules/regularization/RegularizationPlayground";
 import { ContrastivePlayground } from "@/modules/contrastive-loss/ContrastivePlayground";
 import { CalibrationPlayground } from "@/modules/calibration-reliability-diagrams/CalibrationPlayground";
-import { LogLossPlayground } from "@/modules/log-loss-confidence-penalties/LogLossPlayground";
-import { ClassScorePlayground } from "@/modules/class-score-logits/ClassScorePlayground";
 import { EntropyPlayground } from "@/modules/entropy-information/EntropyPlayground";
 import { RankingPlayground } from "@/modules/retrieval-ranking-metrics/RankingPlayground";
 import { RetrievalPlayground } from "@/modules/embedding-retrieval/RetrievalPlayground";
@@ -31,7 +27,6 @@ import { VectorPlayground } from "@/modules/vector-geometry-similarity/VectorPla
 import { DistancePlayground } from "@/modules/distance-metrics/DistancePlayground";
 import { ScalingPlayground } from "@/modules/feature-scaling/ScalingPlayground";
 import { ClassificationPlayground } from "@/modules/classification-metrics-foundations/ClassificationPlayground";
-import { BiasVariancePlayground } from "@/modules/bias-variance-tradeoff/BiasVariancePlayground";
 import { GeneralizationPlayground } from "@/modules/train-test-generalization/GeneralizationPlayground";
 import { DiagnosticsPlayground } from "@/modules/r-squared-residual-diagnostics/DiagnosticsPlayground";
 import { LandscapePlayground } from "@/modules/least-squares-loss-landscape/LandscapePlayground";
@@ -42,10 +37,7 @@ import { CovariancePlayground } from "@/modules/covariance-correlation/Covarianc
 import { PowerPlayground } from "@/modules/power-effect-size-sample-size/PowerPlayground";
 import { ErrorsPlayground } from "@/modules/type-i-type-ii-errors/ErrorsPlayground";
 import { TestingPlayground } from "@/modules/hypothesis-testing-basics/TestingPlayground";
-import { IntervalsPlayground } from "@/modules/confidence-intervals/IntervalsPlayground";
-import { MarginPlayground } from "@/modules/margin-of-error-sample-size/MarginPlayground";
 import { CentralLimitPlayground } from "@/modules/central-limit-theorem/CentralLimitPlayground";
-import { StandardErrorPlayground } from "@/modules/sampling-distributions-standard-error/StandardErrorPlayground";
 import { NormalDistributionPlayground } from "@/modules/normal-distribution-z-scores/NormalDistributionPlayground";
 import { ProbabilityAreaPlayground } from "@/modules/pdf-cdf-probability-area/ProbabilityAreaPlayground";
 import { LawLargeNumbersPlayground } from "@/modules/law-large-numbers-simulation/LawLargeNumbersPlayground";
@@ -57,9 +49,7 @@ import { BackpropagationInspectorPlayground } from "@/modules/backpropagation-in
 import { BatchNormalizationPlayground } from "@/modules/batch-normalization/BatchNormalizationPlayground";
 import { BernoulliCategoricalBinomialPlayground } from "@/modules/bernoulli-categorical-binomial/BernoulliCategoricalBinomialPlayground";
 import { BytePairEncodingPlayground } from "@/modules/byte-pair-encoding/BytePairEncodingPlayground";
-import { CategoricalCrossEntropyPlayground } from "@/modules/categorical-cross-entropy/CategoricalCrossEntropyPlayground";
 import { ConditionalProbabilityPlayground } from "@/modules/conditional-probability/ConditionalProbabilityPlayground";
-import { ConvolutionFilterLabPlayground } from "@/modules/convolution-filter-lab/ConvolutionFilterLabPlayground";
 import { ConfusionMatrixThresholdsPlayground } from "@/modules/confusion-matrix-thresholds/ConfusionMatrixThresholdsPlayground";
 import { ExpectedValueRiskPlayground } from "@/modules/expected-value-risk/ExpectedValueRiskPlayground";
 import { GradientDescentPlayground } from "@/modules/gradient-descent/GradientDescentPlayground";
@@ -68,14 +58,9 @@ import { LabelMixingImageTransformsPlayground } from "@/modules/label-mixing-ima
 import { LinearQuantizationInt4Playground } from "@/modules/linear-quantization-int4/LinearQuantizationInt4Playground";
 import { MatrixMultiplicationPlayground } from "@/modules/matrix-multiplication/MatrixMultiplicationPlayground";
 import { MeanMedianModePlayground } from "@/modules/mean-median-mode/MeanMedianModePlayground";
-import { MnistMlpInferenceDebuggerPlayground } from "@/modules/mnist-mlp-inference-debugger/MnistMlpInferenceDebuggerPlayground";
 import { MonteCarloTreeSearchPlayground } from "@/modules/monte-carlo-tree-search/MonteCarloTreeSearchPlayground";
-import { OverfittingPlayground } from "@/modules/overfitting/OverfittingPlayground";
 import { ProbabilityRulesPlayground } from "@/modules/probability-rules/ProbabilityRulesPlayground";
 import { PytorchImageAugmentationsPlayground } from "@/modules/pytorch-image-augmentations/PytorchImageAugmentationsPlayground";
-import { RangeQuartilesIqrPlayground } from "@/modules/range-quartiles-iqr/RangeQuartilesIqrPlayground";
-import { ShapeSkewOutliersPlayground } from "@/modules/shape-skew-outliers/ShapeSkewOutliersPlayground";
-import { SoftmaxTemperaturePlayground } from "@/modules/softmax-temperature/SoftmaxTemperaturePlayground";
 import { TensorShapeBroadcastingPlayground } from "@/modules/tensor-shape-broadcasting/TensorShapeBroadcastingPlayground";
 import { TransformerAttentionPlayground } from "@/modules/transformer-attention/TransformerAttentionPlayground";
 import { VarianceStandardDeviationPlayground } from "@/modules/variance-standard-deviation/VarianceStandardDeviationPlayground";
@@ -107,8 +92,6 @@ const playgroundComponents: Record<ActivePlaygroundSlug, ComponentType> = {
   "preference-judge-metrics": PreferencePlayground,
   "benchmark-scores-pass-k": BenchmarkPlayground,
   "reference-answer-metrics": ReferencePlayground,
-  "positional-encoding-token-order": PositionPlayground,
-  "context-windows-attention-masks": MaskPlayground,
   "llm-loss-perplexity": PerplexityPlayground,
   "neural-network-forward-pass": ForwardPassPlayground,
   "activation-functions": ActivationPlayground,
@@ -117,8 +100,6 @@ const playgroundComponents: Record<ActivePlaygroundSlug, ComponentType> = {
   "regularization": RegularizationPlayground,
   "contrastive-loss": ContrastivePlayground,
   "calibration-reliability-diagrams": CalibrationPlayground,
-  "log-loss-confidence-penalties": LogLossPlayground,
-  "class-score-logits": ClassScorePlayground,
   "entropy-information": EntropyPlayground,
   "retrieval-ranking-metrics": RankingPlayground,
   "embedding-retrieval": RetrievalPlayground,
@@ -128,7 +109,6 @@ const playgroundComponents: Record<ActivePlaygroundSlug, ComponentType> = {
   "distance-metrics": DistancePlayground,
   "feature-scaling": ScalingPlayground,
   "classification-metrics-foundations": ClassificationPlayground,
-  "bias-variance-tradeoff": BiasVariancePlayground,
   "train-test-generalization": GeneralizationPlayground,
   "r-squared-residual-diagnostics": DiagnosticsPlayground,
   "least-squares-loss-landscape": LandscapePlayground,
@@ -137,9 +117,7 @@ const playgroundComponents: Record<ActivePlaygroundSlug, ComponentType> = {
   "correlation-shape-outliers": ShapePlayground,
   "covariance-correlation": CovariancePlayground,
   "mean-median-mode": MeanMedianModePlayground,
-  "range-quartiles-iqr": RangeQuartilesIqrPlayground,
   "variance-standard-deviation": VarianceStandardDeviationPlayground,
-  "shape-skew-outliers": ShapeSkewOutliersPlayground,
   "probability-rules": ProbabilityRulesPlayground,
   "conditional-probability": ConditionalProbabilityPlayground,
   "bayes-rule": BayesRulePlayground,
@@ -150,16 +128,10 @@ const playgroundComponents: Record<ActivePlaygroundSlug, ComponentType> = {
   "power-effect-size-sample-size": PowerPlayground,
   "type-i-type-ii-errors": ErrorsPlayground,
   "hypothesis-testing-basics": TestingPlayground,
-  "confidence-intervals": IntervalsPlayground,
-  "margin-of-error-sample-size": MarginPlayground,
   "central-limit-theorem": CentralLimitPlayground,
-  "sampling-distributions-standard-error": StandardErrorPlayground,
   "bernoulli-categorical-binomial": BernoulliCategoricalBinomialPlayground,
   "waiting-arrival-distributions": WaitingArrivalDistributionsPlayground,
-  overfitting: OverfittingPlayground,
   "confusion-matrix-thresholds": ConfusionMatrixThresholdsPlayground,
-  "softmax-temperature": SoftmaxTemperaturePlayground,
-  "categorical-cross-entropy": CategoricalCrossEntropyPlayground,
   "kl-divergence": KlDivergencePlayground,
   "gradient-descent": GradientDescentPlayground,
   "monte-carlo-tree-search": MonteCarloTreeSearchPlayground,
@@ -168,10 +140,8 @@ const playgroundComponents: Record<ActivePlaygroundSlug, ComponentType> = {
   "byte-pair-encoding": BytePairEncodingPlayground,
   "transformer-attention": TransformerAttentionPlayground,
   "linear-quantization-int4": LinearQuantizationInt4Playground,
-  "convolution-filter-lab": ConvolutionFilterLabPlayground,
   "pytorch-image-augmentations": PytorchImageAugmentationsPlayground,
   "label-mixing-image-transforms": LabelMixingImageTransformsPlayground,
-  "mnist-mlp-inference-debugger": MnistMlpInferenceDebuggerPlayground,
   "autograd-graphs": AutogradGraphsPlayground,
   "backpropagation-inspector": BackpropagationInspectorPlayground,
   "zero-knowledge-proofs": ZeroKnowledgeProofsPlayground,

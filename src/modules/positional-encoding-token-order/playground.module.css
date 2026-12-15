@@ -1,9 +1,0 @@
-.slots { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; padding: 0; margin-block: 24px; list-style: none; }
-.slots li { border-block: 1px solid #dfe4f4; padding-block: 12px; text-align: center; font-size: 13px; }
-.slots strong { display: block; font-size: 24px; margin-top: 6px; }
-.chart { overflow-x: auto; }
-.chart svg { width: 100%; min-width: 560px; display: block; }
-.chart text { font-family: var(--font-ibm-plex-mono), monospace; font-size: 12px; fill: #0c1230; }
-.chart:focus-visible { outline: 3px solid #5031dc; outline-offset: 3px; }
-.table { --table-min-width: 900px; }
-.table tr[aria-current="true"] { background: #f6f5ff; }

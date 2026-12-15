@@ -19,14 +19,14 @@ behave.
 
 ## Learn by experimenting
 
-Choose the **22-step AI core** and turn on **Available now** to focus on
-published lessons. In [Fit a Line & Understand Its Loss](https://aigrounds.tsilva.eu/playgrounds/linear-regression-line-fitting),
+Choose **Foundations** for 60 lessons across eight phases, or pick a
+specialization. Turn on **Available now** to see published lessons. In [Fit a Line & Understand Its Loss](https://aigrounds.tsilva.eu/playgrounds/linear-regression-line-fitting),
 drag the line and compare your prediction errors with the best fit.
 
 Use a desktop or a wide screen for the interactive playgrounds. You can
 browse lessons and read summaries on a phone. No account is required.
 
-- [Curriculum](docs/curriculum.md) lists the core, specialist paths, and planned lessons.
+- [Curriculum](docs/curriculum.md) lists the foundation phases, specializations, and planned lessons.
 - [Lesson guide](docs/lessons.md) covers experiments, tests, and progress.
 - [Development](docs/development.md) and [configuration](docs/configuration.md)
   cover local checks and the optional AI Guide.

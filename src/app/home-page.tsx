@@ -11,6 +11,7 @@ type HomePageProps = {
   catalogue: PackedHomeCatalogue;
   learningPathIds: string[];
   learningPathTitles: string[];
+  phaseQuestions: string[];
   version: string;
 };
 
@@ -35,7 +36,7 @@ function updateFilters(path: string | undefined, availableOnly: boolean) {
   window.dispatchEvent(new Event("catalog-filters"));
 }
 
-export function HomePage({ catalogue, learningPathIds, learningPathTitles, version }: HomePageProps) {
+export function HomePage({ catalogue, learningPathIds, learningPathTitles, phaseQuestions, version }: HomePageProps) {
   const playgrounds = useMemo(() => unpackHomeCatalogue(catalogue), [catalogue]);
   const [query, setQuery] = useState("");
   const search = useSyncExternalStore(subscribeToFilters, () => window.location.search, () => "");
@@ -103,6 +104,9 @@ export function HomePage({ catalogue, learningPathIds, learningPathTitles, versi
     [playgrounds, learningPathTitles, selectedPath, query, availableOnly, sortOrder],
   );
   const pathId = learningPathIds[pathIndex];
+  const phaseQuestion = phaseQuestions[pathIndex - 1];
+  const pathOptions = learningPathTitles.map((title, index) =>
+    <option key={learningPathIds[index]} value={index}>{title}</option>);
   const available = pathCards.filter(card => card.status === "live");
   const passed = available.filter(card => card.chapters.length
     ? card.chapters.every(chapter => progress.testPasses[chapter.slug])
@@ -137,8 +141,7 @@ export function HomePage({ catalogue, learningPathIds, learningPathTitles, versi
               AI Grounds
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
-              Start with the AI core or search for an idea you need today.
-              Learn by predicting, trying and explaining.
+              Start with 60 foundations across eight phases, or choose a specialization.
             </p>
           </div>
 
@@ -191,8 +194,13 @@ export function HomePage({ catalogue, learningPathIds, learningPathTitles, versi
               className="min-h-11 w-full rounded-xl border border-blue-200 bg-white px-3 text-slate-900"
             >
               <option value={-1}>All playgrounds</option>
-              {learningPathTitles.map((title, index) =>
-                <option key={learningPathIds[index]} value={index}>{title}</option>)}
+              {pathOptions[0]}
+              <optgroup label="Foundation phases">
+                {pathOptions.slice(1, phaseQuestions.length + 1)}
+              </optgroup>
+              <optgroup label="Specializations">
+                {pathOptions.slice(phaseQuestions.length + 1)}
+              </optgroup>
             </select>
           </label>
           <label className="flex min-h-11 items-center gap-2 self-end text-sm font-medium">
@@ -223,6 +231,7 @@ export function HomePage({ catalogue, learningPathIds, learningPathTitles, versi
         </div>
 
         <p role="status" aria-atomic="true" className="-mt-4 text-sm text-slate-600">
+          {phaseQuestion && <strong className="mb-1 block text-base text-slate-950">{phaseQuestion}</strong>}
           Showing {visiblePlaygrounds.length} of {pathCards.length} · {available.length} available
           {pathId && <span> · {passed.length} passed in this path</span>}
         </p>
@@ -272,7 +281,7 @@ const PlaygroundTile = memo(function PlaygroundTile({ playground, pathId, update
             {playground.title}
           </h2>
         </div>
-        {!playground.reference && <span className="catalog-card-step">{String(playground.step).padStart(2, "0")}</span>}
+        {!playground.reference && (pathId || playground.level !== "Specialization") && <span className="catalog-card-step">{String(playground.step).padStart(2, "0")}</span>}
       </div>
 
       <div className="catalog-card-tags">

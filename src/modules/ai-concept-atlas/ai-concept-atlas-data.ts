@@ -1486,17 +1486,11 @@ const coreDetails: Record<
   "Bayes rule": {
     playgroundSlug: "bayes-rule",
   },
-  "Cross entropy": {
-    playgroundSlug: "categorical-cross-entropy",
-  },
   "KL divergence": {
     playgroundSlug: "kl-divergence",
   },
   "Gradient descent": {
     playgroundSlug: "gradient-descent",
-  },
-  "Overfitting": {
-    playgroundSlug: "overfitting",
   },
   "K-means clustering": {
     description:

@@ -19,8 +19,8 @@ export type LearningExperiment = {
 
 export const learningExperiments: Record<string, LearningExperiment> = {
   balanced: {
-    title: "Move an edge",
-    question: "If you move I from 66 to 90, which summary values will change?",
+    title: "One student retakes the quiz",
+    question: "Student I improves from 66 to 90. Which numbers on the scoreboard will change?",
     pointLabel: "I",
     target: 90,
     predictions: [
@@ -31,17 +31,17 @@ export const learningExperiments: Record<string, LearningExperiment> = {
     correctPrediction: "mean",
     explanationQuestion: "Why did the mean change while the median stayed at 42?",
     explanations: [
-      { id: "middle", label: "The sum changed; the 5th sorted value did not." },
+      { id: "middle", label: "The total changed, but the fifth score stayed at 42." },
       { id: "ignore", label: "The mean ignores the largest value." },
       { id: "same", label: "Mean and median always have to agree." },
     ],
     correctExplanation: "middle",
-    takeaway: "Mean and median agree in this balanced dataset, but they answer different questions. Moving one extreme changes the sum without changing the middle value.",
-    retryHint: "Compare the sum in the Mean calculation with the highlighted 5th sorted value.",
+    takeaway: "One student gained 24 points. Shared across nine students, that raises the mean by about 2.7 points. The fifth score is still 42.",
+    retryHint: "Open Show the math. Compare the total with the outlined fifth score in Sorted values.",
   },
   "repeated-peak": {
-    title: "What makes a value most common?",
-    question: "If A joins the group at 24, what happens to the mode?",
+    title: "Another student scores 24",
+    question: "Three students scored 24. What happens to the mode if student A also scores 24?",
     pointLabel: "A",
     target: 24,
     predictions: [
@@ -57,12 +57,12 @@ export const learningExperiments: Record<string, LearningExperiment> = {
       { id: "largest", label: "It is the largest value." },
     ],
     correctExplanation: "frequency",
-    takeaway: "Mode follows frequency: 24 now appears four times. It does not need to be the average or the middle. Tied highest frequencies can produce several modes.",
-    retryHint: "Count occurrences in the sorted values. Mode depends on frequency, not position.",
+    takeaway: "Four students now share the score of 24. The count increased from three to four, but the most common score stayed the same.",
+    retryHint: "Count occurrences in the sorted values. Which score appears the most?",
   },
   outlier: {
-    title: "How much can one point change?",
-    question: "If you move I from 92 to 28, which summary values will change?",
+    title: "A score was entered wrong",
+    question: "Student I scored 28, but the teacher entered 92. Which summary values will change when you correct it?",
     pointLabel: "I",
     target: 28,
     predictions: [
@@ -79,7 +79,7 @@ export const learningExperiments: Record<string, LearningExperiment> = {
     ],
     correctExplanation: "middle",
     takeaway: "The mean fell from 30.9 to 23.8 because every value contributes to the sum. The median stayed at 24 and 24 remained most frequent. Moving other points can change either one.",
-    retryHint: "Check the 5th sorted value and count the most frequent value. Neither is fixed for every possible dataset.",
+    retryHint: "Check the 5th sorted value and count the most frequent value. What happened to the three scores of 24?",
   },
 };
 

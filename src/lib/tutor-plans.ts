@@ -132,11 +132,11 @@ export const playgroundTutorPlans = {
   "covariance-correlation": covarianceTutorPlan,
   "mean-median-mode": {
     intro:
-      "Work through three small experiments. Predict first, change the data, observe the summaries, then explain which measure of typical stayed useful.",
+      "Predict what happens when one student’s score changes. Test it on the scoreboard, then explain the result.",
     whyItMatters:
-      "Typical values exist because raw lists are hard to compare at a glance. Mean, median, and mode give compact center summaries, and choosing the right one helps avoid being fooled by repeats or outliers.",
+      "A teacher wants to describe a class with one score. The average, the middle score and the most common score can tell different stories.",
     openingMessage:
-      "No prior statistics knowledge needed. The Guided experiment walks you through predict, try, and explain. You can use it independently or talk through your reasoning here.\n\n- Mean is the average: add all values, then divide by how many values there are.\n- Median is the middle value after sorting the data.\n- Mode is the most common value. A dataset can have no mode, one mode, or more than one mode.\n- Outliers are far-away values that can pull some summaries more than others.\n\nStart with Balanced. First prediction: if you move I from 66 to 90, which summary values will change? Reply with your prediction first, or share the prediction you already chose in the Guided experiment.",
+      "Each dot is one student’s quiz score. The scoreboard shows three ways to describe the class.\n\n- For the mean, add all nine scores and divide by nine.\n- The median is the fifth score when you sort these nine scores.\n- The mode is the most common score. Here, all different scores means no mode. Repeated scores can tie.\n- Outliers are far-away values that can pull some summaries more than others.\n\nStart with Balanced. If student I improves from 66 to 90, which summaries will change? Reply with your prediction first, or share the prediction you already chose in the Guided experiment.",
     masteryCriteria: [
       "Defines mean as the average that uses every value.",
       "Defines median as the middle after sorting the values.",
@@ -147,9 +147,9 @@ export const playgroundTutorPlans = {
     ],
     steps: [
       {
-        title: "Compare one calm center",
+        title: "One student retakes the quiz",
         experiment:
-          "Choose Balanced if it is not already selected. Compare the mean and median in Live summaries. In Guided experiment, choose a prediction, then move point I from 66 to 90 using its dot or Point I value field. Watch the summary marker lanes and the outlined middle in Sorted values.",
+          "Choose Balanced if it is not already selected. Compare the mean and median on the scoreboard. In Guided experiment, choose a prediction, then move point I from 66 to 90 using its dot or Point I value field. Check the scoreboard and the outlined middle in Sorted values. Open Show the math to see how the total changed.",
         predictionQuestion:
           "In Balanced, if you move I from 66 to 90, which summary values will change?",
         observationPrompt:
@@ -158,26 +158,26 @@ export const playgroundTutorPlans = {
           "The original Balanced dataset has equal mean and median. Moving I changes the sum and mean, while the fifth sorted value and median stay at 42.",
       },
       {
-        title: "Create a mode",
+        title: "Another student scores 24",
         experiment:
-          "Choose Repeated Peak. Predict what happens if A joins 24, then move point A to 24 using its dot or Point A value field. Compare Sorted values with the Mode summary and its occurrence count.",
+          "Choose Repeated Peak. Predict what happens if A joins 24, then move point A to 24 using its dot or Point A value field. Compare the mode on the scoreboard with the count of students scoring 24. Check Sorted values.",
         predictionQuestion:
           "In Repeated Peak, if A joins the group at 24, what happens to the mode?",
         observationPrompt:
           "Did the mode's value change, or did its occurrence count change when A joined 24?",
         takeaway:
-          "Mode is about frequency, not balance or position, so repeats can make it the clearest typical value.",
+          "The most common score stays at 24 while its count rises from three to four.",
       },
       {
-        title: "Pull with an outlier",
+        title: "A score was entered wrong",
         experiment:
-          "Choose Add Outlier. In Guided experiment, choose a prediction, then move point I from 92 to 28 using its dot or Point I value field. Watch the Mean, Median, and Mode marker lanes and Live summaries. Explain the result before trying another dataset.",
+          "Choose Add Outlier. In Guided experiment, choose a prediction, then move point I from 92 to 28 using its dot or Point I value field. Compare the scoreboard with the starting values. Open Show the math to check the change in the total. Explain the result before trying another dataset.",
         predictionQuestion:
           "In Add Outlier, if you move I from 92 to 28, which summary values will change?",
         observationPrompt:
           "Which summary changed when I moved from 92 to 28, and why did the other two stay at 24?",
         takeaway:
-          "The mean uses every value and gets pulled by extremes; the median uses sorted position and is more resistant.",
+          "The mean uses every score. Correcting 92 to 28 lowers the total by 64 while the fifth score stays at 24.",
       },
     ],
   },

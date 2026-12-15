@@ -61,9 +61,14 @@ for (const lesson of all) {
   assert.ok(lesson.title.trim() && lesson.tag.trim() && lesson.summary.trim(), `Incomplete metadata: ${lesson.slug}`);
   assert.ok(lesson.concepts.length >= 2, `Missing concepts: ${lesson.slug}`);
 }
-const expectedPriorities = ["cross-validation", "adaptive-optimizers", "decision-trees"];
+const expectedPriorities = [
+  "regression-gradient-updates", "training-logistic-classifier", "why-linear-models-fail",
+  "cross-validation", "prediction-baselines", "decision-trees",
+  "stochastic-gradient-noise", "adaptive-optimizers", "sequential-decisions-returns",
+  "multi-head-attention",
+];
 assert.deepEqual(Array.from(priorities), expectedPriorities, "Creation priorities changed");
-assert.deepEqual(Array.from(planned.slice(0, 3), lesson => lesson.slug), expectedPriorities);
+assert.ok(priorities.every(slug => plannedSlugs.has(slug)), "Queue contains an unplanned lesson");
 // The build queue must not seed or otherwise change learner study order.
 const planning = loadData("planned-curriculum");
 planning.curriculumCreationPriorities = [...expectedPriorities].reverse();
@@ -72,15 +77,29 @@ assert.deepEqual(Array.from(loadData("curriculum").dashboardLessonPlanOrder), Ar
 planning.curriculumCreationPriorities = priorities;
 modules.set("curriculum", c);
 const core = [
-  "mean-median-mode", "variance-standard-deviation", "sampling-sample-size", "sampling-bias",
-  "linear-regression-line-fitting", "gradient-descent", "train-test-generalization", "overfitting",
-  "class-score-logits", "linear-classification-boundaries", "softmax-temperature",
-  "classification-metrics-foundations", "log-loss-confidence-penalties", "regularization",
-  "activation-functions", "neural-network-forward-pass", "autograd-graphs",
-  "backpropagation-inspector", "neural-network-training-loop", "mnist-mlp-inference-debugger",
+  "mean-median-mode", "variance-standard-deviation", "sampling-representativeness",
+  "linear-regression-line-fitting", "gradient-descent", "regression-gradient-updates",
+  "train-test-generalization", "overfitting", "class-score-logits",
+  "linear-classification-boundaries", "softmax-temperature", "log-loss-confidence-penalties",
+  "training-logistic-classifier", "classification-metrics-foundations", "regularization",
+  "why-linear-models-fail", "activation-functions", "neural-network-forward-pass",
+  "autograd-graphs", "backpropagation-inspector", "neural-network-training-loop",
+  "mnist-mlp-inference-debugger",
 ];
-assert.deepEqual(Array.from(c.coreLessonOrder), core, "The approved 20-step core changed");
-assert.ok(core.every(slug => liveSlugs.has(slug)), "A core lesson is no longer published");
+assert.deepEqual(Array.from(c.coreLessonOrder), core, "The approved core changed");
+assert.deepEqual(Array.from(c.dashboardLessonPlanOrder.slice(0, core.length)), core, "Core must open the catalog in order");
+assert.deepEqual(core.filter(slug => !liveSlugs.has(slug)), [
+  "sampling-representativeness", "regression-gradient-updates", "training-logistic-classifier", "why-linear-models-fail",
+]);
+for (const slug of [
+  "normalizing-token-representations",
+  "sampling-representativeness",
+  "visualizing-high-dimensional-data",
+  "evaluating-classifier-rankings",
+  "gated-recurrent-memory",
+]) {
+  assert.ok(plannedSlugs.has(slug) && !c.getLessonGroup(slug), 'Expected a single planned merger: ' + slug);
+}
 const allGroupedUnits = c.lessonGroups.flatMap(group => Array.from(group.chapters));
 assert.equal(new Set(allGroupedUnits).size, allGroupedUnits.length, "A unit belongs to multiple chapter groups");
 for (const group of c.lessonGroups) {
@@ -108,12 +127,12 @@ for (const path of c.learningPaths) {
 }
 for (const lesson of planned) {
   assert.ok(c.learningPaths.some(path => path.lessons.includes(c.canonicalLessonSlug(lesson.slug))), `Unplaced plan: ${lesson.slug}`);
-  assert.ok(lesson.prerequisites.length && lesson.sources.length, `Missing prerequisites/sources: ${lesson.slug}`);
+  assert.ok(lesson.prerequisites.length && (lesson.roadmapOnly ? lesson.sources.length === 0 : lesson.sources.length > 0), `Missing prerequisites/sources: ${lesson.slug}`);
 }
 function checkOrder(order, label) {
   const positions = new Map(order.map((slug, i) => [slug, i]));
   for (const slug of order) for (const prerequisite of (c.getLessonGroup(slug)?.chapters ?? [slug]).flatMap(chapter => c.lessonPrerequisites[chapter] ?? [])) {
-    if (!prerequisite.lesson) continue;
+    if (!prerequisite.lesson || prerequisite.refresherOnly) continue;
     const dependency = c.canonicalLessonSlug(prerequisite.lesson);
     if (dependency !== slug && positions.has(dependency)) {
       assert.ok(positions.get(dependency) < positions.get(slug), `${label}: ${dependency} must precede ${slug}`);
@@ -124,7 +143,7 @@ for (const [slug, prerequisites] of Object.entries(c.lessonPrerequisites)) {
   assert.ok(slugs.has(slug), `Unknown prerequisite owner: ${slug}`);
   for (const prerequisite of prerequisites) if (prerequisite.lesson) {
     assert.ok(slugs.has(prerequisite.lesson), `Unknown prerequisite: ${prerequisite.lesson}`);
-    assert.ok(!liveSlugs.has(slug) || liveSlugs.has(prerequisite.lesson), `Published lesson depends on an unbuilt plan: ${slug}`);
+    assert.ok(!liveSlugs.has(slug) || liveSlugs.has(prerequisite.lesson) || prerequisite.refresherOnly, `Published lesson depends on an unbuilt plan: ${slug}`);
   }
 }
 checkOrder(Array.from(c.dashboardLessonPlanOrder), "Dashboard");
@@ -140,7 +159,7 @@ beforeInPath("classical", "decision-trees", "boosting");
 beforeInPath("model-selection", "learning-curves-data-budgets", "hyperparameter-search");
 beforeInPath("training", "weight-initialization", "neural-network-training-loop");
 beforeInPath("retrieval", "rag-pipeline", "hybrid-retrieval-reranking");
-beforeInPath("projection", "svd-low-rank-approximation", "t-sne-neighborhood-map");
+beforeInPath("projection", "svd-low-rank-approximation", "visualizing-high-dimensional-data");
 assert.ok(!c.learningPaths.find(p => p.id === "generation").lessons.some(slug => ["bigram-language-model", "fixed-window-language-model", "kv-caching"].includes(slug)), "Basic generation path absorbed optional training/efficiency");
 for (const lesson of planned) for (const field of ["chapters", "optionalTopics"]) {
   const outlines = lesson[field] ?? [];
@@ -149,10 +168,15 @@ for (const lesson of planned) for (const field of ["chapters", "optionalTopics"]
 }
 // Placeholder consolidation contracts: preserve chapter identity and keep
 // foundational paths independent of elective algorithms and task families.
-beforeInPath("search", "sequential-decisions-returns", "q-learning");
+beforeInPath("rl-values", "sequential-decisions-returns", "bellman-equation");
+beforeInPath("rl-values", "bellman-equation", "q-learning");
+beforeInPath("rl-policy", "actor-critic", "generalized-advantage-estimation");
+beforeInPath("rl-policy", "generalized-advantage-estimation", "ppo-policy-updates");
+beforeInPath("rl-planning", "monte-carlo-tree-search", "model-based-rl");
+beforeInPath("training", "stochastic-gradient-noise", "adaptive-optimizers");
+assert.ok(!c.getLearningPath("search").lessons.includes("monte-carlo-tree-search"));
 beforeInPath("evaluation", "classification-metrics-foundations", "cost-sensitive-thresholds");
 assert.equal(c.canonicalLessonSlug("backpropagation-through-time"), "backpropagation-through-time", "Temporal credit must remain independently placeable");
-assert.equal(c.canonicalLessonSlug("gru-gates"), "lstm-gates", "Gated memory chapters must share one card");
 assert.equal(c.canonicalLessonSlug("candidate-reranking"), "hybrid-retrieval-reranking", "Fusion and reranking must retain one navigation card");
 const pathById = new Map(c.learningPaths.map(path => [path.id, path]));
 assert.equal(pathById.get("transformers").lessons.at(-1), "transformer-block-residual-stream");

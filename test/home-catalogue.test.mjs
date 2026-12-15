@@ -1,13 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { packHomeCatalogue, unpackHomeCatalogue } from "../src/lib/home-catalogue.ts";
+import { selectCatalogue, packHomeCatalogue, unpackHomeCatalogue } from "../src/lib/home-catalogue.ts";
 
 const original = Array.from({ length: 12 }, (_, i) => ({
   step: i * 2 + 1, slug: `lesson-${i}`, title: `Title ${i}`, tag: "shared tag",
   outcome: `Outcome ${i} with <symbols> & unicode ∇`, duration: "Ten minutes", level: "optional path",
   concepts: ["shared concept", "0", `unique ${i}`], status: i % 2 ? "coming-soon" : "live",
   lastUpdated: i % 3 ? "2026-11-12T00:00:00Z" : null,
-  pathTitleIndexes: [0, i], chapters: i % 2 ? [{slug:`chapter-${i}`,title:`Chapter ${i}`}] : [], reference: Boolean(i % 3),
+  pathSteps: [[0, 12 - i], [1, i + 1]], chapters: i % 2 ? [{slug:`chapter-${i}`,title:`Chapter ${i}`}] : [], reference: Boolean(i % 3),
 }));
 test("wire representation preserves every catalogue field, sparse step and status combination", () => {
   const wire = JSON.parse(JSON.stringify(packHomeCatalogue(original)));
@@ -16,4 +16,19 @@ test("wire representation preserves every catalogue field, sparse step and statu
 test("packing leaves caller data unchanged and supports an empty catalogue", () => {
   const saved = structuredClone(original); packHomeCatalogue(original); assert.deepEqual(original, saved);
   assert.deepEqual(unpackHomeCatalogue(packHomeCatalogue([])), []);
+});
+
+test("path search and selection use local steps, including gaps for planned lessons", () => {
+  const titles = ["Test path", "Other path"];
+  const filters = { selectedPath: -1, query: "", availableOnly: false, sortOrder: "curriculum" };
+  const select = changes => selectCatalogue(original, titles, { ...filters, ...changes });
+  const byName = select({ query: " TEST PATH " });
+  assert.equal(byName.pathIndex, 0);
+  assert.deepEqual(byName.visible, select({ selectedPath: 0 }).visible);
+  assert.deepEqual(byName.visible.map(card => card.slug), original.map(card => card.slug).reverse());
+  const live = select({ selectedPath: 0, availableOnly: true });
+  assert.deepEqual(live.visible.map(card => card.step), [2, 4, 6, 8, 10, 12]);
+  assert.deepEqual(select({ selectedPath: 1, query: "chapter 3" }).visible.map(card => card.step), [4]);
+  assert.deepEqual(select({}).visible, original);
+  assert.equal(select({ selectedPath: 0, sortOrder: "updated" }).visible[0].status, "live");
 });

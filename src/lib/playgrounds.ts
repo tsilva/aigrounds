@@ -10,7 +10,6 @@ import { RagPlayground } from "@/modules/rag-groundedness-metrics/RagPlayground"
 import { PreferencePlayground } from "@/modules/preference-judge-metrics/PreferencePlayground";
 import { BenchmarkPlayground } from "@/modules/benchmark-scores-pass-k/BenchmarkPlayground";
 import { ReferencePlayground } from "@/modules/reference-answer-metrics/ReferencePlayground";
-import { RmsPlayground } from "@/modules/rms-normalization/RmsPlayground";
 import { PositionPlayground } from "@/modules/positional-encoding-token-order/PositionPlayground";
 import { MaskPlayground } from "@/modules/context-windows-attention-masks/MaskPlayground";
 import { PerplexityPlayground } from "@/modules/llm-loss-perplexity/PerplexityPlayground";
@@ -26,15 +25,11 @@ import { ClassScorePlayground } from "@/modules/class-score-logits/ClassScorePla
 import { EntropyPlayground } from "@/modules/entropy-information/EntropyPlayground";
 import { RankingPlayground } from "@/modules/retrieval-ranking-metrics/RankingPlayground";
 import { RetrievalPlayground } from "@/modules/embedding-retrieval/RetrievalPlayground";
-import { UmapPlayground } from "@/modules/umap-manifold-projection/UmapPlayground";
-import { TsnePlayground } from "@/modules/t-sne-neighborhood-map/TsnePlayground";
 import { PcaPlayground } from "@/modules/pca-principal-components/PcaPlayground";
 import { ProjectionPlayground } from "@/modules/projection-foundations/ProjectionPlayground";
 import { VectorPlayground } from "@/modules/vector-geometry-similarity/VectorPlayground";
 import { DistancePlayground } from "@/modules/distance-metrics/DistancePlayground";
 import { ScalingPlayground } from "@/modules/feature-scaling/ScalingPlayground";
-import { PrPlayground } from "@/modules/precision-recall-curves-imbalance/PrPlayground";
-import { RocPlayground } from "@/modules/roc-auc-thresholds/RocPlayground";
 import { ClassificationPlayground } from "@/modules/classification-metrics-foundations/ClassificationPlayground";
 import { BiasVariancePlayground } from "@/modules/bias-variance-tradeoff/BiasVariancePlayground";
 import { GeneralizationPlayground } from "@/modules/train-test-generalization/GeneralizationPlayground";
@@ -51,8 +46,6 @@ import { IntervalsPlayground } from "@/modules/confidence-intervals/IntervalsPla
 import { MarginPlayground } from "@/modules/margin-of-error-sample-size/MarginPlayground";
 import { CentralLimitPlayground } from "@/modules/central-limit-theorem/CentralLimitPlayground";
 import { StandardErrorPlayground } from "@/modules/sampling-distributions-standard-error/StandardErrorPlayground";
-import { BiasPlayground } from "@/modules/sampling-bias/BiasPlayground";
-import { SamplingPlayground } from "@/modules/sampling-sample-size/SamplingPlayground";
 import { NormalDistributionPlayground } from "@/modules/normal-distribution-z-scores/NormalDistributionPlayground";
 import { ProbabilityAreaPlayground } from "@/modules/pdf-cdf-probability-area/ProbabilityAreaPlayground";
 import { LawLargeNumbersPlayground } from "@/modules/law-large-numbers-simulation/LawLargeNumbersPlayground";
@@ -72,7 +65,6 @@ import { ExpectedValueRiskPlayground } from "@/modules/expected-value-risk/Expec
 import { GradientDescentPlayground } from "@/modules/gradient-descent/GradientDescentPlayground";
 import { KlDivergencePlayground } from "@/modules/kl-divergence/KlDivergencePlayground";
 import { LabelMixingImageTransformsPlayground } from "@/modules/label-mixing-image-transforms/LabelMixingImageTransformsPlayground";
-import { LayerNormalizationPlayground } from "@/modules/layer-normalization/LayerNormalizationPlayground";
 import { LinearQuantizationInt4Playground } from "@/modules/linear-quantization-int4/LinearQuantizationInt4Playground";
 import { MatrixMultiplicationPlayground } from "@/modules/matrix-multiplication/MatrixMultiplicationPlayground";
 import { MeanMedianModePlayground } from "@/modules/mean-median-mode/MeanMedianModePlayground";
@@ -115,7 +107,6 @@ const playgroundComponents: Record<ActivePlaygroundSlug, ComponentType> = {
   "preference-judge-metrics": PreferencePlayground,
   "benchmark-scores-pass-k": BenchmarkPlayground,
   "reference-answer-metrics": ReferencePlayground,
-  "rms-normalization": RmsPlayground,
   "positional-encoding-token-order": PositionPlayground,
   "context-windows-attention-masks": MaskPlayground,
   "llm-loss-perplexity": PerplexityPlayground,
@@ -131,15 +122,11 @@ const playgroundComponents: Record<ActivePlaygroundSlug, ComponentType> = {
   "entropy-information": EntropyPlayground,
   "retrieval-ranking-metrics": RankingPlayground,
   "embedding-retrieval": RetrievalPlayground,
-  "umap-manifold-projection": UmapPlayground,
-  "t-sne-neighborhood-map": TsnePlayground,
   "pca-principal-components": PcaPlayground,
   "projection-foundations": ProjectionPlayground,
   "vector-geometry-similarity": VectorPlayground,
   "distance-metrics": DistancePlayground,
   "feature-scaling": ScalingPlayground,
-  "precision-recall-curves-imbalance": PrPlayground,
-  "roc-auc-thresholds": RocPlayground,
   "classification-metrics-foundations": ClassificationPlayground,
   "bias-variance-tradeoff": BiasVariancePlayground,
   "train-test-generalization": GeneralizationPlayground,
@@ -167,8 +154,6 @@ const playgroundComponents: Record<ActivePlaygroundSlug, ComponentType> = {
   "margin-of-error-sample-size": MarginPlayground,
   "central-limit-theorem": CentralLimitPlayground,
   "sampling-distributions-standard-error": StandardErrorPlayground,
-  "sampling-bias": BiasPlayground,
-  "sampling-sample-size": SamplingPlayground,
   "bernoulli-categorical-binomial": BernoulliCategoricalBinomialPlayground,
   "waiting-arrival-distributions": WaitingArrivalDistributionsPlayground,
   overfitting: OverfittingPlayground,
@@ -191,7 +176,6 @@ const playgroundComponents: Record<ActivePlaygroundSlug, ComponentType> = {
   "backpropagation-inspector": BackpropagationInspectorPlayground,
   "zero-knowledge-proofs": ZeroKnowledgeProofsPlayground,
   "batch-normalization": BatchNormalizationPlayground,
-  "layer-normalization": LayerNormalizationPlayground,
   "ai-concept-atlas": AiConceptAtlasPlayground,
 };
 

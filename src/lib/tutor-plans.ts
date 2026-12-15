@@ -10,7 +10,6 @@ import { ragTutorPlan } from "@/modules/rag-groundedness-metrics/learning-experi
 import { preferenceTutorPlan } from "@/modules/preference-judge-metrics/learning-experiments";
 import { benchmarkTutorPlan } from "@/modules/benchmark-scores-pass-k/learning-experiments";
 import { referenceTutorPlan } from "@/modules/reference-answer-metrics/learning-experiments";
-import { rmsTutorPlan } from "@/modules/rms-normalization/learning-experiments";
 import { positionTutorPlan } from "@/modules/positional-encoding-token-order/learning-experiments";
 import { maskTutorPlan } from "@/modules/context-windows-attention-masks/learning-experiments";
 import { perplexityTutorPlan } from "@/modules/llm-loss-perplexity/learning-experiments";
@@ -26,15 +25,11 @@ import { scoreTutorPlan } from "@/modules/class-score-logits/learning-experiment
 import { entropyTutorPlan } from "@/modules/entropy-information/learning-experiments";
 import { rankingTutorPlan } from "@/modules/retrieval-ranking-metrics/learning-experiments";
 import { retrievalTutorPlan } from "@/modules/embedding-retrieval/learning-experiments";
-import { umapTutorPlan } from "@/modules/umap-manifold-projection/learning-experiments";
-import { tsneTutorPlan } from "@/modules/t-sne-neighborhood-map/learning-experiments";
 import { pcaTutorPlan } from "@/modules/pca-principal-components/learning-experiments";
 import { projectionTutorPlan } from "@/modules/projection-foundations/learning-experiments";
 import { vectorTutorPlan } from "@/modules/vector-geometry-similarity/learning-experiments";
 import { distanceTutorPlan } from "@/modules/distance-metrics/learning-experiments";
 import { scalingTutorPlan } from "@/modules/feature-scaling/learning-experiments";
-import { prTutorPlan } from "@/modules/precision-recall-curves-imbalance/learning-experiments";
-import { rocTutorPlan } from "@/modules/roc-auc-thresholds/learning-experiments";
 import { classificationTutorPlan } from "@/modules/classification-metrics-foundations/learning-experiments";
 import { biasTutorPlan as tradeoffTutorPlan } from "@/modules/bias-variance-tradeoff/learning-experiments";
 import { generalizationTutorPlan } from "@/modules/train-test-generalization/learning-experiments";
@@ -51,8 +46,6 @@ import { intervalTutorPlan } from "@/modules/confidence-intervals/learning-exper
 import { marginTutorPlan } from "@/modules/margin-of-error-sample-size/learning-experiments";
 import { cltTutorPlan } from "@/modules/central-limit-theorem/learning-experiments";
 import { seTutorPlan } from "@/modules/sampling-distributions-standard-error/learning-experiments";
-import { biasTutorPlan } from "@/modules/sampling-bias/learning-experiments";
-import { samplingTutorPlan } from "@/modules/sampling-sample-size/learning-experiments";
 import { normalTutorPlan } from "@/modules/normal-distribution-z-scores/learning-experiments";
 import { areaTutorPlan } from "@/modules/pdf-cdf-probability-area/learning-experiments";
 import { llnTutorPlan } from "@/modules/law-large-numbers-simulation/learning-experiments";
@@ -61,7 +54,6 @@ import { atlasTutorPlan } from "@/modules/ai-concept-atlas/learning-experiments"
 import { proofTutorPlan } from "@/modules/zero-knowledge-proofs/learning-experiments";
 import { autogradTutorPlan } from "@/modules/autograd-graphs/learning-experiments";
 import { mnistTutorPlan } from "@/modules/mnist-mlp-inference-debugger/learning-experiments";
-import { layerTutorPlan } from "@/modules/layer-normalization/learning-experiments";
 import { quantizationTutorPlan } from "@/modules/linear-quantization-int4/learning-experiments";
 import { attentionTutorPlan } from "@/modules/transformer-attention/learning-experiments";
 import { bpeTutorPlan } from "@/modules/byte-pair-encoding/learning-experiments";
@@ -126,7 +118,6 @@ export const playgroundTutorPlans = {
   "preference-judge-metrics": preferenceTutorPlan,
   "benchmark-scores-pass-k": benchmarkTutorPlan,
   "reference-answer-metrics": referenceTutorPlan,
-  "rms-normalization": rmsTutorPlan,
   "positional-encoding-token-order": positionTutorPlan,
   "context-windows-attention-masks": maskTutorPlan,
   "llm-loss-perplexity": perplexityTutorPlan,
@@ -142,15 +133,11 @@ export const playgroundTutorPlans = {
   "entropy-information": entropyTutorPlan,
   "retrieval-ranking-metrics": rankingTutorPlan,
   "embedding-retrieval": retrievalTutorPlan,
-  "umap-manifold-projection": umapTutorPlan,
-  "t-sne-neighborhood-map": tsneTutorPlan,
   "pca-principal-components": pcaTutorPlan,
   "projection-foundations": projectionTutorPlan,
   "vector-geometry-similarity": vectorTutorPlan,
   "distance-metrics": distanceTutorPlan,
   "feature-scaling": scalingTutorPlan,
-  "precision-recall-curves-imbalance": prTutorPlan,
-  "roc-auc-thresholds": rocTutorPlan,
   "classification-metrics-foundations": classificationTutorPlan,
   "bias-variance-tradeoff": tradeoffTutorPlan,
   "train-test-generalization": generalizationTutorPlan,
@@ -374,8 +361,6 @@ export const playgroundTutorPlans = {
   "margin-of-error-sample-size": marginTutorPlan,
   "central-limit-theorem": cltTutorPlan,
   "sampling-distributions-standard-error": seTutorPlan,
-  "sampling-bias": biasTutorPlan,
-  "sampling-sample-size": samplingTutorPlan,
   "bernoulli-categorical-binomial": distributionTutorPlan,
   "waiting-arrival-distributions": arrivalTutorPlan,
   "monte-carlo-tree-search": mctsTutorPlan,
@@ -446,7 +431,6 @@ export const playgroundTutorPlans = {
       { title: "Use a frozen reference", experiment: "Next experiment starts Outlier, Batch size 8, Training. Predict first, then choose Inference. Read Used mean/variance, z mean and optional Per-example exact values and both references.", predictionQuestion: "Must the arriving batch have normalized mean zero in Inference?", observationPrompt: "Compare current mean1.3125 with frozen1.05 and reference variance3.4225; why is mean(z) about .142?", takeaway: "With tracked running statistics, evaluation uses a frozen reference and still applies Scale/Shift. Current batch mean need not match it. Presets are illustrative frozen estimates, not simulated training history. Transfer check: in Outlier Inference, increase Batch size7→8 while holding Scale1.5, Shift−.5 and Example1: existing z/y stay fixed although aggregate statistics can change." },
     ],
   },
-  "layer-normalization": layerTutorPlan,
   "mnist-mlp-inference-debugger": mnistTutorPlan,
   "backpropagation-inspector": {
     intro:

@@ -19,10 +19,9 @@ behave.
 
 ## Learn by experimenting
 
-Open the live playgrounds, choose a lesson from the **20-step AI core**, and
-follow **Predict → Try → Explain** where offered. Try changing a threshold in
-[ROC, AUC & Thresholds](https://aigrounds.tsilva.eu/playgrounds/roc-auc-thresholds)
-to see how the confusion matrix and operating point respond.
+Choose the **22-step AI core** and turn on **Available now** to focus on
+published lessons. In [Fit a Line & Understand Its Loss](https://aigrounds.tsilva.eu/playgrounds/linear-regression-line-fitting),
+drag the line and compare your prediction errors with the best fit.
 
 Use a desktop or a wide screen for the interactive playgrounds. You can
 browse lessons and read summaries on a phone. No account is required.

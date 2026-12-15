@@ -139,7 +139,7 @@
       "lessons": [
         "naive-bayes-smoothing",
         "recurrent-hidden-state",
-        "lstm-gates",
+        "gated-recurrent-memory",
         "transfer-learning",
         "multiclass-metric-averaging"
       ],
@@ -262,8 +262,7 @@
       "lessons": [
         "projection-foundations",
         "pca-principal-components",
-        "t-sne-neighborhood-map",
-        "umap-manifold-projection",
+        "visualizing-high-dimensional-data",
         "distance-concentration"
       ],
       "sourceSha256": "063b1db8c1fba859172acdac8ab7c88b071fe8feaf495a637dbb93daec6d06a1"
@@ -396,7 +395,7 @@
     {
       "notebook": "gru-from-scratch",
       "lessons": [
-        "gru-gates"
+        "gated-recurrent-memory"
       ],
       "sourceSha256": "afb8c17cee4a7bca68160b9c3511ad34f71cd5a6721cfd8c7cb6e0ce5088184e"
     },
@@ -506,8 +505,7 @@
     {
       "notebook": "layer-normalization",
       "lessons": [
-        "layer-normalization",
-        "rms-normalization"
+        "normalizing-token-representations"
       ],
       "sourceSha256": "d3d698bb66e0467201838d1cca9ae85f3744ff606f2afb9511d3b45e5f046bbe"
     },
@@ -596,7 +594,7 @@
     {
       "notebook": "lstm-from-scratch",
       "lessons": [
-        "lstm-gates"
+        "gated-recurrent-memory"
       ],
       "sourceSha256": "bc1b6042bfc3a591e49faf0ec1b9cfaa08701098b83bb3b164475d3f82b89a06"
     },
@@ -620,8 +618,7 @@
       "notebook": "metrics",
       "lessons": [
         "classification-metrics-foundations",
-        "roc-auc-thresholds",
-        "precision-recall-curves-imbalance",
+        "evaluating-classifier-rankings",
         "multiclass-metric-averaging"
       ],
       "sourceSha256": "c9455d587f517386430a4d288cf6a6fa472ae20aaf4a7944ec375b4926f9e7d3"

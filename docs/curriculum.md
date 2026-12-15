@@ -1,6 +1,6 @@
 # Curriculum
 
-The recommended AI core has 20 steps. Specialist paths share foundations and
+The recommended AI core has 22 steps. Specialist paths share foundations and
 have their own local order. Paths recommend study; they never restrict access.
 The dashboard is the learner-facing lesson plan. `src/lib/curriculum.ts` defines
 its order, path membership, chapter groups and prerequisite concepts; metadata
@@ -8,10 +8,14 @@ defines published versus planned status.
 
 ## Applied structure
 
-- The dashboard shows the full catalog in curriculum order by default. Global search
-  matches chapter titles and the names of 28 specialist main paths and 16 optional
-  branches. Regression is core step 5 and gradient descent is step 6.
-- Optional prerequisite refreshers appear within lessons.
+- The full catalog opens with the 22 core steps. Choose a learning path or
+  search for its exact title to see its local order. **Available now** hides
+  planned cards without renumbering the remaining steps.
+- The picker includes 28 specialist paths and 19 optional branches alongside
+  the core. Path counts distinguish available cards from passed cards.
+  A paired card counts as passed once both chapters have passed tests.
+- Optional probability refreshers keep the core together. Sampling and token
+  normalization refreshers show their planned status until available.
 - The dashboard owns lesson navigation. Lessons retain chapter
   links and prerequisite refreshers; experiment rails end at the AI Guide invitation
   without a continuation or review footer. No account is required.
@@ -26,9 +30,8 @@ defines published versus planned status.
 - The Concept Atlas and Zero Knowledge Proofs appear in the gallery as reference
   and extra entries outside the numbered course.
 
-All previously published lesson routes remain registered. Five pairs now
-share one dashboard card, with two linked chapters and their original engines,
-scenarios, guided experiments and AI Guides:
+Each of these five published cards keeps two linked chapters with their
+original engines, scenarios, guided experiments and AI Guides.
 
 | Group | Chapter 1 | Chapter 2 |
 | --- | --- | --- |
@@ -38,33 +41,50 @@ scenarios, guided experiments and AI Guides:
 | Confidence Intervals & Precision | Confidence Intervals Explorer | Margin of Error & Sample Size Lab |
 | Errors, Power & Sample Planning | Type I & Type II Errors Lab | Power, Effect Size & Sample Size Lab |
 
-This uses the approved linked-chapter consolidation option. It does not claim a
-shared dataset or a combined engine. There are 90 registered playgrounds and 85 published catalog cards after the
-five chapter consolidations; two cards are reference/extras. All 20 core steps
-are available locally.
+The five pairs retain their separate routes. The catalog has 82 published
+playgrounds on 77 cards, including two reference or extra entries.
 
 ## Core
 
+The 18 available steps and four planned steps share one sequence.
+
 1. Mean, Median & Mode
 2. Variance & Standard Deviation
-3. Sampling & Sample Size
-4. Sampling Bias
-5. Fit a Line & Understand Its Loss
-6. Gradient Descent
+3. Sampling & Representativeness **(planned)**
+4. Fit a Line & Understand Its Loss
+5. Gradient Descent
+6. From Regression Loss to Parameter Updates **(planned)**
 7. Train/Test Split & Generalization
 8. Overfitting
 9. Class Scores & Logits
 10. Linear Classification & Decision Boundaries
 11. Softmax & Temperature
-12. Classification Decisions & Metrics
-13. Probability Predictions & Cross Entropy
-14. Regularization
-15. Activation Functions
-16. Neural Network Forward Pass
-17. Autograd & the Chain Rule
-18. Backpropagation
-19. The Training Loop
-20. MNIST: inspect a real model
+12. Probability Predictions & Cross Entropy
+13. Training a Logistic Classifier **(planned)**
+14. Classification Decisions & Metrics
+15. Regularization
+16. Why Linear Models Fail **(planned)**
+17. Activation Functions
+18. Neural Network Forward Pass
+19. Autograd & the Chain Rule
+20. Backpropagation
+21. The Training Loop
+22. MNIST: inspect a real model
+
+## Consolidated plans
+
+Each replacement is a single unwritten lesson with a new identity. The
+standalone routes for the first four pairs have been removed. The recurrent
+memory pair was previously planned. Earlier progress stays with the original
+lesson IDs and does not count towards a replacement.
+
+| Planned lesson | Topics combined |
+| --- | --- |
+| Sampling & Representativeness | Sample size and sampling bias |
+| Evaluating Classifier Rankings | ROC/AUC and precision-recall curves |
+| Normalizing Token Representations | LayerNorm and RMSNorm |
+| Visualizing High-Dimensional Data | t-SNE and UMAP |
+| Gated Recurrent Memory | LSTM and GRU gates |
 
 ## Implemented bridges
 
@@ -88,19 +108,23 @@ verification requires a configured OpenRouter server. The local verification
 run found it unconfigured, so the full lesson clean-pass certification remains
 blocked. Local implementation does not imply deployment or learner validation.
 
-## Planned curriculum from aiml-notebooks
+## Planned curriculum
 
-There are **144 teaching-unit placeholders**, grouped into **140 coming-soon
-cards**, plus **5 planned extensions** to published workbenches. Alongside
-90 live routes, the dashboard has 225 cards after chapter consolidation.
-The published 20-step core is unchanged. Search can find 28 specialist
-main paths and 16 optional branches by name.
+The 235 cards include 158 coming-soon cards covering 161 planned units.
+Five extensions to published playgrounds are tracked separately.
+The build queue in `curriculumCreationPriorities` is independent of study
+order. The following ten lessons lead the queue.
 
-The first **creation priorities** remain **Cross-Validation & Fold Design**,
-**Adaptive Optimizers: RMSprop & Adam**, then **Decision Trees & Information Gain**.
-`curriculumCreationPriorities` owns this build queue. It does not determine gallery
-order; the checker verifies that changing the queue
-leaves study order unchanged.
+1. From Regression Loss to Parameter Updates
+2. Training a Logistic Classifier
+3. Why Linear Models Fail
+4. Cross-Validation & Fold Design
+5. Baselines: Is Your Model Actually Good?
+6. Decision Trees & Information Gain
+7. Batch Size & Gradient Noise
+8. Adaptive Optimizers: RMSprop & Adam
+9. Sequential Decisions & Discounted Returns
+10. Multi-Head Attention & Learned Projections
 
 All additions here are placeholders. No playground components, routes, algorithm
 engines, AI Guides or runnable chapter exercises have been created. Internal
@@ -168,9 +192,12 @@ refreshers rather than being silently treated as completed.
 - Forward-only RNN state and BPTT have separate cards and prerequisite sets.
   This prevents a forward-state introduction from inheriting all temporal-credit
   prerequisites through a grouped-card dependency union.
-- LSTM and GRU retain independent unit IDs and transfer goals under one
-  **Gated Recurrent Memory** card. Their chapters compare forward state retention;
-  sequence-model study places the separate temporal-credit unit afterward.
+- Gated Recurrent Memory compares LSTM and GRU state updates in one plan.
+- Reinforcement learning branches after shared foundations. The value path
+  introduces the Bellman equation before Q-learning. The policy path builds
+  from policy gradients through actor–critic and GAE to PPO. Tree search and
+  model-based updates belong to planning. A shared environment should let
+  learners compare trajectories and the effects of reusing rollout data.
 - Cross-Validation adds an optional unseen-group case alongside the existing
   time-order counterexample. The target explicitly distinguishes unseen entities
   from new observations of known entities; row-wise splitting is not declared
@@ -187,7 +214,6 @@ shared implemented engine. The existing five published chapter groups are unchan
 | --- | --- |
 | Object Detection: Boxes & Filtering | Object Detection: Boxes, Scores & IoU → Non-Maximum Suppression |
 | External Memory: Address, Read & Write | Differentiable Memory Addressing → Neural Memory: Read, Erase & Write |
-| Gated Recurrent Memory | LSTM Gates & Long-Term Memory → GRU Gates & State Updates |
 | Hybrid Retrieval & Reranking | Hybrid Retrieval & Rank Fusion → Candidate Reranking & Recall Limits |
 
 ### Staged scope within planned units
@@ -216,10 +242,19 @@ promising training while teaching only path collapse.
 
 The following sections list each planned unit once in its first path placement.
 Units can be shared by other paths. A chapter group occupies one card even when
-two units appear below. This inventory is one curriculum, not separate creation
-backlogs. Source identifiers refer to active files at
+two units appear below. Roadmap entries have no notebook attribution.
+Source identifiers refer to active files at
 `../aiml-notebooks/notebooks/<identifier>.ipynb`. A plan does not establish
 implementation, deployment, mathematical validation or learner effectiveness.
+
+### Start here: the AI core
+
+| Planned teaching unit | Notebook source |
+| --- | --- |
+| Sampling & Representativeness (`sampling-representativeness`) | Roadmap |
+| From Regression Loss to Parameter Updates (`regression-gradient-updates`) | `linear-regression` |
+| Training a Logistic Classifier (`training-logistic-classifier`) | Roadmap |
+| Why Linear Models Fail (`why-linear-models-fail`) | Roadmap |
 
 ### Data & probability
 
@@ -242,8 +277,6 @@ implementation, deployment, mathematical validation or learner effectiveness.
 
 ### Relationships · optional Bayesian regression
 
-Optional branch of **Relationships & diagnostics**.
-
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | Bayesian Regression & Predictive Uncertainty (`bayesian-regression`) | `bayesian-ml-basics` |
@@ -252,7 +285,9 @@ Optional branch of **Relationships & diagnostics**.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
+| Baselines: Is Your Model Actually Good? (`prediction-baselines`) | Roadmap |
 | Cost-Sensitive Threshold Selection (`cost-sensitive-thresholds`) | `calibration-and-thresholding` |
+| Evaluating Classifier Rankings (`evaluating-classifier-rankings`) | `metrics` |
 | Multiclass Metrics & Averaging (`multiclass-metric-averaging`) | `metrics` |
 | Fitting Probability Calibrators (`fitting-calibrators`) | `calibration-and-thresholding` |
 
@@ -260,6 +295,7 @@ Optional branch of **Relationships & diagnostics**.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
+| Distribution Shift (`distribution-shift`) | Roadmap |
 | Cross-Validation & Fold Design (`cross-validation`) | `cross-validation` |
 | Reproducibility & Fair Experiment Comparison (`experiment-reproducibility`) | `reproducibility-and-experiment-tracking` |
 | Hyperparameter Search & Validation Budgets (`hyperparameter-search`) | `hyperparameter-tuning` |
@@ -269,12 +305,12 @@ Optional branch of **Relationships & diagnostics**.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
-| From Regression Loss to Parameter Updates (`regression-gradient-updates`) | `linear-regression` |
 | Network Capacity: Width & Depth (`network-capacity-width-depth`) | `neural-network-fundamentals` |
 | Weight Initialization & Signal Scale (`weight-initialization`) | `z2h-04-optimization-pt1` |
 | Batch Size & Gradient Noise (`stochastic-gradient-noise`) | `mini-batch-gradient-descent` |
 | Adaptive Optimizers: RMSprop & Adam (`adaptive-optimizers`) | `optimizers` |
 | Learning-Rate Schedules & Warmup (`learning-rate-schedules`) | `learning-rate-schedules` |
+| Vanishing & Exploding Gradients (`vanishing-exploding-gradients`) | Roadmap |
 | Gradient Flow & Clipping (`gradient-flow-clipping`) | `gradient-flow-and-stabilization` |
 | Dropout: Training With Missing Activations (`dropout`) | `regularization` |
 | Early Stopping & Checkpoint Selection (`early-stopping`) | `regularization` |
@@ -285,6 +321,8 @@ Optional branch of **Relationships & diagnostics**.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
+| Missing Data & Imputation (`missing-data-imputation`) | Roadmap |
+| Label Noise & Data Quality (`label-noise`) | Roadmap |
 | Categorical Features & Safe Pipelines (`categorical-feature-engineering`) | `feature-engineering` |
 | Feature Binning & Boundary Effects (`feature-binning`) | `feature-engineering` |
 | Class-Weighted Training Loss (`class-weighting`) | `imbalanced-data` |
@@ -296,6 +334,7 @@ Optional branch of **Relationships & diagnostics**.
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | k-Nearest-Neighbor Classification (`knn-classification`) | `bias-variance-overfitting` |
+| Feature Engineering & Nonlinear Features (`nonlinear-features`) | Roadmap |
 | Decision Trees & Information Gain (`decision-trees`) | `decision-trees` |
 | Bagging, Diversity & Random Forests (`bagging-random-forests`) | `ensemble-methods` |
 | Boosting & Sequential Error Correction (`boosting`) | `ensemble-methods` |
@@ -303,15 +342,11 @@ Optional branch of **Relationships & diagnostics**.
 
 ### Classical ML · optional Naive Bayes
 
-Optional branch of **Classical machine learning**.
-
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | Naive Bayes & Smoothing (`naive-bayes-smoothing`) | `naive-bayes` |
 
 ### Classical ML · optional support vectors
-
-Optional branch of **Classical machine learning**.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
@@ -332,8 +367,6 @@ Optional branch of **Classical machine learning**.
 
 ### Retrieval · optional search scaling
 
-Optional branch of **Build a retrieval pipeline**.
-
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | Distance Concentration in High Dimensions (`distance-concentration`) | `dimensionality-reduction` |
@@ -345,10 +378,9 @@ Optional branch of **Build a retrieval pipeline**.
 | --- | --- |
 | Linear Transformations & Eigenvectors (`linear-transformations-eigenvectors`) | `linear-algebra` |
 | SVD & Low-Rank Approximation (`svd-low-rank-approximation`) | `linear-algebra` |
+| Visualizing High-Dimensional Data (`visualizing-high-dimensional-data`) | `dimensionality-reduction` |
 
 ### Projection · optional clustering
-
-Optional branch of **Projection & dimensionality reduction**.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
@@ -371,8 +403,6 @@ Optional branch of **Projection & dimensionality reduction**.
 
 ### Vision · optional efficient architectures
 
-Optional branch of **Vision**.
-
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | Depthwise & Pointwise Convolutions (`depthwise-separable-convolutions`) | `mobilenet-efficient-cnns` |
@@ -382,16 +412,12 @@ Optional branch of **Vision**.
 
 ### Vision · optional detection & OCR
 
-Optional branch of **Vision**.
-
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | Object Detection: Boxes, Scores & IoU (`object-detection-boxes`) | `object-detection-yolo` |
 | Non-Maximum Suppression (`non-maximum-suppression`) | `object-detection-yolo` |
 
 ### Vision · optional segmentation
-
-Optional branch of **Vision**.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
@@ -400,16 +426,18 @@ Optional branch of **Vision**.
 
 ### Vision · optional image transformers
 
-Optional branch of **Vision**.
-
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | Multi-Head Attention & Learned Projections (`multi-head-attention`) | `attention-mechanism`, `transformer-from-scratch` |
 | Vision Transformers: From Patches to Tokens (`vision-transformer-patches`) | `vision-transformers` |
 
-### Transformers · optional masked objectives
+### Understand transformers
 
-Optional branch of **Understand transformers**.
+| Planned teaching unit | Notebook source |
+| --- | --- |
+| Normalizing Token Representations (`normalizing-token-representations`) | `layer-normalization` |
+
+### Transformers · optional masked objectives
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
@@ -417,8 +445,6 @@ Optional branch of **Understand transformers**.
 | Masked Language Modeling & Bidirectional Context (`masked-language-modeling`) | `bert-architecture`, `self-supervised-learning` |
 
 ### Generation · optional inference efficiency
-
-Optional branch of **Understand text generation**.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
@@ -435,8 +461,7 @@ Optional branch of **Understand text generation**.
 | Train a Tiny Bigram Language Model (`bigram-language-model`) | `z2h-02-bigram-lm` |
 | Fixed-Window MLP Language Models (`fixed-window-language-model`) | `z2h-03-mlp-lm` |
 | RNNs & Hidden-State Memory (`recurrent-hidden-state`) | `rnn-from-scratch` |
-| LSTM Gates & Long-Term Memory (`lstm-gates`) | `lstm-from-scratch` |
-| GRU Gates & State Updates (`gru-gates`) | `gru-from-scratch` |
+| Gated Recurrent Memory (`gated-recurrent-memory`) | `classification-text`, `gru-from-scratch`, `lstm-from-scratch` |
 | Backpropagation Through Time (`backpropagation-through-time`) | `rnn-from-scratch` |
 | Encoder–Decoder Models & Cross-Attention (`seq2seq-cross-attention`) | `seq2seq-with-attention` |
 
@@ -444,6 +469,7 @@ Optional branch of **Understand text generation**.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
+| Representation Learning (`representation-learning`) | Roadmap |
 | Word2Vec & Negative Sampling (`word2vec-negative-sampling`) | `word2vec-from-scratch` |
 | Autoencoders & the Latent Bottleneck (`autoencoders-latent-bottleneck`) | `autoencoders` |
 | Denoising Autoencoders & Corrupted Inputs (`denoising-autoencoders`) | `denoising-image`, `autoencoders` |
@@ -459,16 +485,12 @@ Optional branch of **Understand text generation**.
 
 ### Structured NLP · optional entities
 
-Optional branch of **Structured NLP · foundations**.
-
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | Token Classification & Entity-Level Evaluation (`token-classification-entities`) | `ner-token-classification` |
 | CRFs & Constrained Sequence Decoding (`crf-sequence-decoding`) | `ner-token-classification` |
 
 ### Structured NLP · optional answer spans
-
-Optional branch of **Structured NLP · foundations**.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
@@ -495,8 +517,6 @@ Optional branch of **Structured NLP · foundations**.
 
 ### Generative models · optional latent models
 
-Optional branch of **Generative models · foundations**.
-
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | VAEs & the Reparameterization Trick (`variational-autoencoders`) | `vae` |
@@ -504,15 +524,11 @@ Optional branch of **Generative models · foundations**.
 
 ### Generative models · optional adversarial training
 
-Optional branch of **Generative models · foundations**.
-
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | GANs & Adversarial Training (`gan-adversarial-training`) | `gan-fundamentals` |
 
 ### Generative models · optional diffusion
-
-Optional branch of **Generative models · foundations**.
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
@@ -520,19 +536,44 @@ Optional branch of **Generative models · foundations**.
 | Diffusion Samplers & Step Budgets (`diffusion-sampling-budgets`) | `diffusion-models` |
 | Latent Diffusion & Conditioning (`latent-diffusion`) | `latent-diffusion` |
 
-### Search & reinforcement learning
+### Evaluate an LLM
+
+| Planned teaching unit | Notebook source |
+| --- | --- |
+| LLM Hallucination & Uncertainty (`llm-hallucination-uncertainty`) | Roadmap |
+
+### Reinforcement learning
 
 | Planned teaching unit | Notebook source |
 | --- | --- |
 | Sequential Decisions & Discounted Returns (`sequential-decisions-returns`) | `rl-q-learning` |
+| Reward Hacking (`reward-hacking`) | Roadmap |
+| Off-Policy vs On-Policy Learning (`on-off-policy`) | Roadmap |
+
+### Reinforcement learning · value-based methods
+
+| Planned teaching unit | Notebook source |
+| --- | --- |
+| Bellman Equation (`bellman-equation`) | Roadmap |
 | Q-Learning & Delayed Rewards (`q-learning`) | `rl-q-learning` |
+| DQN: Replay Buffers & Target Networks (`deep-q-networks`) | `rl-deep-q-networks` |
+
+### Reinforcement learning · policy gradients
+
+| Planned teaching unit | Notebook source |
+| --- | --- |
+| Policy Gradients & REINFORCE (`policy-gradients`) | `rl-policy-gradients` |
 | n-Step Returns & Bootstrapping (`n-step-return-targets`) | `rl-advanced-policy-methods`, `rl-policy-gradients` |
+| Actor–Critic & Advantage Estimates (`actor-critic`) | `rl-policy-gradients`, `rl-advanced-policy-methods` |
+| Advantage Estimation & GAE (`generalized-advantage-estimation`) | Roadmap |
+| PPO & Clipped Policy Updates (`ppo-policy-updates`) | `rl-policy-gradients` |
+
+### Reinforcement learning · planning
+
+| Planned teaching unit | Notebook source |
+| --- | --- |
 | Model-Based RL & Dyna Planning (`model-based-rl`) | `rl-model-based` |
 | Prioritized Planning Updates (`prioritized-planning`) | `rl-model-based` |
-| DQN: Replay Buffers & Target Networks (`deep-q-networks`) | `rl-deep-q-networks` |
-| Policy Gradients & REINFORCE (`policy-gradients`) | `rl-policy-gradients` |
-| Actor–Critic & Advantage Estimates (`actor-critic`) | `rl-policy-gradients`, `rl-advanced-policy-methods` |
-| PPO & Clipped Policy Updates (`ppo-policy-updates`) | `rl-policy-gradients` |
 
 ### Continuous control
 
@@ -626,13 +667,13 @@ architectures, library setup and tracking recipes do not each become a lesson.
 
 [`src/lib/notebook-coverage.json`](../src/lib/notebook-coverage.json) records
 132 active notebook dispositions: 131 map major AI/ML outcomes to live or planned
-units or extensions; CHIP-8 emulation is outside the course’s AI/ML scope. All
-unit IDs and source mappings survive this consolidation. The 59 archived
+units or extensions; CHIP-8 emulation is outside the course’s AI/ML scope. Consolidated units
+inherit the source mappings of their predecessors. The 59 archived
 notebooks remain excluded. Mapping identifies an owner and does not establish
 that an outcome is implemented or every code recipe has been ported.
 
 Run `pnpm check:curriculum` for catalog membership, live route registration,
-creation priorities, unchanged core, groups, branch parents, chapter/path ordering,
+creation priorities, core order and availability, groups, branch parents, chapter/path ordering,
 outline placeholders and source mappings. It also runs before production builds.
 With the notebook checkout available, run:
 
@@ -663,6 +704,6 @@ intermediate learners on the same outcomes. Measure time to an independently
 explained insight, unnecessary navigation, misconception recovery, near
 transfer and delayed retention. Analyze skip-ahead separately. Fewer clicks
 and completion alone do not establish better learning; no learner study has
-yet validated the 20-step route.
+yet validated the 22-step route.
 
-The Vision path includes **OCR Line Detection** after the convolution and tensor-shape lessons. It applies dense prediction and stride-two geometry to real PDF pixels, with the activation lesson linked as a sigmoid refresher. The 20-step core is unchanged.
+The Vision path includes **OCR Line Detection** after the convolution and tensor-shape lessons. It applies dense prediction and stride-two geometry to real PDF pixels, with the activation lesson linked as a sigmoid refresher.

@@ -1,5 +1,0 @@
-.chart { overflow-x: auto; }
-.chart svg { width: 100%; min-width: 600px; display: block; }
-.chart text { font-family: var(--font-ibm-plex-mono),monospace; font-size: 12px; fill: #0c1230; }
-.chart:focus-visible { outline: 3px solid #5031dc; outline-offset: 3px; }
-.table { --table-min-width: 940px; }

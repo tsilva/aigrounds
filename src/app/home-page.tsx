@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { memo, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { formatPlaygroundUpdateLabel, RELATIVE_UPDATE_WINDOW_MS } from "@/lib/playground-update-label";
 import { useLearningProgress } from "@/lib/learning-progress-store";
 
-import { unpackHomeCatalogue, type PackedHomeCatalogue, type HomePlaygroundCard } from "@/lib/home-catalogue";
+import { selectCatalogue, unpackHomeCatalogue, type PackedHomeCatalogue, type HomePlaygroundCard } from "@/lib/home-catalogue";
 
 type HomePageProps = {
   catalogue: PackedHomeCatalogue;
@@ -14,16 +14,42 @@ type HomePageProps = {
   version: string;
 };
 
+// Keep the initial catalog static. Restore path filters on hydration and Back.
+function subscribeToFilters(refresh: () => void) {
+  window.addEventListener("popstate", refresh);
+  window.addEventListener("catalog-filters", refresh);
+  return () => {
+    window.removeEventListener("popstate", refresh);
+    window.removeEventListener("catalog-filters", refresh);
+  };
+}
+
+function updateFilters(path: string | undefined, availableOnly: boolean) {
+  const url = new URL(window.location.href);
+  if (path) url.searchParams.set("path", path);
+  else url.searchParams.delete("path");
+  if (availableOnly) url.searchParams.set("available", "1");
+  else url.searchParams.delete("available");
+  if (url.href === window.location.href) return;
+  window.history.replaceState(null, "", url);
+  window.dispatchEvent(new Event("catalog-filters"));
+}
+
 export function HomePage({ catalogue, learningPathIds, learningPathTitles, version }: HomePageProps) {
   const playgrounds = useMemo(() => unpackHomeCatalogue(catalogue), [catalogue]);
   const [query, setQuery] = useState("");
+  const search = useSyncExternalStore(subscribeToFilters, () => window.location.search, () => "");
+  const params = new URLSearchParams(search);
+  const selectedPath = learningPathIds.indexOf(params.get("path") ?? "");
+  const availableOnly = params.get("available") === "1";
   const [sortOrder, setSortOrder] = useState<"curriculum" | "updated">("curriculum");
   const [now, setNow] = useState<number | null>(null);
   const [recallGoals, setRecallGoals] = useState<Record<string, string> | null>(null);
   const progress = useLearningProgress(learningPathIds);
   const hasTransferHistory = Object.keys(progress.transfers).length > 0;
   const dueRecall = now === null ? [] : Object.entries(progress.transfers)
-    .filter(([, time]) => now - time >= 86_400_000)
+    .filter(([slug, time]) => now - time >= 86_400_000 && playgrounds.some(card =>
+      card.status === "live" && (card.slug === slug || card.chapters.some(chapter => chapter.slug === slug))))
     .sort((a, b) => a[1] - b[1])
     .slice(0, 3);
   const hasDueRecall = dueRecall.length > 0;
@@ -72,43 +98,15 @@ export function HomePage({ catalogue, learningPathIds, learningPathTitles, versi
     return labels;
   }, [now, playgrounds]);
 
-  const visiblePlaygrounds = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-
-    const filteredPlaygrounds = playgrounds.filter((playground) => {
-      if (!normalizedQuery) return true;
-      const searchableText = [
-        playground.title,
-        playground.slug,
-        playground.tag,
-        playground.outcome,
-        playground.duration,
-        playground.level,
-        playground.status,
-        ...playground.concepts,
-        ...playground.chapters.map(chapter => chapter.title),
-        ...playground.pathTitleIndexes.map(index => learningPathTitles[index]),
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      return searchableText.includes(normalizedQuery);
-    });
-
-    return filteredPlaygrounds.sort((a, b) => {
-      if (sortOrder === "updated") {
-        if (a.status !== b.status) return a.status === "live" ? -1 : 1;
-
-        const dateDifference =
-          (b.lastUpdated ? Date.parse(b.lastUpdated) : 0) -
-          (a.lastUpdated ? Date.parse(a.lastUpdated) : 0);
-
-        if (dateDifference !== 0) return dateDifference;
-      }
-
-      return a.step - b.step;
-    });
-  }, [learningPathTitles, playgrounds, query, sortOrder]);
+  const { visible: visiblePlaygrounds, pathIndex, pathCards } = useMemo(
+    () => selectCatalogue(playgrounds, learningPathTitles, { selectedPath, query, availableOnly, sortOrder }),
+    [playgrounds, learningPathTitles, selectedPath, query, availableOnly, sortOrder],
+  );
+  const pathId = learningPathIds[pathIndex];
+  const available = pathCards.filter(card => card.status === "live");
+  const passed = available.filter(card => card.chapters.length
+    ? card.chapters.every(chapter => progress.testPasses[chapter.slug])
+    : progress.testPasses[card.slug]);
 
   return (
     <main className="min-h-screen bg-[#f7faff] px-4 py-5 text-slate-950 sm:px-6 lg:px-10">
@@ -149,7 +147,14 @@ export function HomePage({ catalogue, learningPathIds, learningPathTitles, versi
             <input
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={event => {
+                const value = event.target.value;
+                setQuery(value);
+                if (selectedPath < 0 || learningPathTitles[selectedPath].toLowerCase() === query.trim().toLowerCase()) {
+                  const match = learningPathTitles.findIndex(title => title.toLowerCase() === value.trim().toLowerCase());
+                  updateFilters(learningPathIds[match], availableOnly);
+                }
+              }}
               placeholder="Search playgrounds"
               className="h-12 w-full rounded-xl border border-blue-200 bg-white px-4 font-mono text-sm text-slate-900 shadow-[0_12px_30px_rgba(79,70,229,0.08)] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
             />
@@ -173,8 +178,29 @@ export function HomePage({ catalogue, learningPathIds, learningPathTitles, versi
           })}
         </section>}
 
-        <div className="flex justify-end">
-          <div role="group" aria-label="Sort playgrounds" className="flex items-center gap-1 rounded-xl border border-blue-200 bg-white p-1">
+        <div className="flex flex-wrap items-center gap-4">
+          <label className="flex min-w-0 flex-1 basis-72 flex-col gap-1 text-sm font-medium">
+            Learning path
+            <select
+              value={pathIndex}
+              onChange={event => {
+                updateFilters(learningPathIds[Number(event.target.value)], availableOnly);
+                setQuery("");
+                setSortOrder("curriculum");
+              }}
+              className="min-h-11 w-full rounded-xl border border-blue-200 bg-white px-3 text-slate-900"
+            >
+              <option value={-1}>All playgrounds</option>
+              {learningPathTitles.map((title, index) =>
+                <option key={learningPathIds[index]} value={index}>{title}</option>)}
+            </select>
+          </label>
+          <label className="flex min-h-11 items-center gap-2 self-end text-sm font-medium">
+            <input type="checkbox" className="size-4 accent-indigo-600" checked={availableOnly}
+              onChange={event => updateFilters(pathId, event.target.checked)} />
+            Available now
+          </label>
+          <div role="group" aria-label="Sort playgrounds" className="flex flex-wrap self-end items-center gap-1 rounded-xl border border-blue-200 bg-white p-1">
             {([
               ["curriculum", "Curriculum order"],
               ["updated", "Last updated"],
@@ -196,22 +222,24 @@ export function HomePage({ catalogue, learningPathIds, learningPathTitles, versi
           </div>
         </div>
 
-        <p role="status" aria-atomic="true" className="sr-only">
-          {visiblePlaygrounds.length} {query.trim() ? "matching " : ""}
-          playground{visiblePlaygrounds.length === 1 ? "" : "s"}.
+        <p role="status" aria-atomic="true" className="-mt-4 text-sm text-slate-600">
+          Showing {visiblePlaygrounds.length} of {pathCards.length} · {available.length} available
+          {pathId && <span> · {passed.length} passed in this path</span>}
         </p>
         <section aria-label="Playgrounds" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {visiblePlaygrounds.map((playground) => {
             const updateLabel = playground.status === "live" && playground.lastUpdated
               ? updateLabels.get(playground.lastUpdated) ?? null
               : null;
-            return <PlaygroundTile key={playground.slug} playground={playground} updateLabel={updateLabel} progress={progress} />;
+            return <PlaygroundTile key={playground.slug} playground={playground} pathId={pathId} updateLabel={updateLabel} progress={progress} />;
           })}
         </section>
 
         {visiblePlaygrounds.length === 0 ? (
           <div className="rounded-xl border border-dashed border-blue-200 bg-white px-5 py-8 text-center text-sm text-slate-500">
-            No playgrounds match <span className="font-mono">{query}</span>.
+            {availableOnly && available.length === 0
+              ? "All lessons in this path are planned. Clear Available now to see the roadmap."
+              : "No playgrounds match these filters."}
           </div>
         ) : null}
 
@@ -223,7 +251,8 @@ export function HomePage({ catalogue, learningPathIds, learningPathTitles, versi
   );
 }
 
-const PlaygroundTile = memo(function PlaygroundTile({ playground, updateLabel, progress }: {
+const PlaygroundTile = memo(function PlaygroundTile({ playground, pathId, updateLabel, progress }: {
+  pathId?: string;
   playground: HomePlaygroundCard;
   updateLabel: string | null;
   progress: ReturnType<typeof useLearningProgress>;
@@ -259,8 +288,8 @@ const PlaygroundTile = memo(function PlaygroundTile({ playground, updateLabel, p
       <p className="catalog-card-outcome">
         {playground.outcome}.
       </p>
-      <p className="catalog-card-duration">{playground.duration}</p>
-      {progress.testPasses[playground.slug] && <p className="mt-2 text-xs font-semibold text-emerald-700!">Test passed · 100%</p>}
+      {!isComingSoon && <p className="catalog-card-duration">{playground.duration}</p>}
+      {chapters.every(slug => progress.testPasses[slug]) && <p className="mt-2 text-xs font-semibold text-emerald-700!">Test passed · 100%</p>}
       {checked > 0 ? <p className="mt-2 text-xs font-medium text-indigo-700!">{checked}/{chapters.length} transfer checks explained</p> : reviewedCount > 0 ? <p className="mt-2 text-xs text-slate-500">{chapters.length > 1 ? `${reviewedCount}/${chapters.length} chapters marked reviewed` : "Marked reviewed"}</p> : chapters.some(slug => progress.visited.includes(slug)) ? <p className="mt-2 text-xs text-slate-500">Visited</p> : null}
       {!isComingSoon ? (
         <p className="catalog-card-updated">
@@ -280,7 +309,7 @@ const PlaygroundTile = memo(function PlaygroundTile({ playground, updateLabel, p
   if (!isComingSoon) {
     return (
       <Link
-        href={`/playgrounds/${playground.slug}`}
+        href={pathId ? { pathname: "/playgrounds/" + playground.slug, query: { path: pathId } } : "/playgrounds/" + playground.slug}
         prefetch={false}
         className="group catalog-card catalog-card--live"
       >

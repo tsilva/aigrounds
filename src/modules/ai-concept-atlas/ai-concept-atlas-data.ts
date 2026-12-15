@@ -1519,9 +1519,6 @@ const coreDetails: Record<
   "Batch normalization": {
     playgroundSlug: "batch-normalization",
   },
-  "Layer normalization": {
-    playgroundSlug: "layer-normalization",
-  },
   "Attention": {
     description:
       "A mechanism that computes weighted combinations so a model can focus on the most relevant information.",

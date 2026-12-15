@@ -23,6 +23,10 @@ Choose **Foundations** for 60 lessons across eight phases, or pick a
 specialization. Turn on **Available now** to see published lessons. In [Fit a Line & Understand Its Loss](https://aigrounds.tsilva.eu/playgrounds/linear-regression-line-fitting),
 drag the line and compare your prediction errors with the best fit.
 
+For a different view, open **Transformer Forward Pass** under **Experimental
+lessons** at the bottom of **All playgrounds**. Choose **Tensor ops** and
+**Try a dot product** to trace the numbers behind one neuron.
+
 Use a desktop or a wide screen for the interactive playgrounds. You can
 browse lessons and read summaries on a phone. No account is required.
 

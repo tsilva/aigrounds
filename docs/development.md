@@ -24,7 +24,9 @@ pnpm build
 
 `pnpm check:tests` checks the first lesson's 48-question reservoir, independent arithmetic/counting answers, exact 100% first-submission grading, immutable first answers through correction, mistake-queue completion, fresh attempts after reopening/reloading, durable history without saved answers, balanced sampling and repeat avoidance across 1,600 draws, and versioned progress recovery. It also runs before every production build, including CI. It loads the pure TypeScript modules with the existing TypeScript dependency; no test runner or additional package is required.
 
-The learning-design check validates every published lesson's shared shell and layout metadata, resolves CSS-module references, and rejects duplicated evidence styling and the obsolete monospace font token.
+The experimental registry in `src/lib/experimental-lessons.ts` is separate from the numbered curriculum. Add each experiment’s route under `src/app/experimental`. The Transformer page serves its own trusted, self-contained board from `public/experimental` and loads it only at desktop widths. The embedded HTML redirects direct visits to the lesson page. Keep experiments independent of learning-path sequencing. The lesson-test check also verifies every answer and balanced sampling of the 24 Transformer questions.
+
+The learning-design check validates every published curriculum lesson's shared shell and layout metadata, resolves CSS-module references, and rejects duplicated evidence styling and the obsolete monospace font token.
 
 Reuse an existing development server. For development,
 otherwise run `pnpm dev --port auto` and open its printed URL. Do not kill

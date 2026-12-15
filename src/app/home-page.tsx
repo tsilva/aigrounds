@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { memo, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { formatPlaygroundUpdateLabel, RELATIVE_UPDATE_WINDOW_MS } from "@/lib/playground-update-label";
+import { experimentalLessons, selectExperiments } from "@/lib/experimental-lessons";
 import { useLearningProgress } from "@/lib/learning-progress-store";
 
 import { selectCatalogue, unpackHomeCatalogue, type PackedHomeCatalogue, type HomePlaygroundCard } from "@/lib/home-catalogue";
@@ -103,6 +104,9 @@ export function HomePage({ catalogue, learningPathIds, learningPathTitles, phase
     () => selectCatalogue(playgrounds, learningPathTitles, { selectedPath, query, availableOnly, sortOrder }),
     [playgrounds, learningPathTitles, selectedPath, query, availableOnly, sortOrder],
   );
+  const experiments = selectExperiments(query, pathIndex);
+  const experimentCount = pathIndex < 0 ? experimentalLessons.length : 0;
+  const visibleCount = visiblePlaygrounds.length + experiments.length;
   const pathId = learningPathIds[pathIndex];
   const phaseQuestion = phaseQuestions[pathIndex - 1];
   const pathOptions = learningPathTitles.map((title, index) =>
@@ -232,19 +236,46 @@ export function HomePage({ catalogue, learningPathIds, learningPathTitles, phase
 
         <p role="status" aria-atomic="true" className="-mt-4 text-sm text-slate-600">
           {phaseQuestion && <strong className="mb-1 block text-base text-slate-950">{phaseQuestion}</strong>}
-          Showing {visiblePlaygrounds.length} of {pathCards.length} · {available.length} available
+          Showing {visibleCount} of {pathCards.length + experimentCount} · {available.length + experimentCount} available
           {pathId && <span> · {passed.length} passed in this path</span>}
         </p>
-        <section aria-label="Playgrounds" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {visiblePlaygrounds.length > 0 && <section aria-label="Playgrounds" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {visiblePlaygrounds.map((playground) => {
             const updateLabel = playground.status === "live" && playground.lastUpdated
               ? updateLabels.get(playground.lastUpdated) ?? null
               : null;
             return <PlaygroundTile key={playground.slug} playground={playground} pathId={pathId} updateLabel={updateLabel} progress={progress} />;
           })}
-        </section>
+        </section>}
 
-        {visiblePlaygrounds.length === 0 ? (
+        {experiments.length > 0 && (
+          <section id="experimental-lessons" aria-labelledby="experimental-title" className="scroll-mt-6 border-t border-blue-100 pt-7">
+            <h2 id="experimental-title" className="text-3xl font-semibold tracking-tight">Experimental lessons</h2>
+            <p className="mt-2 text-base text-slate-600">Try new ways to explore AI outside the learning paths.</p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {experiments.map(lesson => (
+                <Link
+                  key={lesson.slug}
+                  href={`/experimental/${lesson.slug}`}
+                  prefetch={false}
+                  className="catalog-card catalog-card--live"
+                >
+                  <div className="catalog-card-header">
+                    <p className="catalog-card-tag">{lesson.tag}</p>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 text-indigo-600" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 12h16m-7-7 7 7-7 7" />
+                    </svg>
+                  </div>
+                  <h3 className="catalog-card-title">{lesson.title}</h3>
+                  <p className="catalog-card-outcome">{lesson.summary}</p>
+                  {progress.testPasses[lesson.slug] && <p className="mt-2 text-xs font-semibold text-emerald-700!">Test passed · 100%</p>}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {visibleCount === 0 ? (
           <div className="rounded-xl border border-dashed border-blue-200 bg-white px-5 py-8 text-center text-sm text-slate-500">
             {availableOnly && available.length === 0
               ? "All lessons in this path are planned. Clear Available now to see the roadmap."

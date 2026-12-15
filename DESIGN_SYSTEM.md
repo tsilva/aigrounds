@@ -1,10 +1,10 @@
 # Learning-page design system
 
-This is the canonical visual and layout scheme for new playgrounds and material playground redesigns. The approved playful lesson and matching quiz references are in `src/modules/mean-median-mode/design/accepted-mockup.png` and `accepted-quiz-mockup.png`. They establish the visual language for every lesson and quiz; mathematical geometry must always come from the engine, not raster references.
+This is the canonical visual and layout scheme for curriculum playgrounds and material playground redesigns. Experimental lessons may use their own layouts and interactions in a separate section at the bottom of the catalog. The approved playful lesson and matching quiz references are in `src/modules/mean-median-mode/design/accepted-mockup.png` and `accepted-quiz-mockup.png`. They establish the visual language for every lesson and quiz; mathematical geometry must always come from the engine, not raster references.
 
 ## Shared implementation
 
-All published lessons share the components in `src/components/learning-page/`; use them as the starting shell for future lessons. Mark the lesson's metadata `layout: "guided-discovery"` so the assistant shell leaves Guide access to the rail CTA.
+All published curriculum lessons share the components in `src/components/learning-page/`; use them as the starting shell for future lessons. Mark the lesson's metadata `layout: "guided-discovery"` so the assistant shell leaves Guide access to the rail CTA.
 
 | Shared component | Responsibility |
 | --- | --- |

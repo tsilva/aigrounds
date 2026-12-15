@@ -8,11 +8,17 @@ Browser-local progress distinguishes visits, self-reported review and successful
 
 Use the sort buttons to switch to newest updates first; search works in either view, and planned lessons follow published lessons when sorting by update date. Published cards show the latest committed change across their chapters as “Updated X time ago” through seven days old, then as a calendar date. Hover over the update time to see its exact UTC timestamp.
 
+## Experimental lessons
+
+At the bottom of **All playgrounds**, experimental lessons try new formats outside the numbered learning paths. Search for **experimental** to see them together. They stay at the bottom under either sort order and remain visible with **Available now**.
+
+In **Transformer Forward Pass**, follow a sentence from token IDs to loss. Choose **Tensor ops** and **Try a dot product**. Select an output cell, then press **Trace** to watch the corresponding incoming connections contribute to the sum. Switch to **Connections** or **Chalkboard** to inspect the same step. The standalone board has its own explanations and controls. The optional **Take lesson test** draws six questions from 24 on inputs, tensor operations, and context. Passing it does not change any learning path’s completion count.
+
 ## Guided experiments
 
 The Mean, Median & Mode lab pairs a live dataset workspace with guided predict → try → explain experiments. Its playful presentation uses larger type and drag handles, raised scenario controls, and clear selected predictions; the number line and summary markers still share the exact 0–100 scale. Learning-path context follows the workspace, and the AI Guide remains in the experiment rail. Drag individual points, use the keyboard or an exact value field, and compare aligned summary markers, sorted values, and calculations. The built-in experiments work independently of the optional AI Guide.
 
-All published lessons use the approved playful shared shell: right-aligned lesson navigation, larger headings and summaries, raised scenario and exercise controls, and a lavender experiment rail. Learning-path context follows the workspace. Shared number-line controls use wider collision spacing and taller lanes for the larger handles, preserving each numeric position and lesson-specific evidence. Quiz presentation uses the same design; only the first lesson currently has a question bank.
+All published curriculum lessons use the approved playful shared shell: right-aligned lesson navigation, larger headings and summaries, raised scenario and exercise controls, and a lavender experiment rail. Learning-path context follows the workspace. Shared number-line controls use wider collision spacing and taller lanes for the larger handles, preserving each numeric position and lesson-specific evidence. Quiz presentation uses the same design; the first curriculum lesson and the experimental Transformer lesson have question banks.
 
 ### Lesson tests
 

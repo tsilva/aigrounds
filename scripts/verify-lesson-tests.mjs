@@ -267,4 +267,33 @@ equal(progressStore.useLearningProgress(["core"]), learning, "the homepage reads
 equal(progressStore.useLearningProgress([]).last?.path, undefined, "the homepage discards a stale learning path");
 equal([learning.visited, learning.reviewed], [[bank.slug], [bank.slug]], "old progress flags survive adding a test pass");
 equal(progress.parseLearningProgress('{"testPasses":{"mean-median-mode":-1}}').testPasses, {}, "invalid test timestamp ignored");
-console.log(`Lesson-test checks passed: ${checks}; 48 authored items, independent numeric oracles and 1,600 balanced draws.`);
+const { testBank: transformer } = load("src/app/experimental/transformer-forward-pass/test-bank.ts", {
+  require: name => {
+    if (name === "@/lib/experimental-lessons") return load("src/lib/experimental-lessons.ts");
+    throw new Error(`Unexpected dependency ${name}`);
+  },
+});
+const answers = {
+  targets: "c", ids: "row", position: "pos", batch: "same", pairs: 9 - 1, volume: 3 * 5 * 4, offset: -2 + 0.5, vocab: 12,
+  column: "col", axis: "f", relu: Math.max(0, -3), bias: "col", products: 2 * 4 - 3, output: 16, unit: 3 - 5 + 1,
+  positive: [-3, 0, 2, -1, 4].filter(x => x > 0).length,
+  mask: 0, skip: "x", grade: "true", norm: "src", visible: 3, sum: 4 - 1.5, average: 9 / 6, mix: 0.25 * 8 + 0.75 * 4,
+};
+equal(transformer.questions.length, Object.keys(answers).length, "Transformer bank size");
+let prior = engine.emptyTestHistory(transformer);
+const drawn = new Set();
+for (let round = 1; round <= 4; round++) {
+  prior = engine.createTestAttempt(transformer, prior, round, String(round));
+  equal(prior.active.questionIds.length, 6, "six questions in a Transformer test");
+  const groups = new Set();
+  for (const id of prior.active.questionIds) {
+    const item = transformer.questions.find(q => q.id === id);
+    ok(!drawn.has(id), "use every Transformer question before repeating");
+    drawn.add(id);
+    groups.add(item.objective + ":" + item.level);
+    ok(engine.isTestAnswerCorrect(item, String(answers[id])), `answer for ${id}`);
+  }
+  equal(groups.size, 6, "balanced Transformer coverage");
+}
+equal(drawn.size, transformer.questions.length, "all Transformer items covered");
+console.log(`Lesson-test checks passed: ${checks}; ${bank.questions.length + transformer.questions.length} authored items across two banks.`);

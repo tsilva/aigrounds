@@ -9,7 +9,8 @@ AI Grounds helps people learn artificial intelligence concepts through interacti
 - The home experience must present published and planned lessons in the intended learning sequence.
 - The home experience must clearly distinguish published lessons from planned lessons and let learners open every published lesson.
 - Secrets used by server-backed learning assistance must never be exposed to browser clients.
-- All playgrounds and their quizzes must follow the approved playful shared learning-page design system, with AI Guide access in the experiment rail rather than the top navigation.
+- Experimental lessons appear in their own section at the bottom of the full catalog, outside the ordered learning paths. They may use independent designs to try new ways of teaching.
+- Curriculum playgrounds and their quizzes must follow the approved playful shared learning-page design system, with AI Guide access in the experiment rail rather than the top navigation.
 - Each playground offers a test using reusable question widgets.
 - A playground is marked passed only after a test attempt achieves 100% accuracy.
 - Every test opening starts fresh; closing or reloading must discard the current attempt rather than resume it.

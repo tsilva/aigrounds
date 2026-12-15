@@ -1,3 +1,4 @@
+import { experimentalLessons, selectExperiments } from "../src/lib/experimental-lessons.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { selectCatalogue, packHomeCatalogue, unpackHomeCatalogue } from "../src/lib/home-catalogue.ts";
@@ -45,4 +46,15 @@ test("Foundations retains phase labels and a single phase uses local numbering",
   assert.deepEqual(view(0, false).map(card => card.level), cards.map(card => card.level));
   assert.deepEqual(view(0, true).map(card => card.step), [1, 3]);
   assert.deepEqual(view(1, true).map(card => card.step), [2]);
+});
+
+test("experiments remain searchable outside the numbered learning paths", () => {
+  const all = selectExperiments("", -1);
+  assert.deepEqual(all, experimentalLessons);
+  for (const query of [" EXPERIMENTAL ", "tensor ops", "Transformer Forward Pass", "attention"]) {
+    assert.ok(selectExperiments(query, -1).some(card => card.slug === "transformer-forward-pass"));
+  }
+  assert.deepEqual(selectExperiments("unrelated search", -1), []);
+  assert.deepEqual(selectExperiments("", 0), []);
+  assert.deepEqual(selectExperiments("transformer", 1), []);
 });

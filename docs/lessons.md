@@ -12,7 +12,7 @@ Use the sort buttons to switch to newest updates first; search works in either v
 
 At the bottom of **All playgrounds**, experimental lessons try new formats outside the numbered learning paths. Search for **experimental** to see them together. They stay at the bottom under either sort order and remain visible with **Available now**.
 
-In **Transformer Forward Pass**, follow a sentence from token IDs to loss. Choose **Tensor ops** and **Try a dot product**. Select an output cell, then press **Trace** to watch the corresponding incoming connections contribute to the sum. Switch to **Connections** or **Chalkboard** to inspect the same step. The standalone board has its own explanations and controls. The optional **Take lesson test** draws six questions from 24 on inputs, tensor operations, and context. Passing it does not change any learning path’s completion count.
+In **Transformer Forward Pass**, press **Next** to see how “The cat likes to” leads to a prediction of “purr”. The network diagram tracks your place while highlighted rows and columns show how each calculation works. Compare the two attention heads, trace both residual connections and follow one feature into a neuron. The walkthrough ends by averaging the losses for all 18 targets in the three sentences. At the end, **Start again** replays the walkthrough. The optional **Take lesson test** draws six questions from 24 on inputs, tensor operations and context. Passing it leaves learning path completion counts unchanged.
 
 ## Guided experiments
 

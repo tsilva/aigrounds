@@ -2,7 +2,7 @@
 export const transformerForwardPass = {
   slug: "transformer-forward-pass",
   title: "Transformer Forward Pass",
-  summary: "Follow a sentence from token IDs to loss. Pick a neuron to see which row and column produce its value.",
+  summary: "Follow one prediction from token IDs to loss. See how each connection maps to a tensor calculation, one step at a time.",
   tag: "Transformers",
   concepts: ["Pixel School", "tensor ops", "matrix multiplication", "embeddings", "attention", "causal mask", "residual connections", "batch", "cross-entropy"],
   goals: [

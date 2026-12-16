@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { LessonTest } from "@/components/lesson-test/lesson-test";
 import { transformerForwardPass as lesson } from "@/lib/experimental-lessons";
 import { testBank } from "./test-bank";
@@ -18,12 +18,24 @@ function subscribe(notify: () => void) {
 export function TransformerForwardPass() {
   const desktop = useSyncExternalStore(subscribe, () => window.matchMedia(desktopQuery).matches, () => false);
 
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [finished, setFinished] = useState(false);
+
+  useEffect(() => {
+    function onProgress(event: MessageEvent) {
+      if (event.origin !== window.location.origin || !frame.current || event.source !== frame.current.contentWindow) return;
+      if (event.data?.type === "transformer-lesson-progress") setFinished(event.data.finished === true);
+    }
+    window.addEventListener("message", onProgress);
+    return () => window.removeEventListener("message", onProgress);
+  }, []);
+
   return (
     <main className={styles.page}>
       <nav className={styles.nav} aria-label="Lesson navigation">
         <Link href="/#experimental-lessons">← All lessons</Link>
         <span>Experimental lesson</span>
-        {desktop && <TestButton />}
+        {desktop && finished && <TestButton />}
       </nav>
       <section className={styles.summary}>
         <h1>{lesson.title}</h1>
@@ -34,6 +46,8 @@ export function TransformerForwardPass() {
       </section>
       {desktop && (
         <iframe
+          ref={frame}
+          onLoad={() => setFinished(false)}
           className={styles.board}
           title={lesson.title}
           src={`/experimental/${lesson.slug}.html`}

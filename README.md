@@ -24,8 +24,9 @@ specialization. Turn on **Available now** to see published lessons. In [Fit a Li
 drag the line and compare your prediction errors with the best fit.
 
 For a different view, open **Transformer Forward Pass** under **Experimental
-lessons** at the bottom of **All playgrounds**. Choose **Tensor ops** and
-**Try a dot product** to trace the numbers behind one neuron.
+lessons** at the bottom of **All playgrounds**. Press **Next** to follow
+one prediction from tokenization to batch loss. Each step pairs the network
+connections with the corresponding tensor operation.
 
 Use a desktop or a wide screen for the interactive playgrounds. You can
 browse lessons and read summaries on a phone. No account is required.

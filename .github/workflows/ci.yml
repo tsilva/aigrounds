@@ -19,8 +19,16 @@ permissions:
 
 jobs:
   test:
-    uses: tsilva/.github/.github/workflows/node-pnpm-ci.yml@0838d117e99dd59e0b4c6cf1764ddbb949bb0415
+    uses: tsilva/.github/.github/workflows/node-pnpm-ci.yml@2b59b6b44f77fbea8925c9c5f6bc7c33761dcd27
     with:
+      reuse-hosted-node: true
       node-version: '24'
       cache-dependency-path: pnpm-lock.yaml
       timeout-minutes: 20
+
+  snapshot:
+    name: Production snapshot
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: tsilva/.github/.github/workflows/secret-scanning.yml@2b59b6b44f77fbea8925c9c5f6bc7c33761dcd27
+    with:
+      current_files: true

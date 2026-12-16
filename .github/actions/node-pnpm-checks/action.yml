@@ -12,12 +12,16 @@ runs:
   - run: pnpm run test:home
     name: pnpm run test:home
     shell: bash -e {0}
-  - run: pnpm run lint
-    name: pnpm run lint
-    shell: bash -e {0}
-  - run: pnpm run typecheck
-    name: pnpm run typecheck
-    shell: bash -e {0}
+  - name: Lint and type-check
+    shell: bash
+    run: |
+      set -euo pipefail
+      pnpm run lint &
+      lint=$!
+      rc=0
+      pnpm run typecheck || rc=1
+      wait "$lint" || rc=1
+      exit "$rc"
   - run: pnpm run check:cycles
     name: pnpm run check:cycles
     shell: bash -e {0}

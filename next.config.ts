@@ -18,6 +18,9 @@ async function injectServerDebugIds({ distDir }: { distDir: string }) {
 }
 
 const nextConfig: NextConfig = {
+  ...(process.env.NEXT_R2 === "true"
+    ? { assetPrefix: "https://assets-aigrounds.tsilva.eu/site-assets/next" }
+    : {}),
   productionBrowserSourceMaps: handoffSourceMaps,
   ...(handoffSourceMaps ? { compiler: { runAfterProductionCompile: injectServerDebugIds } } : {}),
   turbopack: {

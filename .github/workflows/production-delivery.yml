@@ -84,7 +84,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: tsilva/.github/.github/workflows/production-ci-check.yml@0838d117e99dd59e0b4c6cf1764ddbb949bb0415
+    uses: tsilva/.github/.github/workflows/production-ci-check.yml@bfbc8c863d2086abc0ff7eec365749c181a5db42
     with:
       verify-caller-boundaries: false
 
@@ -110,7 +110,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-runtime-sync.yml@main
+    uses: tsilva/.github/.github/workflows/production-runtime-sync.yml@bfbc8c863d2086abc0ff7eec365749c181a5db42
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
@@ -169,14 +169,12 @@ jobs:
         github.event.workflow_run.path == '.github/workflows/ci.yml' &&
         github.event.workflow_run.repository.id == github.repository_id &&
         github.event.workflow_run.head_repository.id == github.repository_id))
-    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@f201aa52fd38341a442cfd57744129c4dfc2114e
+    uses: tsilva/.github/.github/workflows/next-release.yml@bfbc8c863d2086abc0ff7eec365749c181a5db42
     with:
       project_id: prj_Ktcv99ngBNGKzh3hFdM1XbzEl1PS
       project_name: aigrounds
       production_domains: '["aigrounds.tsilva.eu"]'
       public_environment: '["NEXT_PUBLIC_GA_MEASUREMENT_ID","NEXT_PUBLIC_SENTRY_DSN","SENTRY_ORG","SENTRY_PROJECT"]'
-      inject_browser_maps: true
-      next_server_maps: true
       promote: ${{ !inputs.stage_prebuilt }}
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

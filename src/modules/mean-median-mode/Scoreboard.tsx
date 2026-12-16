@@ -1,5 +1,4 @@
 import Image from "next/image";
-import classroom from "./classroom.png";
 import type { DataPoint, TypicalValuesAnalysis } from "./mean-median-mode-engine";
 import styles from "./playground.module.css";
 
@@ -33,7 +32,7 @@ export function Scoreboard({ points, start, current, startingScores, prompt }: {
   ];
 
   return <section className={styles.board} aria-label="Class scoreboard">
-    <Image src={classroom} alt="" sizes="(max-width: 1099px) 100vw, 65vw" loading="eager" />
+    <Image src="/lesson-assets/classroom.22c5b9b25f0d3554.png" width={2172} height={724} alt="" sizes="(max-width: 1099px) 100vw, 65vw" loading="eager" />
     <h2>{heading}</h2>
     <dl>{values.map(({ name, value, before, hint }) => (
       <div key={name} data-changed={value !== before}>

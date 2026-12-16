@@ -55,7 +55,10 @@ The pinned shared `next-release.yml` sets `NEXT_R2=true` for staging.
 After sealing source maps it extracts Next.js browser assets and the OCR WebAssembly binary.
 The public origin is `https://assets-aigrounds.tsilva.eu`. Keep the Worker matched
 to the reviewed workflow revision and the site bucket. Only public assets
-belong there. Keep browser workers and API routes on the site origin.
+belong there. Keep browser workers, API routes, the favicon and the image optimizer on
+the site origin. Use a SHA-256 filename prefix for local lesson images so
+that optimized variants get new URLs when the source changes. The asset
+host returns no-store for errors to prevent caching a premature 404.
 
 The full manifest and its digest identify the dependencies of each deployment.
 Routine builds may omit unchanged upload bytes. Every missing local file must

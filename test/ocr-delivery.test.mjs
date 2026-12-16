@@ -31,3 +31,14 @@ test("the optimized classroom illustration uses the hash of its source", () => {
   const contents = readFileSync("public" + match[1]);
   assert.equal(createHash("sha256").update(contents).digest("hex").slice(0, 16), match[2]);
 });
+
+test("the owner receipt is scoped to this repository and the successful storage attempt", () => {
+  const workflow = readFileSync(".github/workflows/public-asset-receipt.yml", "utf8");
+  assert.ok(workflow.includes('run-name: R2 ${{ inputs.run_id }}-${{ inputs.attempt }} ${{ inputs.manifest }}'));
+  assert.ok(workflow.includes('"$GITHUB_REPOSITORY_ID" == 1176162073'));
+  assert.ok(workflow.includes('api="repos/tsilva/aigrounds/actions/runs/$RELEASE"'));
+  assert.ok(workflow.includes('"$attempt" == "$EXPECTED_ATTEMPT"'));
+  assert.match(workflow, /Publish and verify immutable storage"[\s\S]*?\.conclusion == "success"/);
+  assert.ok(workflow.includes('name="public-assets-$RELEASE-$attempt-$DIGEST"'));
+  assert.doesNotMatch(workflow, /actions\/checkout|id-token: write/);
+});

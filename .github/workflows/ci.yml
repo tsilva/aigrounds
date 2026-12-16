@@ -26,6 +26,7 @@ jobs:
       cache-dependency-path: pnpm-lock.yaml
       timeout-minutes: 20
 
+  # The shared release gate matches the job name, commit, run and attempt.
   snapshot:
     name: Production snapshot
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

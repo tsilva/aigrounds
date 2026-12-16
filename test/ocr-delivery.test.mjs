@@ -1,0 +1,33 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+test("OCR worker pins the exact WASM binary only in R2 builds", t => {
+  const cwd = mkdtempSync(join(tmpdir(), "ocr-delivery-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  for (const path of ["node_modules", "src"]) symlinkSync(resolve(path), join(cwd, path), "dir");
+  const path = "ocr-line-detection/vendor/ort-wasm-simd-threaded.wasm";
+  for (const enabled of ["true", "false"]) {
+    execFileSync(process.execPath, [resolve("scripts/prepare-ocr-assets.mjs")], {
+      cwd, env: { NEXT_R2: enabled },
+    });
+    const worker = readFileSync(join(cwd, "public/ocr-line-detection/runtime/inference-worker.js"), "utf8");
+    const digest = createHash("sha256").update(readFileSync(join(cwd, "public", path))).digest("hex");
+    const url = "https://assets-aigrounds.tsilva.eu/site-assets/" + digest + "/" + path + "?v=" + digest;
+    assert.equal(worker.includes(url), enabled === "true");
+    assert.equal(worker.includes("assets-aigrounds.tsilva.eu"), enabled === "true");
+    assert.ok(worker.includes("importScripts('/ocr-line-detection/vendor/ort.wasm.min.js')"));
+  }
+});
+
+test("the optimized classroom illustration uses the hash of its source", () => {
+  const view = readFileSync("src/modules/mean-median-mode/Scoreboard.tsx", "utf8");
+  const match = view.match(/src="(\/lesson-assets\/classroom\.([a-f0-9]{16})\.png)"/);
+  assert.ok(match, "expected the same-origin classroom illustration");
+  const contents = readFileSync("public" + match[1]);
+  assert.equal(createHash("sha256").update(contents).digest("hex").slice(0, 16), match[2]);
+});

@@ -18,7 +18,7 @@
     "dev:app": "node scripts/prepare-ocr-assets.mjs && node scripts/update-playground-dates.mjs && node scripts/dev-server.mjs next dev",
     "test:provider": "node scripts/verify-provider-routing.mjs",
     "prepare:ocr": "node scripts/prepare-ocr-assets.mjs",
-    "test:home": "node --test test/home-catalogue.test.mjs"
+    "test:home": "node --test test/home-catalogue.test.mjs test/ocr-delivery.test.mjs"
   },
   "dependencies": {
     "@heroicons/react": "2.2.0",

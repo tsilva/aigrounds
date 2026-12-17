@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { clientXToPercentValue, pointLanes, type NumericValuePoint } from "@/lib/number-line";
 import styles from "./learning-page.module.css";
 
@@ -8,10 +8,13 @@ import styles from "./learning-page.module.css";
 export function useNumberLineLayout(points: NumericValuePoint[], spacing = 46, initialWidth = 600) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(initialWidth);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-    const observer = new ResizeObserver(([entry]) => { if (entry) setWidth(entry.contentRect.width); });
+    // Hidden routes can report zero during navigation. Keep the last usable layout.
+    const measure = (width: number) => { if (width > 0) setWidth(width); };
+    measure(track.getBoundingClientRect().width);
+    const observer = new ResizeObserver(([entry]) => { if (entry) measure(entry.contentRect.width); });
     observer.observe(track);
     return () => observer.disconnect();
   }, []);

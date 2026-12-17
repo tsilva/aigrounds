@@ -222,32 +222,41 @@
   font: 645 16px/1.35 var(--catalog-body), sans-serif;
   color-scheme: light;
 }
-.classroom .nav, .classroom .layout {
+.classroom .layout {
   width: min(100%, 1512px);
   margin-inline: auto;
   padding-inline: 2.1%;
 }
 .classroom .nav {
+  /* Match the catalog masthead even before the path label is available. */
+  max-width: 1375px;
+  margin-inline: auto;
   height: auto;
-  min-height: 70px;
-  padding-block: 10px;
+  padding: min(1.9cqi, 24px) 2.2% 10px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: minmax(max(44px, 1.13 * clamp(28px, 3.8cqi, 48px)), auto);
   gap: 12px;
   text-align: center;
   font-size: clamp(18px, 2cqi, 29px);
   font-weight: 990;
   letter-spacing: -.035em;
 }
-.classroom .nav > a:first-child {
+.homeLinks {
   display: flex;
   align-items: center;
-  justify-self: start;
+  gap: clamp(14px, 1.8cqi, 26px);
+  white-space: nowrap;
+}
+.homeLinks > a:first-child {
+  display: flex;
+  align-items: center;
   gap: 7px;
-  font-size: clamp(20px, 2.2cqi, 30px);
+  font-size: clamp(20px, 2.38cqi, 26px);
+  letter-spacing: -.052em;
   font-weight: 1000;
 }
-.classroom .nav svg { width: 1.65em; flex: none; }
+.homeLinks svg { width: 1.8em; height: 1.8em; flex: none; }
 .classroom .layout {
   grid-template-columns: minmax(0, 1fr) 33.25%;
   align-items: start;
@@ -291,7 +300,7 @@
   font-size: clamp(16px, 1.45cqi, 21px) !important;
   line-height: 1.25;
 }
-.classroom .allLessons { justify-self: end; padding-block: 8px; letter-spacing: -.02em; }
+.classroom .allLessons { padding-block: 8px; letter-spacing: -.02em; }
 .classroom .presets button { min-width: clamp(144px, 14cqi, 210px); padding: 12px 1.4cqi; }
 .classroom .presets strong { font-size: clamp(17px, 1.58cqi, 23px); font-weight: 980; letter-spacing: -.025em; }
 .classroom .presets button span { font-size: clamp(13px, 1.18cqi, 17px); color: var(--ink); font-weight: 690; }
@@ -408,12 +417,13 @@
 }
 
 @container (max-width: 1099px) {
+  .classroom .nav { grid-template-columns: auto 1fr; text-align: right; }
   .classroom .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .classroom .rail { display: block; }
 }
 @container (max-width: 740px) {
-  .classroom .nav { grid-template-columns: 1fr auto; }
-  .classroom .nav > span { grid-row: 2; grid-column: 1 / -1; }
+  .classroom .nav { grid-template-columns: 1fr; text-align: left; }
+  .homeLinks { flex-wrap: wrap; }
   .classroom .toolbar { flex-wrap: wrap; }
   .classroom .presets { gap: 8px; }
   .classroom .presets button { min-width: 0; }

@@ -4,7 +4,7 @@ This is the canonical visual and layout scheme for curriculum playgrounds and ma
 
 ## Lesson 1 classroom variant
 
-Mean, Median & Mode opts into the shared classroom presentation in `LearningPage`. Its reference is `src/modules/mean-median-mode/design/accepted-mockup.png`. Use the homepage’s Nunito and Caveat, star, warm ivory canvas, yellow actions and illustrated chalkboard. Show the current learning path and position in the navigation. The white dataset panel groups the number line, value editor, sorted scores and optional math. Keep the dotted lavender experiment rail, outlined test action and one yellow Guide action. Other lessons and the quiz keep the default presentation below.
+Mean, Median & Mode opts into the shared classroom presentation in `LearningPage`. Its reference is `src/modules/mean-median-mode/design/accepted-mockup.png`. Use the homepage’s Nunito and Caveat, star, warm ivory canvas, yellow actions and illustrated chalkboard. Keep the star and wordmark aligned with the homepage. Place “← All lessons” beside them on the left, with the current path and position in a separate slot so that loading progress never moves the return link. The white dataset panel groups the number line, value editor, sorted scores and optional math. Keep the dotted lavender experiment rail, outlined test action and one yellow Guide action. Other lessons and the quiz keep the default presentation below.
 
 ## Shared implementation
 

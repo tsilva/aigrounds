@@ -15,11 +15,16 @@ export function LearningPage({ title, subtitle, children, rail, classroom, eyebr
   rail: ReactNode;
   eyebrow?: string;
 }) {
+  const homeLinks = <>
+    <Link href="/" aria-label="AI Grounds home">{classroom?.mark}AI Grounds</Link>
+    <Link href="/" className={styles.allLessons}>← All lessons</Link>
+  </>;
   return <main className={classroom ? `${styles.page} ${styles.classroom} ${classroom.fonts}` : styles.page}>
     <nav className={styles.nav} aria-label="Playground navigation">
-      <Link href="/" aria-label="AI Grounds home">{classroom?.mark}AI Grounds</Link>
-      {classroom && <LessonJourneyIntro compact />}
-      <Link href="/" className={styles.allLessons}>← All lessons</Link>
+      {classroom ? <>
+        <div className={styles.homeLinks}>{homeLinks}</div>
+        <LessonJourneyIntro compact />
+      </> : homeLinks}
     </nav>
     <div className={styles.layout}>
       <div className={styles.workbench}>

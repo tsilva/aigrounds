@@ -326,7 +326,10 @@ const PlaygroundTile = memo(function PlaygroundTile({
           {planned ? (
             playground.title
           ) : (
-            <Link prefetch={false} href={pathId ? { pathname: href, query: { path: pathId } } : href}>
+            <Link
+              prefetch={playground.slug === "mean-median-mode" ? null : false}
+              href={pathId ? { pathname: href, query: { path: pathId } } : href}
+            >
               {playground.title}
             </Link>
           )}

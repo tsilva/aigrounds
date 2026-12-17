@@ -106,8 +106,13 @@
   stroke: none;
   fill: var(--gold);
 }
-#grounds .catalog-count {
+#grounds .catalog-actions {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#grounds .catalog-count {
   padding: 5px 13px;
   border: 1.75px solid;
   border-radius: 22px;
@@ -545,24 +550,6 @@
   background: #fff1b3;
   color: #704219;
 }
-#grounds .catalog-pager {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  font-size: 13px;
-  margin-top: 18px;
-}
-#grounds .catalog-pager button {
-  border: 1.5px solid;
-  border-radius: 9px;
-  background: white;
-  padding: 6px 10px;
-}
-#grounds .catalog-pager button:disabled {
-  opacity: 0.42;
-  cursor: default;
-}
 /* The link covers the artwork and caption. Details remains a separate control. */
 #grounds .catalog-tile a::after {
   content: "";
@@ -674,7 +661,7 @@
 #grounds .catalog-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  min-height: 45px;
   margin-top: 22px;
   border-top: 1px solid #deded9;
   font-size: 13px;
@@ -819,6 +806,18 @@
     font-size: 11px;
   }
 }
+@container home (max-width:330px) {
+  #grounds .catalog-top,
+  #grounds .catalog-logo {
+    column-gap: 4px;
+  }
+  #grounds .catalog-actions {
+    gap: 0;
+  }
+  #grounds .catalog-count {
+    padding-inline: 5px;
+  }
+}
 @container home (max-width:395px) {
   #grounds .catalog-grid {
     grid-template-columns: 1fr;
@@ -829,9 +828,6 @@
   }
   #grounds .catalog-foot {
     padding: 12px 9px;
-  }
-  #grounds .catalog-pager {
-    gap: 7px;
   }
   #grounds .catalog-tools {
     font-size: 12px;

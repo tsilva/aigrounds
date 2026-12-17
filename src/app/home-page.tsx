@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { memo, useRef, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { memo, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { formatPlaygroundUpdateLabel, RELATIVE_UPDATE_WINDOW_MS } from "@/lib/playground-update-label";
 import { experimentalLessons, selectExperiments } from "@/lib/experimental-lessons";
 import { useLearningProgress } from "@/lib/learning-progress-store";
@@ -13,7 +13,6 @@ import { FeaturedLesson } from "./catalog/featured-lesson";
 import { LessonArt } from "./catalog/lesson-art";
 import { PathPicker } from "./catalog/path-picker";
 import {
-  cataloguePage,
   selectCatalogue,
   unpackHomeCatalogue,
   type PackedHomeCatalogue,
@@ -46,11 +45,10 @@ function updateFilters(changes: {
   path?: string;
   available?: string;
   sort?: string;
-  page?: string;
   q?: string;
 }) {
   const url = new URL(window.location.href);
-  // New filters always start at the beginning of their results.
+  // Drop the obsolete page number when updating older shared URLs.
   url.searchParams.delete("page");
   for (const [key, value] of Object.entries(changes)) {
     if (value) url.searchParams.set(key, value);
@@ -69,13 +67,12 @@ export function HomePage({
   version,
 }: HomePageProps) {
   const playgrounds = useMemo(() => unpackHomeCatalogue(catalogue), [catalogue]);
-  const heading = useRef<HTMLHeadingElement>(null);
   const search = useSyncExternalStore(
     subscribeToFilters,
     () => window.location.search,
     () => "",
   );
-  const { query, selectedPath, availableOnly, sortOrder, requestedPage, selection } = useMemo(() => {
+  const { query, selectedPath, availableOnly, sortOrder, selection } = useMemo(() => {
     const params = new URLSearchParams(search);
     const filters = {
       selectedPath: learningPathIds.indexOf(params.get("path") ?? ""),
@@ -85,7 +82,6 @@ export function HomePage({
     } as const;
     return {
       ...filters,
-      requestedPage: Number(params.get("page")),
       selection: selectCatalogue(playgrounds, learningPathTitles, filters),
     };
   }, [search, learningPathIds, learningPathTitles, playgrounds]);
@@ -173,15 +169,8 @@ export function HomePage({
       : progress.testPasses[card.slug],
   );
 
-  const { page, pages, items } = cataloguePage(visiblePlaygrounds, requestedPage);
   const totalAvailable =
     playgrounds.filter((card) => card.status === "live").length + experimentalLessons.length;
-
-  function changePage(next: number) {
-    updateFilters({ page: next === 1 ? undefined : String(next) });
-    heading.current?.focus({ preventScroll: true });
-    heading.current?.scrollIntoView({ block: "start" });
-  }
 
   function searchLessons(value: string) {
     const exactPath = learningPathTitles.findIndex(
@@ -206,7 +195,7 @@ export function HomePage({
             }
           />
           <div className="catalog-main">
-            {pathIndex < 0 && !query.trim() && page === 1 && <FeaturedLesson />}
+            {pathIndex < 0 && !query.trim() && <FeaturedLesson />}
 
             {hasDueRecall && (
               <section aria-label="Recall practice" className="catalog-recall catalog-panel">
@@ -234,9 +223,7 @@ export function HomePage({
             )}
 
             <div className="catalog-head">
-              <h2 tabIndex={-1} ref={heading}>
-                {learningPathTitles[pathIndex] ?? "All playgrounds"}
-              </h2>
+              <h2>{learningPathTitles[pathIndex] ?? "All playgrounds"}</h2>
               <label className="catalog-search">
                 <MagnifyingGlassIcon width={18} />
                 <input
@@ -280,9 +267,9 @@ export function HomePage({
               </label>
             </div>
 
-            {items.length > 0 && (
+            {visiblePlaygrounds.length > 0 && (
               <section aria-label="Playgrounds" className="catalog-grid">
-                {items.map((playground) => (
+                {visiblePlaygrounds.map((playground) => (
                   <PlaygroundTile
                     key={playground.slug}
                     playground={playground}
@@ -294,27 +281,6 @@ export function HomePage({
                   />
                 ))}
               </section>
-            )}
-            {pages > 1 && (
-              <nav className="catalog-pager" aria-label="Catalogue pages">
-                <button disabled={page === 1} onClick={() => changePage(page - 1)}>
-                  ← Previous
-                </button>
-                <select
-                  aria-label="Page"
-                  value={page}
-                  onChange={(event) => changePage(Number(event.target.value))}
-                >
-                  {Array.from({ length: pages }, (_, i) => (
-                    <option key={i} value={i + 1}>
-                      {i + 1} of {pages}
-                    </option>
-                  ))}
-                </select>
-                <button disabled={page === pages} onClick={() => changePage(page + 1)}>
-                  Next →
-                </button>
-              </nav>
             )}
 
             {experiments.length > 0 && (

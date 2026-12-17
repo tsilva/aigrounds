@@ -2,7 +2,7 @@
 
 The [live gallery](https://aigrounds.tsilva.eu) is the current catalog of published and planned lessons. Published lessons open directly; planned lessons are marked coming soon.
 
-The gallery starts with 60 foundations in eight phases. Browse six lessons per page in curriculum order, jump to a page with the page selector, or search across the entire selection. On narrow screens the learning path diagram becomes a dropdown. Select Foundations, a single phase or a specialization to follow its own sequence. Choose Available now to hide planned lessons. The address retains the path, search, availability filter, sort order and page for sharing and returning with Back. Three published pairs retain chapter links. Choose the next lesson from the gallery. Experiment rails end after the AI Guide invitation; they do not include a review button, next-lesson link or path chooser. See [Curriculum](curriculum.md) for the sequence and bridge lessons.
+The gallery starts with 60 foundations in eight phases. Browse all lessons in curriculum order or search to see every match in one list. On narrow screens the learning path diagram becomes a dropdown. Select Foundations, a single phase or a specialization to follow its own sequence. Choose Available now to hide planned lessons. The address retains the path, search, availability filter and sort order for sharing and returning with Back. Three published pairs retain chapter links. Choose the next lesson from the gallery. Experiment rails end after the AI Guide invitation; they do not include a review button, next-lesson link or path chooser. See [Curriculum](curriculum.md) for the sequence and bridge lessons.
 
 Browser-local progress distinguishes visits, self-reported review and successfully explained transfer checks. Continue resumes the last chapter; delayed recall prompts invite revisiting explained material without claiming general mastery. AI Guide use remains optional.
 
@@ -10,7 +10,7 @@ Choose **Last updated** to see the newest changes first, with planned lessons af
 
 ## Experimental lessons
 
-On the first page of **All playgrounds**, the chalkboard previews **Transformer Forward Pass**. Choose **Try it** to complete the sentence, or select **?** to reveal the example word. Select the lesson title or **Open lesson** to follow the prediction. The preview does not count toward test progress.
+At the top of **All playgrounds**, the chalkboard previews **Transformer Forward Pass**. Choose **Try it** to complete the sentence, or select **?** to reveal the example word. Select the lesson title or **Open lesson** to follow the prediction. The preview does not count toward test progress.
 
 At the bottom of **All playgrounds**, experimental lessons try new formats outside the numbered learning paths. Search for **experimental** to see them together. They stay at the bottom under either sort order and remain visible with **Available now**.
 

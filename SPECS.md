@@ -10,7 +10,7 @@ AI Grounds helps people learn artificial intelligence concepts through interacti
 - The home experience must clearly distinguish published lessons from planned lessons and let learners open every published lesson.
 - Secrets used by server-backed learning assistance must never be exposed to browser clients.
 - Experimental lessons appear in their own section at the bottom of the full catalog, outside the ordered learning paths. They may use independent designs to try new ways of teaching.
-- The experimental Transformer Forward Pass lesson follows one fixed prediction from tokenization through batch loss. Next advances the network diagram and tensor calculation together. Replay and the optional lesson test become available only at the end.
+- The experimental Transformer Forward Pass lesson lets learners switch between the three sentences in a batch without losing their place. Next and Previous move the network diagram and tensor calculation together, keeping the selected sentence in focus. Replay and the optional lesson test become available only at the end.
 - Curriculum playgrounds and their quizzes must follow the approved playful shared learning-page design system, with AI Guide access in the experiment rail rather than the top navigation.
 - Each playground offers a test using reusable question widgets.
 - A playground is marked passed only after a test attempt achieves 100% accuracy.

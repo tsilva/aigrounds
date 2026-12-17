@@ -3,17 +3,20 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
-test("Next walks through one prediction, then unlocks the test and replay", () => {
+function walkthrough() {
   const html = readFileSync(new URL("../public/experimental/transformer-forward-pass.html", import.meta.url), "utf8");
   const script = html.split("<script>").at(-1).split("</script>")[0];
   const elements = Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => [id, { style: {} }]));
   const origin = "https://example.test";
-  let advance;
   let finished;
-  elements.next.addEventListener = (name, handler) => {
-    assert.equal(name, "click");
-    advance = handler;
-  };
+  for (const element of Object.values(elements)) {
+    element.addEventListener = (name, handler) => {
+      assert.equal(name, "click");
+      element.click = handler;
+    };
+    element.setAttribute = (name, value) => { element[name] = value; };
+    element.focus = () => { element.focused = true; };
+  }
   runInNewContext(script, {
     document: { getElementById: id => elements[id], documentElement: { scrollTop: 0 } },
     window: {}, location: { origin },
@@ -23,8 +26,14 @@ test("Next walks through one prediction, then unlocks the test and replay", () =
       finished = message.finished;
     } },
   });
+  const cards = [elements.sample0, elements.sample1, elements.sample2];
+  return { elements, cards, html, script, isFinished: () => finished };
+}
+
+test("Next walks through one prediction, then unlocks the test and replay", () => {
+  const { elements, cards, html, script, isFinished } = walkthrough();
   const control = /<(?:button|input|select|details|a)\b/g;
-  assert.equal(html.split("<body")[1].split("<script>")[0].match(control).length, 1);
+  assert.equal(html.split("<body")[1].split("<script>")[0].match(control).length, 5);
   const first = elements.title.textContent;
   const total = Number(elements.count.textContent.split(" of ")[1]);
   const titles = [];
@@ -35,12 +44,13 @@ test("Next walks through one prediction, then unlocks the test and replay", () =
   const boards = [];
   for (let step = 1; step <= total; step++) {
     assert.equal(elements.count.textContent, "Step " + step + " of " + total);
+    const finished = isFinished();
     assert.equal(finished, step === total);
     assert.match(elements.next.innerHTML, finished ? /^Start again/ : /^Next/);
     const board = elements.ops.innerHTML;
     boards[step] = board;
     assert.doesNotMatch(board, /Connections|focusedNet|Tensor operation|Full batch|opValue/);
-    const rendered = [board, elements.batchGrid.innerHTML, elements.netGraph.innerHTML].join("");
+    const rendered = [board, ...cards.map(card => card.innerHTML), elements.netGraph.innerHTML].join("");
     assert.doesNotMatch(rendered, control);
     assert.doesNotMatch(rendered, /NaN|undefined|Infinity/);
     assert.match(rendered, /aria-current="step"/);
@@ -48,9 +58,9 @@ test("Next walks through one prediction, then unlocks the test and replay", () =
       assert.match(elements.text.innerHTML, /characters.*subwords.*whole words/);
       assert.match(board, /Tokens <span class="gridShape">3 × 7.*lookupArrow.*<h3>Dictionary<\/h3><dl>.*lookupArrow.*Token IDs <span class="gridShape">3 × 7/);
       const entries = [...board.matchAll(/class="entry match"><dt>([^<]+)<\/dt><dd>(\d+)<\/dd>/g)];
-      assert.deepEqual(entries.map(row => row.slice(1)), [["bird", "16"], ["cat", "8"], ["dog", "11"]]);
+      assert.deepEqual(entries.map(row => row.slice(1)), [["cat", "8"]]);
       const cells = [...board.matchAll(/class="sq lit"[^>]*>([^<]+)/g)];
-      assert.deepEqual(cells.map(cell => cell[1]), ["cat", "dog", "bird", "8", "11", "16"]);
+      assert.deepEqual(cells.map(cell => cell[1]), ["cat", "8"]);
       const ids = [...board.matchAll(/title="Token IDs · row 1, column \d+ · (\d+)"/g)];
       assert.deepEqual(ids.map(cell => Number(cell[1])), [17, 8, 22, 9, 14, 26, 0]);
       assert.doesNotMatch(board, /Connections|focusedNet|Tensor operation|Full batch/);
@@ -251,7 +261,7 @@ test("Next walks through one prediction, then unlocks the test and replay", () =
     }
     if (finished) assert.match(board, /purr.*69.9%.*Token loss 0.3583.*Batch loss 0.3989/);
     titles.push(elements.title.textContent);
-    advance();
+    elements.next.click();
   }
   assert.equal(total, 29);
   assert.equal(new Set(titles).size, total);
@@ -259,7 +269,60 @@ test("Next walks through one prediction, then unlocks the test and replay", () =
   verifyRemainingSteps(boards, frames[0].params, vocab, normalized, queries, keys, values);
   assert.match(titles.join(" "), /tokens.*embedding.*query.*key.*value.*attention.*shortcut.*neuron.*ReLU.*shortcut.*score.*cross-entropy.*18 token losses/i);
   assert.equal(elements.title.textContent, first);
-  assert.equal(finished, false);
+  assert.equal(isFinished(), false);
+});
+
+test("Each sentence stays in sync when switching, stepping back and replaying", () => {
+  const { elements, cards, isFinished } = walkthrough();
+  const examples = [
+    ["cat", 8, "purr", 14, "purr", "0.3583"],
+    ["dog", 11, "bark", 12, "bark", "0.3592"],
+    ["bird", 16, "fly", 19, "sing", "1.6150"],
+  ];
+  const current = () => [elements.title.textContent, elements.text.innerHTML, elements.ops.innerHTML,
+    elements.netGraph.innerHTML, elements.nextTopic.textContent, elements.progress.style.width,
+    ...cards.map(card => card.innerHTML)];
+  const bird = [];
+  for (let step = 1; step <= 29; step++) {
+    for (const [n, [animal, id, target, targetId, prediction, loss]] of examples.entries()) {
+      cards[n].click();
+      assert.equal(elements.count.textContent, "Step " + step + " of 29");
+      assert.equal(elements.previous.hidden, step === 1);
+      assert.equal(isFinished(), step === 29);
+      cards.forEach((card, j) => assert.equal(card["aria-pressed"], String(j === n)));
+      const board = elements.ops.innerHTML;
+      const text = board.replace(/<[^>]*>/g, "");
+      assert.doesNotMatch(current().join(" "), /undefined|NaN|Infinity/);
+      if (step === 1) assert.ok(text.includes("The " + animal + " likes to ?"));
+      if (step === 2) assert.ok(board.includes('class="entry match"><dt>' + animal + "</dt><dd>" + id));
+      if (step === 3) assert.ok(elements.text.innerHTML.includes("“" + target + "” (" + targetId + ")"));
+      if ([6, 8, 9, 10, 13, 15].includes(step)) assert.ok(elements.text.innerHTML.includes("“" + animal + "”"));
+      if (step === 10) assert.ok(text.includes("Sentence " + (n + 1)));
+      if (step === 11) assert.ok(text.includes(target + " &nbsp; "));
+      if (step === 12 || step === 13) assert.ok(text.includes("“" + animal + "”"));
+      if (step === 25) assert.ok(text.includes("“" + target + "” · ID " + targetId));
+      if (step === 26) assert.ok(elements.text.innerHTML.includes("“" + prediction + "”"));
+      if (step === 27) assert.ok(text.includes("to → " + target) && text.endsWith(loss));
+      if (step === 29) {
+        assert.ok(text.includes("The " + animal + " likes to " + prediction));
+        assert.ok(text.includes("Token loss " + loss) && text.includes("Batch loss 0.3989"));
+        if (n === 2) assert.ok(text.includes("Target “fly” 19.9%"));
+      }
+    }
+    bird[step] = current();
+    if (step < 29) elements.next.click();
+  }
+  for (let step = 28; step >= 1; step--) {
+    elements.previous.click();
+    assert.equal(isFinished(), false);
+    assert.deepEqual(current(), bird[step]);
+    assert.equal(cards[2]["aria-pressed"], "true");
+  }
+  assert.equal(elements.previous.hidden, true);
+  assert.equal(elements.next.focused, true);
+  for (let step = 1; step <= 29; step++) elements.next.click();
+  assert.deepEqual(current(), bird[1]);
+  assert.equal(isFinished(), false);
 });
 
 // Recompute all 18 rows from the independently checked projections above.

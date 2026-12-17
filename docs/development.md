@@ -56,7 +56,7 @@ active inventory and reviewed cell sources when that checkout is available.
 
 To add a published lesson, create its self-contained module under `src/modules/`, add its metadata, register its component in `src/lib/playgrounds.ts`, and place its slug in the dashboard order. The dynamic playground route resolves registered slugs automatically; sitemap entries come from published metadata. Keep algorithm engines pure-functional and concept-specific logic inside each module.
 
-The gallery opens in curriculum order. Choose **Last updated** to put recent changes first and planned lessons last. The grid shows all matching lessons. Expand **Lesson details** to see the date of the latest committed change in a published module. `pnpm dev` and `pnpm build` refresh `src/lib/playground-updates.json` from Git history, retaining saved dates when history is missing or shallow. Commit the refreshed dates alongside lesson updates so builds without Git history can display them.
+The gallery opens in curriculum order. Choose **Last updated** to put recent changes first and planned lessons last. The grid shows all matching lessons. `pnpm dev` and `pnpm build` refresh `src/lib/playground-updates.json` from Git history, retaining saved dates when history is missing or shallow. Commit the refreshed dates alongside lesson updates so builds without Git history preserve the same sort order.
 
 Read [SPECS.md](../SPECS.md) and [AGENTS.md](../AGENTS.md) before repository work. Follow the [learning-page design system](../DESIGN_SYSTEM.md) for new lessons and material redesigns.
 

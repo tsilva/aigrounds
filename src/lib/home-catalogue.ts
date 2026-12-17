@@ -2,6 +2,7 @@ export type HomePlaygroundCard = {
   step: number;
   slug: string;
   title: string;
+  description: string;
   tag: string;
   outcome: string;
   duration: string;
@@ -16,7 +17,7 @@ export type HomePlaygroundCard = {
 
 type Text = string | number;
 type PackedCard = [
-  step: number, slug: string, title: string, tag: Text, outcome: string,
+  step: number, slug: string, title: string, description: string, tag: Text, outcome: string,
   duration: Text, level: Text, concepts: Text[], flags: number,
   lastUpdated: Text | null, pathSteps: HomePlaygroundCard["pathSteps"], chapters: [slug: string, title: string][],
 ];
@@ -39,7 +40,7 @@ export function packHomeCatalogue(cards: HomePlaygroundCard[]): PackedHomeCatalo
     return index;
   }
   return { words, cards: cards.map(card => [
-    card.step, card.slug, card.title, text(card.tag), card.outcome,
+    card.step, card.slug, card.title, card.description, text(card.tag), card.outcome,
     text(card.duration), text(card.level), card.concepts.map(text),
     (card.status === "live" ? 1 : 0) | (card.reference ? 2 : 0),
     card.lastUpdated === null ? null : text(card.lastUpdated),
@@ -49,8 +50,8 @@ export function packHomeCatalogue(cards: HomePlaygroundCard[]): PackedHomeCatalo
 
 export function unpackHomeCatalogue({ words, cards }: PackedHomeCatalogue): HomePlaygroundCard[] {
   const text = (value: Text): string => typeof value === "number" ? words[value] : value;
-  return cards.map(([step, slug, title, tag, outcome, duration, level, concepts, flags, lastUpdated, pathSteps, chapters]) => ({
-    step, slug, title, tag: text(tag), outcome, duration: text(duration), level: text(level),
+  return cards.map(([step, slug, title, description, tag, outcome, duration, level, concepts, flags, lastUpdated, pathSteps, chapters]) => ({
+    step, slug, title, description, tag: text(tag), outcome, duration: text(duration), level: text(level),
     concepts: concepts.map(text), status: flags & 1 ? "live" : "coming-soon",
     lastUpdated: lastUpdated === null ? null : text(lastUpdated), pathSteps,
     chapters: chapters.map(([slug, title]) => ({ slug, title })), reference: Boolean(flags & 2),
@@ -75,7 +76,7 @@ export function selectCatalogue(
     if (filters.availableOnly && card.status !== "live") return false;
     if (!query) return true;
     return [
-      card.title, card.slug, card.tag, card.outcome, card.duration, card.level, card.status,
+      card.title, card.slug, card.tag, card.description, card.outcome, card.duration, card.level, card.status,
       ...card.concepts, ...card.chapters.map(chapter => chapter.title),
       ...card.pathSteps.map(([index]) => titles[index]),
     ].join(" ").toLowerCase().includes(query);

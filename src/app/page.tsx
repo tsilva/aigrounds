@@ -22,6 +22,7 @@ export default function Home() {
     const dates = [slug, ...(group?.chapters ?? [])].map(item => (playgroundUpdates as Record<string, string>)[item]).filter(Boolean).sort();
     return [{
       step: index + 1, slug, title: group?.title ?? item.title, tag: item.tag,
+      description: item.cardDescription,
       outcome: group ? chapters.map(chapter => chapter.summary.split(".")[0]).join(". ") : item.summary.split(".")[0],
       duration: live.has(slug) ? (chapters.length ? "Two short chapters" : live.get(slug)!.estimatedDuration) : "coming soon",
       level: reference ? (slug === "ai-concept-atlas" ? "reference" : "explore extra") : phase ? "Phase " + phase : "Specialization",

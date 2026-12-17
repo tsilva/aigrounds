@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { memo, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { formatPlaygroundUpdateLabel, RELATIVE_UPDATE_WINDOW_MS } from "@/lib/playground-update-label";
 import { experimentalLessons, selectExperiments } from "@/lib/experimental-lessons";
 import { useLearningProgress } from "@/lib/learning-progress-store";
 
@@ -108,25 +107,15 @@ export function HomePage({
   const hasDueRecall = dueRecall.length > 0;
 
   useEffect(() => {
-    const refresh = () => {
-      const time = Date.now();
-      const needsClock =
-        hasTransferHistory ||
-        playgrounds.some(({ status, lastUpdated }) => {
-          if (status !== "live" || !lastUpdated) return false;
-          const age = time - Date.parse(lastUpdated);
-          return age >= 0 && age <= RELATIVE_UPDATE_WINDOW_MS;
-        });
-      // Calendar dates stay stable until there is a relative date or recall to show.
-      setNow(needsClock ? time : null);
-    };
+    if (!hasTransferHistory) return;
+    const refresh = () => setNow(Date.now());
     const initialRefresh = window.setTimeout(refresh, 0);
     const interval = window.setInterval(refresh, 60_000);
     return () => {
       window.clearTimeout(initialRefresh);
       window.clearInterval(interval);
     };
-  }, [hasTransferHistory, playgrounds]);
+  }, [hasTransferHistory]);
 
   useEffect(() => {
     if (!hasDueRecall || recallGoals !== null) return;
@@ -146,16 +135,6 @@ export function HomePage({
       );
     return () => controller.abort();
   }, [hasDueRecall, recallGoals]);
-
-  const updateLabels = useMemo(() => {
-    const labels = new Map<string, string | null>();
-    for (const { status, lastUpdated } of playgrounds) {
-      if (status === "live" && lastUpdated && !labels.has(lastUpdated)) {
-        labels.set(lastUpdated, formatPlaygroundUpdateLabel(lastUpdated, now));
-      }
-    }
-    return labels;
-  }, [now, playgrounds]);
 
   const experiments = selectExperiments(query, pathIndex);
   const experimentCount = pathIndex < 0 ? experimentalLessons.length : 0;
@@ -274,9 +253,6 @@ export function HomePage({
                     key={playground.slug}
                     playground={playground}
                     pathId={pathId}
-                    updateLabel={
-                      playground.lastUpdated ? (updateLabels.get(playground.lastUpdated) ?? null) : null
-                    }
                     progress={progress}
                   />
                 ))}
@@ -321,12 +297,10 @@ export function HomePage({
 const PlaygroundTile = memo(function PlaygroundTile({
   playground,
   pathId,
-  updateLabel,
   progress,
 }: {
   pathId?: string;
   playground: HomePlaygroundCard;
-  updateLabel: string | null;
   progress: ReturnType<typeof useLearningProgress>;
 }) {
   const planned = playground.status === "coming-soon";
@@ -349,7 +323,7 @@ const PlaygroundTile = memo(function PlaygroundTile({
         : null;
 
   return (
-    <article className="catalog-tile">
+    <article className="catalog-tile" data-planned={planned || undefined}>
       <LessonArt lesson={playground} />
       <div className="catalog-caption">
         <h3>
@@ -361,6 +335,7 @@ const PlaygroundTile = memo(function PlaygroundTile({
             </Link>
           )}
         </h3>
+        <p className="catalog-description">{playground.description}</p>
         {passed && <strong>Test passed · 100%</strong>}
         {status && <p>{status}</p>}
         <div className="catalog-meta">
@@ -373,27 +348,6 @@ const PlaygroundTile = memo(function PlaygroundTile({
             </>
           )}
         </div>
-        <details>
-          <summary>Lesson details</summary>
-          <strong>
-            {playground.level} · {playground.tag}
-          </strong>
-          <p>{playground.outcome}.</p>
-          {!planned &&
-            (playground.lastUpdated && updateLabel ? (
-              <p>
-                Updated{" "}
-                <time
-                  dateTime={playground.lastUpdated}
-                  title={new Date(playground.lastUpdated).toUTCString()}
-                >
-                  {updateLabel}
-                </time>
-              </p>
-            ) : (
-              <p>Update date unavailable</p>
-            ))}
-        </details>
       </div>
     </article>
   );

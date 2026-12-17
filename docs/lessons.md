@@ -1,12 +1,12 @@
 # Lessons
 
-The [live gallery](https://aigrounds.tsilva.eu) is the current catalog of published and planned lessons. Published lessons open directly; planned lessons are marked coming soon.
+The [live gallery](https://aigrounds.tsilva.eu) is the current catalog of published and planned lessons. Published lessons open directly; planned lessons are gray, noninteractive cards marked **Coming soon**.
 
 The gallery starts with 60 foundations in eight phases. Browse all lessons in curriculum order or search to see every match in one list. On narrow screens the learning path diagram becomes a dropdown. Select Foundations, a single phase or a specialization to follow its own sequence. Choose Available now to hide planned lessons. The address retains the path, search, availability filter and sort order for sharing and returning with Back. Three published pairs retain chapter links. Choose the next lesson from the gallery. Experiment rails end after the AI Guide invitation; they do not include a review button, next-lesson link or path chooser. See [Curriculum](curriculum.md) for the sequence and bridge lessons.
 
 Browser-local progress distinguishes visits, self-reported review and successfully explained transfer checks. Continue resumes the last chapter; delayed recall prompts invite revisiting explained material without claiming general mastery. AI Guide use remains optional.
 
-Choose **Last updated** to see the newest changes first, with planned lessons after published lessons. Expand **Lesson details** for the summary, topic and level. Published lessons also show the latest committed change across their chapters as “Updated X time ago” through seven days old, then as a calendar date. Hover over the update time to see its exact UTC timestamp.
+Choose **Last updated** to see the newest changes first, with planned lessons after published lessons.
 
 ## Experimental lessons
 

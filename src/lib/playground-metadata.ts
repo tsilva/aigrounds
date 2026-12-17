@@ -8,6 +8,7 @@ export type PlaygroundMetadata = {
   slug: string;
   title: string;
   tag: string;
+  cardDescription: string;
   kicker: string;
   summary: string;
   estimatedDuration: string;
@@ -27,6 +28,7 @@ type ActivePlaygroundDefinition = Omit<PlaygroundMetadata, "tutorPlan"> & {
 const activePlaygroundDefinitions = [
   {
     slug: "ocr-line-detection", title: "OCR Line Detection", tag: "computer vision", layout: "guided-discovery",
+    cardDescription: "Find lines of text on a scanned page.",
     kicker: "Turn page pixels into line boxes.", estimatedDuration: "10 to 14 minutes",
     summary: "Run the actual Indra line detector on a PDF in your browser, inspect its score and edge-distance maps, and decode them into line boxes.",
     concepts: ["Dense prediction", "ONNX inference", "Connected components", "Output stride"],
@@ -34,6 +36,7 @@ const activePlaygroundDefinitions = [
   },
   {
     "slug": "autoregressive-generation-decoding",
+    "cardDescription": "Watch a model build an answer one token at a time.",
     "title": "How Tokens Become an Answer",
     "tag": "llm systems",
     "layout": "guided-discovery",
@@ -55,6 +58,7 @@ const activePlaygroundDefinitions = [
   },
   {
     "slug": "transformer-block-residual-stream",
+    "cardDescription": "Trace a token through attention and residual connections.",
     "title": "Inside a Transformer Block",
     "tag": "transformers",
     "layout": "guided-discovery",
@@ -75,6 +79,7 @@ const activePlaygroundDefinitions = [
   },
   {
     "slug": "rag-pipeline",
+    "cardDescription": "Check whether the retrieved text supports an answer.",
     "title": "From Retrieval to a Grounded Answer",
     "tag": "retrieval",
     "layout": "guided-discovery",
@@ -95,6 +100,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "neural-network-training-loop", title: "The Training Loop", tag: "neural networks", layout: "guided-discovery",
+    cardDescription: "Follow one batch through a weight update.",
     kicker: "Step a batch. Watch weights change.", estimatedDuration: "9 to 12 minutes",
     summary: "Step through forward values, batch loss, backward gradients and parameter updates, then compare repeated learning and held-out error.",
     concepts: ["Batches", "Epochs", "Gradient averaging", "Parameter updates"],
@@ -102,6 +108,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "linear-classification-boundaries", title: "Linear Classification & Decision Boundaries", tag: "classification", layout: "guided-discovery",
+    cardDescription: "Move a weight to shift the decision boundary.",
     kicker: "Move a weight. Trace the decision boundary.", estimatedDuration: "7 to 10 minutes",
     summary: "Edit weights, bias and a decision cutoff on labeled 2D points to connect signed scores, sigmoid probabilities and classification boundaries.",
     concepts: ["Weights", "Bias", "Sigmoid", "Decision boundaries"],
@@ -109,6 +116,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "llm-app-ops-metrics",
+    cardDescription: "Measure how long an answer takes to arrive.",
     layout: "guided-discovery",
     kicker: "Trace first content, completion and work over time.",
     estimatedDuration: "8 to 11 minutes",
@@ -122,6 +130,7 @@ const activePlaygroundDefinitions = [
 
   {
     slug: "safety-refusal-robustness-metrics",
+    cardDescription: "Spot unsafe answers and unnecessary refusals.",
     layout: "guided-discovery",
     kicker: "Compare safety decisions with their labeled denominators.",
     estimatedDuration: "8 to 11 minutes",
@@ -135,6 +144,7 @@ const activePlaygroundDefinitions = [
 
   {
     slug: "rag-groundedness-metrics",
+    cardDescription: "Check each claim against the supplied evidence.",
     layout: "guided-discovery",
     kicker: "Separate evidence, citations and coverage.",
     estimatedDuration: "8 to 11 minutes",
@@ -148,6 +158,7 @@ const activePlaygroundDefinitions = [
 
   {
     slug: "preference-judge-metrics",
+    cardDescription: "See how a judge ranks two answers.",
     layout: "guided-discovery",
     kicker: "Trace the judge. Explain the ranking.",
     estimatedDuration: "8 to 11 minutes",
@@ -161,6 +172,7 @@ const activePlaygroundDefinitions = [
 
   {
     slug: "benchmark-scores-pass-k",
+    cardDescription: "Measure how often one of several attempts succeeds.",
     layout: "guided-discovery",
     kicker: "Change the budget. Separate finding an answer from selecting one.",
     estimatedDuration: "8 to 11 minutes",
@@ -174,6 +186,7 @@ const activePlaygroundDefinitions = [
 
   {
     slug: "reference-answer-metrics",
+    cardDescription: "Compare how different metrics score the same answer.",
     layout: "guided-discovery",
     kicker: "Compare answers. See what each metric counts.",
     estimatedDuration: "7 to 10 minutes",
@@ -188,6 +201,7 @@ const activePlaygroundDefinitions = [
 
   {
     slug: "llm-loss-perplexity",
+    cardDescription: "See how a surprising token changes the loss.",
     layout: "guided-discovery",
     kicker: "Change a token probability. Compare local cost with sequence cost.",
     estimatedDuration: "6 to 9 minutes",
@@ -201,6 +215,7 @@ const activePlaygroundDefinitions = [
 
   {
     slug: "neural-network-forward-pass",
+    cardDescription: "Trace one weight’s effect on the final scores.",
     layout: "guided-discovery",
     kicker: "Change one weight. Trace the signal to class scores.",
     estimatedDuration: "6 to 9 minutes",
@@ -214,6 +229,7 @@ const activePlaygroundDefinitions = [
 
   {
     slug: "activation-functions",
+    cardDescription: "Compare how three functions respond to the same input.",
     layout: "guided-discovery",
     kicker: "Change the input. Compare three activation rules.",
     estimatedDuration: "5 to 8 minutes",
@@ -226,6 +242,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "exploration-exploitation",
+    cardDescription: "When is it worth trying a new option?",
     layout: "guided-discovery",
     kicker: "Compare observed reward with a reason to explore.",
     estimatedDuration: "6 to 9 minutes",
@@ -238,6 +255,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "k-means-clustering",
+    cardDescription: "Group nearby points and move their centers.",
     layout: "guided-discovery",
     kicker: "Assign members. Then move their centroids.",
     estimatedDuration: "6 to 9 minutes",
@@ -250,6 +268,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "regularization",
+    cardDescription: "See how penalties change a model’s weights.",
     layout: "guided-discovery",
     kicker: "Choose a penalty. Then fit the weights.",
     estimatedDuration: "7 to 10 minutes",
@@ -267,6 +286,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "contrastive-loss",
+    cardDescription: "Move two points to see when the penalty stops.",
     layout: "guided-discovery",
     kicker: "Move pairs. Watch the margin stop the penalty.",
     estimatedDuration: "6 to 9 minutes",
@@ -284,6 +304,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "calibration-reliability-diagrams",
+    cardDescription: "Check how often a confident prediction is right.",
     layout: "guided-discovery",
     kicker: "Compare confidence with observed correctness.",
     estimatedDuration: "7 to 10 minutes",
@@ -302,6 +323,7 @@ const activePlaygroundDefinitions = [
 
   {
     slug: "entropy-information",
+    cardDescription: "See how probability shapes surprise.",
     layout: "guided-discovery",
     kicker: "Move mass; distinguish surprise from uncertainty.",
     estimatedDuration: "7 to 10 minutes",
@@ -319,6 +341,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "retrieval-ranking-metrics",
+    cardDescription: "Reorder search results and compare their scores.",
     layout: "guided-discovery",
     kicker: "Reorder results; separate metric questions.",
     estimatedDuration: "7 to 10 minutes",
@@ -336,6 +359,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "embedding-retrieval",
+    cardDescription: "Move a query to change its nearest matches.",
     layout: "guided-discovery",
     kicker: "Move a query; track the ranked results.",
     estimatedDuration: "6 to 9 minutes",
@@ -353,6 +377,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "pca-principal-components",
+    cardDescription: "Find the directions with the most variation.",
     layout: "guided-discovery",
     title: "PCA & Principal Components Lab",
     tag: "dimensionality",
@@ -369,6 +394,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "projection-foundations",
+    cardDescription: "See what a vector keeps along one axis.",
     layout: "guided-discovery",
     title: "Projection Foundations Lab",
     tag: "vectors",
@@ -385,6 +411,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "vector-geometry-similarity",
+    cardDescription: "Compare vectors by length and direction.",
     layout: "guided-discovery",
     title: "Vector Geometry & Similarity Lab",
     tag: "vectors",
@@ -401,6 +428,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "distance-metrics",
+    cardDescription: "Find the nearest point using different distance rules.",
     layout: "guided-discovery",
     title: "Distance Metrics Lab",
     tag: "features",
@@ -417,6 +445,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "feature-scaling",
+    cardDescription: "See how changing units affects feature values.",
     layout: "guided-discovery",
     title: "Feature Scaling Lab",
     tag: "features",
@@ -434,6 +463,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "classification-metrics-foundations",
+    cardDescription: "Move a cutoff and count the mistakes.",
     layout: "guided-discovery",
     title: "Classification Metrics Foundations",
     tag: "evaluation",
@@ -451,6 +481,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "train-test-generalization",
+    cardDescription: "Test a model on data it hasn’t seen.",
     layout: "guided-discovery",
     title: "Train/Test Split & Generalization Lab",
     tag: "generalization",
@@ -468,6 +499,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "r-squared-residual-diagnostics",
+    cardDescription: "Look for patterns that a good score can hide.",
     layout: "guided-discovery",
     title: "R Squared & Residual Diagnostics",
     tag: "regression",
@@ -485,6 +517,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "least-squares-loss-landscape",
+    cardDescription: "Find the line with the smallest squared error.",
     layout: "guided-discovery",
     title: "Least Squares Loss Landscape",
     tag: "regression",
@@ -502,6 +535,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "linear-regression-line-fitting",
+    cardDescription: "Move a line and watch its prediction errors change.",
     layout: "guided-discovery",
     title: "Linear Regression Line Fitting",
     tag: "regression",
@@ -518,6 +552,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "simpsons-paradox-confounding",
+    cardDescription: "See how combining groups can reverse a trend.",
     layout: "guided-discovery",
     title: "Simpson's Paradox & Confounding Lab",
     tag: "relationships",
@@ -534,6 +569,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "correlation-shape-outliers",
+    cardDescription: "Find out how one outlier can change a trend.",
     layout: "guided-discovery",
     title: "Correlation Shape & Outliers Lab",
     tag: "relationships",
@@ -550,6 +586,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "covariance-correlation",
+    cardDescription: "See how two measurements vary together.",
     layout: "guided-discovery",
     title: "Covariance & Correlation Map",
     tag: "relationships",
@@ -566,6 +603,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "mean-median-mode",
+    cardDescription: "Move one value and compare three ways to find the center.",
     layout: "guided-discovery",
     title: "Mean, Median & Mode Lab",
     tag: "statistics",
@@ -588,6 +626,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "variance-standard-deviation",
+    cardDescription: "See how far the values spread from the mean.",
     layout: "guided-discovery",
     title: "Variance & Standard Deviation Lab",
     tag: "statistics",
@@ -610,6 +649,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "probability-rules",
+    cardDescription: "Count dice rolls that satisfy one or both rules.",
     layout: "guided-discovery",
     title: "Probability Rules Simulator",
     tag: "probability",
@@ -632,6 +672,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "conditional-probability",
+    cardDescription: "See how new information changes the odds.",
     layout: "guided-discovery",
     title: "Conditional Probability & Independence Lab",
     tag: "probability",
@@ -654,6 +695,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "bayes-rule",
+    cardDescription: "How much does a positive test tell you?",
     layout: "guided-discovery",
     title: "Bayes Rule Playground",
     tag: "probability",
@@ -676,6 +718,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "expected-value-risk",
+    cardDescription: "Compare two bets by average payoff and risk.",
     layout: "guided-discovery",
     title: "Expected Value & Risk Lab",
     tag: "probability",
@@ -698,6 +741,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "law-large-numbers-simulation",
+    cardDescription: "Watch the running average settle over many trials.",
     layout: "guided-discovery",
     title: "Law of Large Numbers Simulator",
     tag: "probability",
@@ -715,6 +759,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "pdf-cdf-probability-area",
+    cardDescription: "Find a probability by measuring area under a curve.",
     layout: "guided-discovery",
     title: "PDF, CDF & Probability Area Lab",
     tag: "probability",
@@ -732,6 +777,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "normal-distribution-z-scores",
+    cardDescription: "Measure how far a value is from the mean.",
     layout: "guided-discovery",
     title: "Normal Distribution & Z-Scores Lab",
     tag: "probability",
@@ -749,6 +795,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "bernoulli-categorical-binomial",
+    cardDescription: "Compare one trial with a count of many successes.",
     layout: "guided-discovery",
     title: "Bernoulli, Categorical & Binomial Lab",
     tag: "probability",
@@ -771,6 +818,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "waiting-arrival-distributions",
+    cardDescription: "Connect the wait for an event to how often it occurs.",
     layout: "guided-discovery",
     title: "Waiting & Arrival Distributions Lab",
     tag: "probability",
@@ -793,6 +841,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "power-effect-size-sample-size",
+    cardDescription: "See how sample size affects the chance of finding an effect.",
     layout: "guided-discovery",
     title: "Power, Effect Size & Sample Size Lab",
     tag: "inference",
@@ -809,6 +858,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "type-i-type-ii-errors",
+    cardDescription: "Balance false alarms, missed effects and sample size.",
     layout: "guided-discovery",
     title: "Type I & Type II Errors Lab",
     tag: "inference",
@@ -825,6 +875,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "hypothesis-testing-basics",
+    cardDescription: "Could chance explain the gap in an A/B test?",
     layout: "guided-discovery",
     title: "Hypothesis Testing Basics",
     tag: "inference",
@@ -841,6 +892,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "central-limit-theorem",
+    cardDescription: "Watch the distribution of sample means take shape.",
     layout: "guided-discovery",
     title: "Central Limit Theorem Lab",
     tag: "inference",
@@ -857,6 +909,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "confusion-matrix-thresholds",
+    cardDescription: "Trade false positives for false negatives.",
     layout: "guided-discovery",
     title: "Confusion Matrix & Thresholds",
     tag: "evaluation",
@@ -879,6 +932,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "kl-divergence",
+    cardDescription: "See why swapping two distributions changes the score.",
     layout: "guided-discovery",
     title: "KL Divergence Intuition Lab",
     tag: "loss",
@@ -901,6 +955,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "gradient-descent",
+    cardDescription: "Change the step size to land on or overshoot a minimum.",
     layout: "guided-discovery",
     title: "Gradient Descent Playground",
     tag: "optimization",
@@ -923,6 +978,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "monte-carlo-tree-search",
+    cardDescription: "Explore a branch and carry its result back up the tree.",
     layout: "guided-discovery",
     title: "Monte Carlo Tree Search",
     tag: "search",
@@ -940,6 +996,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "matrix-multiplication",
+    cardDescription: "Build one output cell from a row and a column.",
     layout: "guided-discovery",
     title: "Matrix Multiplication Lab",
     tag: "linear algebra",
@@ -962,6 +1019,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "tensor-shape-broadcasting",
+    cardDescription: "Find which tensor dimensions can stretch to match.",
     layout: "guided-discovery",
     title: "Tensor Shape & Broadcasting Lab",
     tag: "tensors",
@@ -985,6 +1043,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "byte-pair-encoding",
+    cardDescription: "Merge frequent pairs to build a vocabulary.",
     layout: "guided-discovery",
     title: "Byte Pair Encoding Lab",
     tag: "tokenization",
@@ -1007,6 +1066,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "transformer-attention",
+    cardDescription: "See which words influence the selected token.",
     layout: "guided-discovery",
     title: "Transformer Attention",
     tag: "transformers",
@@ -1029,6 +1089,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "linear-quantization-int4",
+    cardDescription: "Fit weights into 16 values and measure the error.",
     layout: "guided-discovery",
     title: "Linear Quantization (INT4) Lab",
     tag: "compression",
@@ -1053,6 +1114,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "pytorch-image-augmentations",
+    cardDescription: "Trace how a sequence of edits changes an image.",
     title: "PyTorch Image Transforms",
     layout: "guided-discovery",
     tag: "computer vision",
@@ -1070,6 +1132,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "label-mixing-image-transforms",
+    cardDescription: "Mix two images and adjust their labels.",
     title: "Label-Mixing Image Transforms",
     layout: "guided-discovery",
     tag: "computer vision",
@@ -1087,6 +1150,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "batch-normalization",
+    cardDescription: "Compare batch statistics with a frozen reference.",
     title: "Batch Normalization Lab",
     layout: "guided-discovery",
     tag: "neural networks",
@@ -1104,6 +1168,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "autograd-graphs",
+    cardDescription: "Follow gradients through a shared calculation.",
     layout: "guided-discovery",
     title: "Autograd Graphs",
     tag: "neural networks",
@@ -1121,6 +1186,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "backpropagation-inspector",
+    cardDescription: "Trace an error backward to the weights.",
     title: "Backpropagation Inspector",
     tag: "neural networks",
     layout: "guided-discovery",
@@ -1144,6 +1210,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "zero-knowledge-proofs",
+    cardDescription: "Check a hidden graph coloring one edge at a time.",
     title: "Zero Knowledge Proofs Lab",
     layout: "guided-discovery",
     tag: "cryptography",
@@ -1161,6 +1228,7 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "ai-concept-atlas",
+    cardDescription: "Find a concept and explore its place in AI.",
     layout: "guided-discovery",
     title: "The AI Concept Atlas",
     tag: "concept map",

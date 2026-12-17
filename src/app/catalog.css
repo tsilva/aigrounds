@@ -529,6 +529,11 @@
   font-weight: 968;
   letter-spacing: -0.035em;
 }
+#grounds .catalog-description {
+  color: var(--muted);
+  font-weight: 650;
+  line-height: 1.4;
+}
 #grounds .catalog-meta {
   display: flex;
   align-items: center;
@@ -547,10 +552,21 @@
 #grounds .catalog-soon {
   border-radius: 6px;
   padding: 3px 6px;
-  background: #fff1b3;
-  color: #704219;
+  background: #dedede;
+  color: #505050;
 }
-/* The link covers the artwork and caption. Details remains a separate control. */
+#grounds .catalog-tile[data-planned] {
+  --ink: #959595;
+  color: #636363;
+  background: #f5f5f5;
+  box-shadow: 2px 3px 0 var(--ink);
+  filter: grayscale(1);
+  pointer-events: none;
+}
+#grounds .catalog-tile[data-planned] .catalog-art {
+  background-color: #e6e6e6;
+}
+/* The published lesson link covers the artwork and caption. */
 #grounds .catalog-tile a::after {
   content: "";
   position: absolute;
@@ -559,19 +575,6 @@
 #grounds .catalog-tile:has(a:focus-visible) {
   outline: 3px solid #2966c7;
   outline-offset: 3px;
-}
-#grounds .catalog-tile details {
-  position: relative;
-  font-size: 13px;
-  font-weight: 690;
-}
-#grounds .catalog-tile summary {
-  cursor: pointer;
-  font-weight: 840;
-  color: #504574;
-}
-#grounds .catalog-tile details[open] > * + * {
-  margin-top: 7px;
 }
 #grounds .catalog-caption > strong {
   color: #17624b;

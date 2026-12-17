@@ -8,6 +8,7 @@ export type PlannedPlayground = {
   slug: string;
   title: string;
   tag: string;
+  cardDescription: string;
   summary: string;
   concepts: string[];
   prerequisites: { concept: string; lesson?: string }[];
@@ -29,6 +30,7 @@ export const curriculumCreationPriorities = [
 export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   {
     slug: "quartiles-distributions-outliers",
+    cardDescription: "Move an outlier and watch the quartiles shift.",
     title: "Quartiles, Distributions & Outliers",
     tag: "statistics",
     summary: "Move an extreme observation and compare the distribution’s shape, quartiles and outlier fences.",
@@ -39,6 +41,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "random-variables-distributions",
+    cardDescription: "Turn possible outcomes into a probability distribution.",
     title: "Random Variables & Distributions",
     tag: "probability",
     summary: "Map outcomes to values and compare discrete probability mass with area under a continuous density.",
@@ -49,6 +52,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "sampling-uncertainty-intervals",
+    cardDescription: "See how sample size changes interval width.",
     title: "Sampling Uncertainty & Confidence Intervals",
     tag: "statistics",
     summary: "Repeat samples and vary their size to compare the spread of means, interval width and observed coverage.",
@@ -58,6 +62,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "functions-composition",
+    cardDescription: "Swap two functions and compare the results.",
     title: "Functions & Composition",
     tag: "mathematics",
     summary: "Change the order of two transformations and trace the intermediate and final values.",
@@ -68,6 +73,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "vectors-geometry",
+    cardDescription: "Move and scale a vector to change its length or direction.",
     title: "Vectors & Geometry",
     tag: "linear algebra",
     summary: "Move a point, add a displacement and rescale it to see which operations change length or direction.",
@@ -78,6 +84,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "matrices-linear-transformations",
+    cardDescription: "Stretch, rotate or flatten a cloud of points.",
     title: "Matrices & Linear Transformations",
     tag: "linear algebra",
     summary: "Move the images of two basis vectors and watch a point cloud rotate, stretch or collapse.",
@@ -88,6 +95,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "derivatives-sensitivity",
+    cardDescription: "Zoom in on a curve to measure its slope.",
     title: "Derivatives & Local Sensitivity",
     tag: "calculus",
     summary: "Shrink an input change and compare the secant slope with the local derivative of a loss curve.",
@@ -98,6 +106,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "partial-derivatives-gradients",
+    cardDescription: "Combine two slopes to find the steepest direction.",
     title: "Partial Derivatives & Gradients",
     tag: "calculus",
     summary: "Change one weight at a time on a loss surface and combine both slopes into a gradient vector.",
@@ -108,6 +117,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "learning-rates-convergence",
+    cardDescription: "See when training slows, oscillates or diverges.",
     title: "Learning Rates & Convergence",
     tag: "optimization",
     summary: "Change curvature at a fixed learning rate and compare slow progress, oscillation and divergence.",
@@ -118,6 +128,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "overfitting-bias-variance",
+    cardDescription: "Fit fresh samples to see which patterns hold up.",
     title: "Overfitting & Bias–Variance",
     tag: "generalization",
     summary: "Refit curves to fresh samples and compare training error, held-out error, squared bias, variance and noise.",
@@ -127,6 +138,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "logits-sigmoid-softmax",
+    cardDescription: "Turn raw class scores into probabilities.",
     title: "Logits, Sigmoid & Softmax",
     tag: "classification",
     summary: "Shift and scale class scores to compare binary sigmoid, multiclass probabilities, rankings and temperature.",
@@ -136,6 +148,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "cross-entropy-logistic-regression",
+    cardDescription: "See why confident mistakes cost more.",
     title: "Cross Entropy & Logistic Regression",
     tag: "classification",
     summary: "Fit a logistic classifier and compare its moving boundary and accuracy with binary and categorical penalties for confident mistakes.",
@@ -145,6 +158,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "cross-validation-baselines",
+    cardDescription: "Test a model against simple guesses across several splits.",
     title: "Cross-Validation & Baselines",
     tag: "model selection",
     summary: "Compare models with mean, majority and rule-based baselines fitted inside each training fold as you vary the split.",
@@ -156,6 +170,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "representations-model-inspection",
+    cardDescription: "Follow a handwritten digit from pixels to prediction.",
     title: "Representation Learning & Model Inspection",
     tag: "neural networks",
     summary: "Follow the same handwritten digits through checkpoints, then inspect one real MNIST prediction from pixels to class probabilities.",
@@ -166,6 +181,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "convolutions-receptive-fields",
+    cardDescription: "Trace which pixels contribute to one output.",
     title: "Convolutions & Receptive Fields",
     tag: "computer vision",
     summary: "Slide a filter over pixels and stack convolution and pooling operations to trace the input region behind each output.",
@@ -175,6 +191,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "embedding-foundations",
+    cardDescription: "Look up a vector and change its nearest neighbors.",
     title: "Embeddings",
     tag: "representation learning",
     summary: "Look up vectors by ID and change one embedding row to see which items and similarities change.",
@@ -185,6 +202,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "positions-masking",
+    cardDescription: "See how token order and visibility affect attention.",
     title: "Positional Encoding & Attention Masks",
     tag: "transformers",
     summary: "Reorder tokens, vary position signals and edit the attention mask to distinguish changing scores from blocking access.",
@@ -194,6 +212,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "normalization-residuals",
+    cardDescription: "Trace a signal through a shortcut and normalization.",
     title: "Normalization & Residual Connections",
     tag: "transformers",
     summary: "Edit a token vector and trace LayerNorm or RMSNorm through a branch and its residual addition.",
@@ -203,6 +222,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "leakage-selection-bias",
+    cardDescription: "Spot hidden clues that inflate test scores.",
     title: "Data Leakage & Selection Bias",
     tag: "experimental design",
     summary: "Change which rows enter an evaluation and when features become available to separate selection effects from leaked information.",
@@ -213,6 +233,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "ablation-studies",
+    cardDescription: "Remove one component to find out what it contributes.",
     title: "Ablation Studies & Causal Attribution",
     tag: "experimental design",
     summary: "Remove components from matched runs and compare their interactions before attributing a performance gain.",
@@ -223,6 +244,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "exponentials-logarithms",
+    cardDescription: "Connect repeated growth to its inverse.",
     title: "Exponentials & Logarithms",
     tag: "mathematics",
     summary: "Vary a growth factor and invert it with a logarithm, then compare products of probabilities with sums of logs.",
@@ -233,6 +255,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "maximum-likelihood",
+    cardDescription: "Find the parameters that best explain the observations.",
     title: "Maximum Likelihood Estimation",
     tag: "statistics",
     summary: "Change a coin model’s parameter and compare the likelihood of one fixed sample under competing settings.",
@@ -243,6 +266,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "bayesian-frequentist",
+    cardDescription: "Compare two ways to express uncertainty.",
     title: "Bayesian & Frequentist Inference",
     tag: "statistics",
     summary: "Compare repeated interval coverage with posterior probability for a fixed dataset as the prior changes.",
@@ -253,6 +277,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "inductive-bias",
+    cardDescription: "See which patterns a model favors before training.",
     title: "Inductive Bias",
     tag: "classical ml",
     summary: "Fit multiple model families to identical points and compare predictions outside the observed region.",
@@ -263,6 +288,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "sampling-representativeness",
+    cardDescription: "Find out who a sample leaves out.",
     title: "Sampling & Representativeness",
     tag: "statistics",
     summary: "Vary sample size and selection rules on one population to separate sampling variability from persistent bias.",
@@ -273,6 +299,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "evaluating-classifier-rankings",
+    cardDescription: "Trace two ranking curves as the cutoff moves.",
     title: "Evaluating Classifier Rankings",
     tag: "evaluation",
     summary: "Sweep a threshold on the same scores and compare ROC and precision-recall curves as class prevalence changes.",
@@ -282,6 +309,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "visualizing-high-dimensional-data",
+    cardDescription: "See which neighbors stay close in a flat view.",
     title: "Visualizing High-Dimensional Data",
     tag: "dimensionality reduction",
     summary: "Compare t-SNE and UMAP on the same points and test which neighborhoods survive changes in settings.",
@@ -291,6 +319,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "gated-recurrent-memory",
+    cardDescription: "Choose what a recurrent network keeps or forgets.",
     title: "Gated Recurrent Memory",
     tag: "sequence models",
     summary: "Change LSTM and GRU gates on one sequence and trace which information survives each update.",
@@ -300,6 +329,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "why-linear-models-fail",
+    cardDescription: "Find patterns a straight line can’t separate.",
     title: "Why Linear Models Fail",
     tag: "neural networks",
     summary: "Try to separate XOR with one straight line, then compare a model that combines nonlinear hidden units.",
@@ -310,6 +340,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "distribution-shift",
+    cardDescription: "Test the same model on a different population.",
     title: "Distribution Shift",
     tag: "model evaluation",
     summary: "Change the deployment population while keeping the fitted model fixed and compare errors across groups.",
@@ -320,6 +351,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "label-noise",
+    cardDescription: "See what happens when training labels are wrong.",
     title: "Label Noise & Data Quality",
     tag: "data preparation",
     summary: "Flip training labels and compare fitting and memorization against performance on clean validation examples.",
@@ -330,6 +362,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "missing-data-imputation",
+    cardDescription: "Compare filling gaps with dropping incomplete rows.",
     title: "Missing Data & Imputation",
     tag: "data preparation",
     summary: "Hide values under different missingness mechanisms and compare dropping rows with imputation fitted on training data.",
@@ -340,6 +373,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "nonlinear-features",
+    cardDescription: "Add features to capture a curved pattern.",
     title: "Feature Engineering & Nonlinear Features",
     tag: "classical ml",
     summary: "Add polynomial and interaction terms and inspect how a linear classifier separates points in the transformed space.",
@@ -350,6 +384,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "vanishing-exploding-gradients",
+    cardDescription: "Trace how gradients shrink or grow across layers.",
     title: "Vanishing & Exploding Gradients",
     tag: "neural networks",
     summary: "Increase depth and vary initial weights to see where backward signals shrink or grow layer by layer.",
@@ -360,6 +395,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "reward-hacking",
+    cardDescription: "See how chasing points can defeat the real goal.",
     title: "Reward Hacking",
     tag: "reinforcement learning",
     summary: "Change a proxy reward and compare the behavior it encourages with the intended goal.",
@@ -370,6 +406,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "on-off-policy",
+    cardDescription: "Can one policy learn from another’s choices?",
     title: "Off-Policy vs On-Policy Learning",
     tag: "reinforcement learning",
     summary: "Switch the policy that generated a trajectory and compare which decisions match the policy being evaluated.",
@@ -380,6 +417,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "llm-hallucination-uncertainty",
+    cardDescription: "Check confident answers against the facts.",
     title: "LLM Hallucination & Uncertainty",
     tag: "llm evaluation",
     summary: "Compare confident answers with reference facts and supplied evidence, then vary the rule for abstaining.",
@@ -390,6 +428,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "bellman-equation",
+    cardDescription: "Connect today’s reward to the value of the next state.",
     title: "Bellman Equation",
     tag: "reinforcement learning",
     summary: "Change immediate rewards, transition probabilities and discounted future values to reconstruct a state value under a fixed policy.",
@@ -400,6 +439,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "generalized-advantage-estimation",
+    cardDescription: "Combine short and long estimates of an action’s advantage.",
     title: "Advantage Estimation & GAE",
     tag: "reinforcement learning",
     summary: "Vary the trace parameter and critic predictions to compare one-step errors with multi-step advantage estimates on a fixed trajectory.",
@@ -410,6 +450,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "adaptive-optimizers",
+    cardDescription: "See how past gradients shape the next step.",
     title: "Adaptive Optimizers: RMSprop & Adam",
     tag: "optimization",
     summary: "Step identical starting points through a stretched loss surface and inspect how gradient moments change each optimizer update.",
@@ -420,6 +461,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "decision-trees",
+    cardDescription: "Split a dataset one question at a time.",
     title: "Decision Trees & Information Gain",
     tag: "classical ml",
     summary: "Drag split thresholds and grow a tree to connect impurity reduction, decision boundaries and held-out error.",
@@ -431,6 +473,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "hyperparameter-search",
+    cardDescription: "Compare settings without peeking at the test set.",
     title: "Hyperparameter Search & Validation Budgets",
     tag: "model selection",
     summary: "Spend a fixed trial budget on grid or random search and compare validation-based choices with an untouched test set.",
@@ -440,6 +483,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "experiment-reproducibility",
+    cardDescription: "Change one random seed and compare runs.",
     title: "Reproducibility & Fair Experiment Comparison",
     tag: "model selection",
     summary: "Change split and training seeds independently and compare recorded configurations to separate repeatability from robustness across runs.",
@@ -449,6 +493,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "categorical-feature-engineering",
+    cardDescription: "Turn category labels into model inputs.",
     title: "Categorical Features & Safe Pipelines",
     tag: "data preparation",
     summary: "Encode categorical rows in different ways and send unseen values through a training-fitted pipeline to inspect the resulting model inputs.",
@@ -458,6 +503,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "class-weighting",
+    cardDescription: "Give rare classes more weight during training.",
     title: "Class-Weighted Training Loss",
     tag: "data preparation",
     summary: "Change class weights during fitting and compare per-class loss contributions and held-out precision and recall.",
@@ -467,6 +513,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "resampling-imbalanced-data",
+    cardDescription: "Rebalance a dataset by changing which examples appear.",
     title: "Over- & Undersampling Training Data",
     tag: "data preparation",
     summary: "Duplicate or remove training rows while keeping validation untouched to inspect class balance, information loss and leakage.",
@@ -476,6 +523,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "naive-bayes-smoothing",
+    cardDescription: "Keep an unseen word from ruling out a class.",
     title: "Naive Bayes & Smoothing",
     tag: "classical ml",
     summary: "Build class scores from feature likelihoods and vary smoothing to see how an unseen word changes a text classification.",
@@ -485,6 +533,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "svm-margins",
+    cardDescription: "Fit a boundary with room on both sides.",
     title: "Support Vectors & Soft Margins",
     tag: "classical ml",
     summary: "Move labeled points and vary the soft-margin penalty to inspect which observations determine a separating boundary.",
@@ -494,6 +543,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "svm-kernels",
+    cardDescription: "Use similarity to separate curved patterns.",
     title: "Kernel SVMs & Nonlinear Boundaries",
     tag: "classical ml",
     summary: "Vary RBF gamma and the margin penalty on curved classes to compare local influence, boundary shape and generalization.",
@@ -503,6 +553,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "bagging-random-forests",
+    cardDescription: "Combine the votes of trees trained on different samples.",
     title: "Bagging, Diversity & Random Forests",
     tag: "classical ml",
     summary: "Combine trees trained on bootstrap samples and feature subsets to inspect how diversity changes ensemble predictions.",
@@ -512,6 +563,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "boosting",
+    cardDescription: "Build a sequence of models that correct earlier errors.",
     title: "Boosting & Sequential Error Correction",
     tag: "classical ml",
     summary: "Fit successive weak models to remaining errors and vary the boosting rate to inspect additive predictions and held-out error.",
@@ -521,6 +573,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "stacking",
+    cardDescription: "Train a model to combine other models’ predictions.",
     title: "Stacking & Out-of-Fold Predictions",
     tag: "classical ml",
     summary: "Fit a combiner on out-of-fold base predictions and compare it with training-set predictions to expose stacking leakage.",
@@ -530,6 +583,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "bayesian-parameter-estimation",
+    cardDescription: "Update a parameter estimate with new evidence.",
     title: "Bayesian Parameters & Posterior Uncertainty",
     tag: "probability",
     summary: "Add coin observations and change a parameter prior to trace posterior uncertainty and predictive probabilities.",
@@ -539,6 +593,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "bayesian-regression",
+    cardDescription: "See how uncertain slopes affect predictions.",
     title: "Bayesian Regression & Predictive Uncertainty",
     tag: "regression",
     summary: "Add observations and vary prior strength to compare plausible regression lines with predictive uncertainty for new observations.",
@@ -548,6 +603,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "gaussian-mixtures-em",
+    cardDescription: "Fit overlapping clusters with soft assignments.",
     title: "Soft Clustering & Expectation-Maximization",
     tag: "unsupervised learning",
     summary: "On a one-dimensional or spherical Gaussian mixture, alternate soft responsibility and parameter updates to connect memberships with one EM cycle.",
@@ -559,6 +615,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "learning-rate-schedules",
+    cardDescription: "Change the step size as training progresses.",
     title: "Learning-Rate Schedules & Warmup",
     tag: "optimization",
     summary: "Compare fixed, step, cosine and warmup schedules from the same initialization and inspect rates and loss after equal update budgets.",
@@ -568,6 +625,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "weight-initialization",
+    cardDescription: "See how starting weights affect the first signals.",
     title: "Weight Initialization & Signal Scale",
     tag: "neural networks",
     summary: "Change layer width, activation and initialization scale to trace how signal variance grows or shrinks through a deep network.",
@@ -577,6 +635,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "gradient-flow-clipping",
+    cardDescription: "Limit a large gradient before it changes the weights.",
     title: "Gradient Flow & Clipping",
     tag: "neural networks",
     summary: "Clip an oversized gradient and compare the direction and magnitude of the resulting parameter update.",
@@ -586,6 +645,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "dropout",
+    cardDescription: "Switch off random units during training.",
     title: "Dropout: Training With Missing Activations",
     tag: "regularization",
     summary: "Sample dropout masks and trace activation scaling to compare stochastic training passes with deterministic inference.",
@@ -595,6 +655,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "early-stopping",
+    cardDescription: "Find when extra training starts to hurt.",
     title: "Early Stopping & Checkpoint Selection",
     tag: "regularization",
     summary: "Advance training epochs and vary patience to select a validation checkpoint before inspecting untouched test performance.",
@@ -604,6 +665,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "debugging-neural-networks",
+    cardDescription: "Track down why a network stops learning.",
     title: "Debugging Neural Networks",
     tag: "neural networks",
     summary: "Introduce one training fault at a time and use tiny-batch fitting, activation traces and gradient evidence to diagnose it.",
@@ -613,6 +675,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "transfer-learning",
+    cardDescription: "Reuse learned features for a new task.",
     title: "Transfer Learning & Frozen Features",
     tag: "neural networks",
     summary: "Attach a new task head to frozen features, then selectively unfreeze layers to compare trainable parameters, adaptation and held-out error.",
@@ -622,6 +685,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "word2vec-negative-sampling",
+    cardDescription: "Learn word vectors from real and sampled pairs.",
     title: "Word2Vec & Negative Sampling",
     tag: "representation learning",
     summary: "Choose context and negative pairs and step embedding updates to connect training examples with changing word similarities.",
@@ -631,6 +695,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "recurrent-hidden-state",
+    cardDescription: "Track what a network remembers after each input.",
     title: "RNNs & Hidden-State Memory",
     tag: "sequence models",
     summary: "Step a short sequence through a recurrent cell and change an earlier input to trace its influence on later hidden states.",
@@ -640,6 +705,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "seq2seq-cross-attention",
+    cardDescription: "See which input words guide each output word.",
     title: "Encoder–Decoder Models & Cross-Attention",
     tag: "sequence models",
     summary: "Decode a short sequence with a fixed encoder summary and then cross-attention to inspect which source states each output uses.",
@@ -649,6 +715,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "self-supervised-objectives",
+    cardDescription: "Create training targets from the data itself.",
     title: "Self-Supervised Learning Objectives",
     tag: "representation learning",
     summary: "Create targets from unlabeled inputs and compare masking and transformation-prediction tasks to inspect what information each objective requires.",
@@ -658,6 +725,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "contrastive-infonce",
+    cardDescription: "Bring matching examples closer than unrelated ones.",
     title: "InfoNCE & Contrastive Representation Learning",
     tag: "representation learning",
     summary: "Change positive pairs, negative examples and temperature to trace a contrastive softmax loss and its embedding updates.",
@@ -667,6 +735,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "masked-language-modeling",
+    cardDescription: "Predict a missing word from its neighbors.",
     title: "Masked Language Modeling & Bidirectional Context",
     tag: "transformers",
     summary: "Mask selected tokens and compare visible context and scored targets with a causal language-model objective.",
@@ -676,6 +745,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "clip-image-text-alignment",
+    cardDescription: "Match an image to its caption using shared vectors.",
     title: "CLIP: Aligning Images & Text",
     tag: "multimodal",
     summary: "Reassign image-caption pairs and inspect the similarity matrix, contrastive objective and zero-shot label rankings.",
@@ -685,6 +755,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "cnn-residual-connections",
+    cardDescription: "Follow an image feature through a shortcut.",
     title: "CNN Residual Connections & Gradient Paths",
     tag: "computer vision",
     summary: "Toggle a residual branch in a small convolutional stack and trace both forward values and backward gradient paths.",
@@ -694,6 +765,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "vision-transformer-patches",
+    cardDescription: "Split an image into tokens for a transformer.",
     title: "Vision Transformers: From Patches to Tokens",
     tag: "computer vision",
     summary: "Change patch size and trace image regions into token embeddings and attention to compare token count and spatial detail.",
@@ -703,6 +775,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "object-detection-boxes",
+    cardDescription: "Locate objects and filter overlapping boxes.",
     title: "Object Detection: Boxes, Scores & IoU",
     tag: "computer vision",
     summary: "Move predicted boxes around labeled objects and inspect overlap, class scores and detection-specific errors.",
@@ -712,6 +785,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "non-maximum-suppression",
+    cardDescription: "Remove duplicate detections of the same object.",
     title: "Non-Maximum Suppression",
     tag: "computer vision",
     summary: "Step through ranked overlapping boxes and vary the overlap threshold to inspect which detections suppress one another.",
@@ -721,6 +795,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "unet-segmentation",
+    cardDescription: "Trace how a network labels each pixel.",
     title: "U-Net & Pixelwise Segmentation",
     tag: "computer vision",
     summary: "Trace a small image through downsampling, upsampling and skip connections to inspect pixelwise predictions and restored spatial detail.",
@@ -730,6 +805,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "audio-spectrograms",
+    cardDescription: "See how a sound’s frequencies change over time.",
     title: "Spectrograms & Time–Frequency Resolution",
     tag: "audio",
     summary: "Change an analysis window on the same waveform to compare localized frequency evidence and time–frequency resolution.",
@@ -739,6 +815,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "ctc-alignment",
+    cardDescription: "Match speech to text without exact timestamps.",
     title: "CTC: Learning Without Frame Alignments",
     tag: "audio",
     summary: "Collapse short frame-level paths, sum probabilities over valid alignments and take negative log probability to distinguish CTC training loss from greedy decoding.",
@@ -749,6 +826,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "autoencoders-latent-bottleneck",
+    cardDescription: "Compress an input and measure what survives.",
     title: "Autoencoders & the Latent Bottleneck",
     tag: "generative models",
     summary: "Vary bottleneck capacity and interpolate encoded inputs to compare reconstruction error, latent structure and unusual inputs.",
@@ -758,6 +836,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "variational-autoencoders",
+    cardDescription: "Sample nearby codes to generate variations.",
     title: "VAEs & the Reparameterization Trick",
     tag: "generative models",
     summary: "Change latent means, variances and KL weight to trace sampled reconstructions and the competing terms of a VAE objective.",
@@ -767,6 +846,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "vqvae-codebooks",
+    cardDescription: "Replace a continuous vector with its nearest stored code.",
     title: "VQ-VAE & Discrete Codebooks",
     tag: "generative models",
     summary: "Assign latent vectors to learned codes and change codebook size to inspect reconstruction and code usage.",
@@ -778,6 +858,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "gan-adversarial-training",
+    cardDescription: "Watch a generator and a detector learn from each other.",
     title: "GANs & Adversarial Training",
     tag: "generative models",
     summary: "Alternate discriminator and generator updates on a tiny distribution to inspect competing losses and missing modes.",
@@ -787,6 +868,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "diffusion-denoising",
+    cardDescription: "Recover a signal one denoising step at a time.",
     title: "Diffusion: Noise & Reverse Denoising",
     tag: "generative models",
     summary: "Apply a noise schedule and step through a disclosed reverse denoising process to connect corruption, prediction and sampling.",
@@ -796,6 +878,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "latent-diffusion",
+    cardDescription: "Remove noise from a compressed image representation.",
     title: "Latent Diffusion & Conditioning",
     tag: "generative models",
     summary: "Hold the denoising process fixed while switching between pixel and latent representations, then trace conditioning into the decoded result.",
@@ -805,6 +888,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "lora-low-rank-adapters",
+    cardDescription: "Adapt a frozen model with small trainable matrices.",
     title: "LoRA & Low-Rank Adapters",
     tag: "llm adaptation",
     summary: "Edit adapter matrices and vary rank to reconstruct an effective weight update and compare trainable parameter budgets.",
@@ -814,6 +898,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "instruction-tuning-preferences",
+    cardDescription: "See how a preferred answer changes the training signal.",
     title: "Preference Optimization & DPO",
     tag: "llm adaptation",
     summary: "Change a preference pair and reference-policy probabilities to trace a DPO objective and its effect on response preferences.",
@@ -823,6 +908,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "kv-caching",
+    cardDescription: "Reuse earlier token calculations during generation.",
     title: "KV Caching: Reuse Without Recomputing",
     tag: "llm systems",
     summary: "Append tokens and inspect reused key/value tensors to compare identical attention results with different recomputation and memory costs.",
@@ -832,6 +918,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "hybrid-retrieval-reranking",
+    cardDescription: "Merge keyword and vector matches, then rerank them.",
     title: "Hybrid Retrieval & Rank Fusion",
     tag: "retrieval",
     summary: "Combine lexical and dense ranked lists using score or reciprocal-rank fusion and inspect which complementary candidates enter the fused top results.",
@@ -841,6 +928,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "knowledge-distillation",
+    cardDescription: "Train a smaller model to mimic a larger one.",
     title: "Knowledge Distillation & Soft Targets",
     tag: "model efficiency",
     summary: "Change teacher temperature and loss mixing to inspect student gradients from hard labels versus soft targets.",
@@ -850,6 +938,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "model-pruning",
+    cardDescription: "Remove weights and measure the effect on predictions.",
     title: "Pruning & Sparse Parameters",
     tag: "model efficiency",
     summary: "Remove weights or units and inspect predictions before and after fine-tuning while distinguishing sparsity from actual runtime savings.",
@@ -859,6 +948,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "quantization-aware-training",
+    cardDescription: "Train a model to handle rounding errors.",
     title: "Quantization-Aware Training",
     tag: "model efficiency",
     summary: "Compare post-training quantization with simulated quantization during fitting and inspect clipping, rounding and weight updates.",
@@ -868,6 +958,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "gpu-memory-compute",
+    cardDescription: "Find what fills GPU memory during training.",
     title: "GPU Memory & Compute Tradeoffs",
     tag: "model efficiency",
     summary: "Change tensor sizes and reuse in a disclosed hardware model to compare transferred bytes, arithmetic work and bottlenecks.",
@@ -877,6 +968,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "flash-attention-tiling",
+    cardDescription: "Process attention in blocks to reduce memory traffic.",
     title: "Flash Attention & Tiled Softmax",
     tag: "llm systems",
     summary: "Step through tiled score blocks and running softmax statistics to compare attention results and temporary memory with a full score matrix.",
@@ -887,6 +979,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "mixture-of-experts-routing",
+    cardDescription: "Trace which experts handle each token.",
     title: "Mixture of Experts & Sparse Routing",
     tag: "transformers",
     summary: "Route tokens through selected experts and vary routing capacity to inspect load imbalance and active versus total parameters.",
@@ -896,6 +989,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "integrated-gradients",
+    cardDescription: "Trace feature contributions from a baseline to a prediction.",
     title: "Integrated Gradients & Attribution Baselines",
     tag: "interpretability",
     summary: "Change the reference input and integrate gradients along an input path to compare attribution with local saliency.",
@@ -905,6 +999,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "lime-local-surrogates",
+    cardDescription: "Fit a simple model around one prediction.",
     title: "LIME & Local Surrogate Explanations",
     tag: "interpretability",
     summary: "Perturb an input and fit a local surrogate while varying neighborhood width to inspect explanation stability and local fidelity.",
@@ -914,6 +1009,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "shap-feature-attribution",
+    cardDescription: "Divide a prediction among the features that shaped it.",
     title: "SHAP & Feature Coalitions",
     tag: "interpretability",
     summary: "Enumerate small feature coalitions and change the reference distribution to trace how prediction differences are allocated.",
@@ -923,6 +1019,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "grad-cam",
+    cardDescription: "Highlight image regions behind a class score.",
     title: "Grad-CAM & Spatial Attribution",
     tag: "interpretability",
     summary: "Select a target class and convolutional layer to reconstruct a Grad-CAM map and inspect the effects of spatial resolution.",
@@ -932,6 +1029,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "adversarial-perturbations",
+    cardDescription: "See how a tiny input change can flip a prediction.",
     title: "Adversarial Examples & Robustness",
     tag: "interpretability",
     summary: "Change a bounded input perturbation and compare clean and adversarial predictions to distinguish perceptual similarity from robustness.",
@@ -941,6 +1039,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "q-learning",
+    cardDescription: "Use rewards and future estimates to update action values.",
     title: "Q-Learning & Delayed Rewards",
     tag: "reinforcement learning",
     summary: "Given a transition and future-action value estimates, reconstruct a Bellman target and vary the learning rate to trace Q-table updates across repeated transitions.",
@@ -950,6 +1049,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "deep-q-networks",
+    cardDescription: "Learn action values from replayed experience.",
     title: "DQN: Replay Buffers & Target Networks",
     tag: "reinforcement learning",
     summary: "Sample replay transitions and freeze or refresh target values to inspect how DQN constructs and updates its training targets.",
@@ -959,6 +1059,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "policy-gradients",
+    cardDescription: "Make rewarding actions more likely.",
     title: "Policy Gradients & REINFORCE",
     tag: "reinforcement learning",
     summary: "Sample a short trajectory and inspect how return-weighted log probabilities and a baseline change a policy update.",
@@ -968,6 +1069,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "actor-critic",
+    cardDescription: "Use a value estimate to guide action choices.",
     title: "Actor–Critic & Advantage Estimates",
     tag: "reinforcement learning",
     summary: "Edit a critic estimate and trace the resulting advantage into actor and value updates on the same transition.",
@@ -977,6 +1079,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "ppo-policy-updates",
+    cardDescription: "See how clipping limits the incentive to change a policy.",
     title: "PPO & Clipped Policy Updates",
     tag: "reinforcement learning",
     summary: "Reuse one rollout across updates and vary the probability ratio and advantage sign to see when clipping limits the objective.",
@@ -986,6 +1089,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "model-based-rl",
+    cardDescription: "Plan with predictions of what happens next.",
     title: "Model-Based RL & Dyna Planning",
     tag: "reinforcement learning",
     summary: "Mix real and model-generated updates in GridWorld and introduce a model error to inspect planning benefits and compounding mistakes.",
@@ -995,6 +1099,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "continual-learning",
+    cardDescription: "Measure what a model forgets as it learns a new task.",
     title: "Continual Learning & Replay",
     tag: "advanced learning",
     summary: "Learn successive tasks and vary a fixed replay budget to compare new-task learning with retention of earlier tasks.",
@@ -1004,6 +1109,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "active-learning",
+    cardDescription: "Choose which examples deserve a limited labeling budget.",
     title: "Active Learning & Annotation Budgets",
     tag: "advanced learning",
     summary: "Compare random and uncertainty-based annotation on one fixed unlabeled pool and budget, then evaluate on an untouched held-out set.",
@@ -1014,6 +1120,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "graph-message-passing",
+    cardDescription: "Update a node using information from its neighbors.",
     title: "Graph Neural Networks & Message Passing",
     tag: "advanced architectures",
     summary: "Edit graph edges and step neighborhood aggregation to trace how topology and repeated message passing change node representations.",
@@ -1023,6 +1130,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "few-shot-meta-learning",
+    cardDescription: "Adapt to a new task with just a few examples.",
     title: "Few-Shot Learning & Prototypes",
     tag: "advanced learning",
     summary: "Change a small labeled support set and classify separate query examples by class prototypes to inspect few-shot decisions.",
@@ -1032,6 +1140,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "grokking-delayed-generalization",
+    cardDescription: "See when a model starts to generalize after memorizing.",
     title: "Grokking & Delayed Generalization",
     tag: "learning phenomena",
     summary: "Inspect a disclosed modular-arithmetic training trajectory and vary training duration and regularization to compare memorization with later generalization.",
@@ -1041,6 +1150,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "double-descent",
+    cardDescription: "See how test error can rise and fall again.",
     title: "Double Descent & Interpolation",
     tag: "learning phenomena",
     summary: "Sweep capacity through the interpolation threshold and compare repeated held-out errors with the classical bias–variance picture.",
@@ -1050,6 +1160,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "document-chunking",
+    cardDescription: "Split a document without losing the answer.",
     title: "Document Chunking & Evidence Boundaries",
     tag: "retrieval",
     summary: "Move chunk boundaries and vary overlap to see whether answer evidence stays together and how retrieved chunks map back to source documents.",
@@ -1059,6 +1170,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "approximate-neighbor-search",
+    cardDescription: "Trade search speed for the chance of missing a match.",
     title: "Approximate Nearest-Neighbor Search",
     tag: "retrieval",
     summary: "Choose which coarse clusters to scan and compare scored candidates and recall against exact nearest-neighbor retrieval.",
@@ -1068,6 +1180,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "multi-head-attention",
+    cardDescription: "Compare what different heads attend to.",
     title: "Multi-Head Attention & Learned Projections",
     tag: "transformers",
     summary: "Change two heads’ projection matrices, inspect their separate attention patterns and reconstruct the concatenated output projection.",
@@ -1077,6 +1190,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "bigram-language-model",
+    cardDescription: "Predict the next token from the previous one.",
     title: "Train a Tiny Bigram Language Model",
     tag: "language models",
     summary: "Edit a tiny corpus, compare transition counts with learned logits and step updates to connect training evidence with generated sequences.",
@@ -1086,6 +1200,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "fitting-calibrators",
+    cardDescription: "Adjust probabilities to match observed outcomes.",
     title: "Fitting Probability Calibrators",
     tag: "evaluation",
     summary: "Fit sigmoid and isotonic mappings on separate calibration rows and compare reliability, ranking and decisions on held-out examples.",
@@ -1095,6 +1210,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "mse-mae-regression-losses",
+    cardDescription: "See how one large error affects two loss functions.",
     title: "Regression Losses: MSE vs MAE",
     tag: "loss",
     summary: "Move an outlier and compare its loss contribution and the best-fit prediction under squared and absolute error.",
@@ -1104,6 +1220,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "multiclass-metric-averaging",
+    cardDescription: "Compare equal class weights with equal example weights.",
     title: "Multiclass Metrics & Averaging",
     tag: "evaluation",
     summary: "Edit a multiclass confusion matrix and class supports to compare per-class, macro, micro and support-weighted scores.",
@@ -1113,6 +1230,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "speculative-decoding",
+    cardDescription: "Let a small model draft tokens for a larger one to check.",
     title: "Speculative Decoding & Verification",
     tag: "llm systems",
     summary: "Draft tokens and verify target-to-draft probability ratios, then trace rejection correction and compare accepted work with a disclosed cost model.",
@@ -1122,6 +1240,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "sparse-autoencoder-features",
+    cardDescription: "Find features hidden in a network’s activations.",
     title: "Sparse Autoencoders & Feature Activity",
     tag: "representation learning",
     summary: "Increase an activation-sparsity penalty and inspect active units, decoded features and reconstruction error without treating sparsity alone as interpretability.",
@@ -1131,6 +1250,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "multi-task-loss-balancing",
+    cardDescription: "Balance competing goals in a shared model.",
     title: "Multi-Task Learning & Loss Balancing",
     tag: "advanced learning",
     summary: "Change weights on two task losses and trace their contributions to shared-parameter gradients and task-specific performance.",
@@ -1140,6 +1260,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "token-classification-entities",
+    cardDescription: "Mark names and places one token at a time.",
     title: "Token Classification & Entity-Level Evaluation",
     tag: "nlp applications",
     summary: "Assign BIO labels and introduce boundary mistakes to compare token accuracy with exact entity precision and recall.",
@@ -1149,6 +1270,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "extractive-question-answering",
+    cardDescription: "Find the words in a passage that answer a question.",
     title: "Extractive QA & Span Decoding",
     tag: "nlp applications",
     summary: "Change start and end scores, enforce valid spans and compare the best extracted answer with a no-answer decision.",
@@ -1158,6 +1280,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "curriculum-training-order",
+    cardDescription: "Test whether the order of training examples matters.",
     title: "Curriculum Learning & Example Order",
     tag: "advanced learning",
     summary: "Reorder the same training examples by disclosed difficulty and compare easy-first, hard-first and random schedules under a fixed update budget.",
@@ -1167,6 +1290,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "depthwise-separable-convolutions",
+    cardDescription: "Separate spatial filtering from channel mixing.",
     title: "Depthwise & Pointwise Convolutions",
     tag: "computer vision",
     summary: "Factor a standard convolution into spatial and channel-mixing stages and compare outputs, representational constraints and arithmetic work.",
@@ -1176,6 +1300,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "multiscale-convolution-branches",
+    cardDescription: "Compare filters that see different amounts of an image.",
     title: "Multi-Scale Convolution Branches",
     tag: "computer vision",
     summary: "Route the same image through different kernel branches and vary bottleneck widths to inspect receptive fields, channel shapes and computation.",
@@ -1185,6 +1310,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "compound-network-scaling",
+    cardDescription: "Balance depth, width and image resolution.",
     title: "Compound Network Scaling",
     tag: "model efficiency",
     summary: "Allocate a disclosed compute budget across network depth, width and image resolution and compare parameter and activation growth.",
@@ -1194,6 +1320,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "continuous-control-policies",
+    cardDescription: "Choose actions along a continuous range.",
     title: "Continuous-Control Policies",
     tag: "reinforcement learning",
     summary: "Change a continuous policy’s mean and spread, sample bounded actions and trace how action scaling and squashing affect the policy density.",
@@ -1203,6 +1330,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "soft-actor-critic",
+    cardDescription: "Balance high rewards with a wider range of actions.",
     title: "SAC & Entropy-Regularized Control",
     tag: "reinforcement learning",
     summary: "Vary an entropy coefficient and trace a continuous action’s value and log-probability into actor and critic objectives.",
@@ -1214,6 +1342,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "td3-delayed-updates",
+    cardDescription: "Compare two critics and delay policy updates.",
     title: "TD3 & Delayed Policy Updates",
     tag: "reinforcement learning",
     summary: "Change twin value estimates and target-action noise, then step critic and delayed actor updates to inspect the constructed targets.",
@@ -1224,6 +1353,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "neural-style-transfer",
+    cardDescription: "Blend the content of one image with another’s style.",
     title: "Neural Style Transfer & Feature Losses",
     tag: "computer vision",
     summary: "Hold a feature extractor fixed and update image pixels while varying content and style weights to inspect competing feature losses.",
@@ -1233,6 +1363,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "learning-curves-data-budgets",
+    cardDescription: "Estimate whether more training data would help.",
     title: "Learning Curves & Data Budgets",
     tag: "model selection",
     summary: "Increase training-set size across repeated fits and compare training and held-out errors to distinguish data-limited and capacity-limited patterns.",
@@ -1242,6 +1373,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "knn-classification",
+    cardDescription: "Classify a point by asking its nearest neighbors.",
     title: "k-Nearest-Neighbor Classification",
     tag: "classical ml",
     summary: "Change neighborhood size and move a labeled observation to inspect voting boundaries and compare predictions under different feature scales.",
@@ -1251,6 +1383,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "hopfield-associative-memory",
+    cardDescription: "Recover a stored pattern from a noisy clue.",
     title: "Hopfield Networks & Associative Memory",
     tag: "alternative learning",
     summary: "Corrupt a stored binary pattern and step asynchronous updates to trace energy and convergence to a retrieved attractor.",
@@ -1260,6 +1393,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "rbm-gibbs-sampling",
+    cardDescription: "Alternate between visible and hidden units.",
     title: "RBMs & Alternating Gibbs Sampling",
     tag: "alternative learning",
     summary: "Alternate visible and hidden samples and inspect positive and negative phase statistics in a tiny restricted Boltzmann machine.",
@@ -1269,6 +1403,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "neural-odes",
+    cardDescription: "Follow a changing state through a vector field.",
     title: "Neural ODEs & Continuous Depth",
     tag: "advanced architectures",
     summary: "Follow a state through an explicit vector field and vary integration steps to compare discrete residual updates with continuous-depth trajectories.",
@@ -1278,6 +1413,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "differentiable-memory-addressing",
+    cardDescription: "Choose where to read and write in external memory.",
     title: "Differentiable Memory Addressing",
     tag: "advanced architectures",
     summary: "Change a memory key and location shift to reconstruct a soft address over memory slots and compare content-based with location-based selection.",
@@ -1287,6 +1423,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "neural-memory-read-write",
+    cardDescription: "Trace what changes when a network writes to memory.",
     title: "Neural Memory: Read, Erase & Write",
     tag: "advanced architectures",
     summary: "Use a soft address to read a memory vector and apply separate erase and add updates to inspect how external memory changes.",
@@ -1296,6 +1433,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "capsule-routing",
+    cardDescription: "Route parts toward objects they agree on.",
     title: "Capsules & Routing by Agreement",
     tag: "advanced architectures",
     summary: "Change lower-level pose predictions and step routing iterations to inspect agreement-driven assignment to parent capsules.",
@@ -1305,6 +1443,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "forward-forward-learning",
+    cardDescription: "Train layers by comparing positive and negative examples.",
     title: "Forward-Forward & Local Goodness",
     tag: "alternative learning",
     summary: "Construct positive and negative labeled inputs and trace layer-local goodness updates before comparing their inference scores.",
@@ -1314,6 +1453,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "neuroevolution",
+    cardDescription: "Evolve networks by selecting and varying strong performers.",
     title: "Neuroevolution: Selection & Mutation",
     tag: "alternative learning",
     summary: "Evolve a tiny game-policy population and vary selection and mutation to distinguish population search from gradient-based updates.",
@@ -1323,6 +1463,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "bayesian-hyperparameter-search",
+    cardDescription: "Use past trials to choose the next settings to test.",
     title: "Bayesian Hyperparameter Search",
     tag: "model selection",
     summary: "Observe a noisy objective at selected settings and balance predicted value with uncertainty when choosing the next trial.",
@@ -1332,6 +1473,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "synthetic-minority-sampling",
+    cardDescription: "Create new examples between nearby minority samples.",
     title: "SMOTE & Synthetic Minority Examples",
     tag: "data preparation",
     summary: "Interpolate between minority neighbors and inspect where synthetic rows fall while keeping fold validation rows out of synthesis.",
@@ -1341,6 +1483,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "meta-learning-inner-outer-loops",
+    cardDescription: "Learn a starting point that adapts quickly.",
     title: "Meta-Learning: Inner & Outer Updates",
     tag: "advanced learning",
     summary: "Adapt a shared initialization on support examples and trace separate query losses into an outer update across tasks.",
@@ -1350,6 +1493,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "audio-waveforms-sampling",
+    cardDescription: "Sample a sound wave and see when detail is lost.",
     title: "Audio Waveforms & Sampling",
     tag: "audio",
     summary: "Sample adjustable tones at different rates and compare waveform samples with the frequencies they can represent.",
@@ -1359,6 +1503,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "mel-frequency-features",
+    cardDescription: "Group frequencies on a scale inspired by hearing.",
     title: "Mel Filterbanks & Log Energies",
     tag: "audio",
     summary: "Aggregate the same spectrum through mel filters and log energies to inspect frequency bands and which spectral detail is retained.",
@@ -1370,6 +1515,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "instruction-tuning",
+    cardDescription: "Teach a model to follow instructions through examples.",
     title: "Instruction Tuning & Target Masking",
     tag: "llm adaptation",
     summary: "Format the same request as chat turns and change the loss mask to inspect which tokens supply supervised instruction-tuning gradients.",
@@ -1379,6 +1525,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "continual-parameter-protection",
+    cardDescription: "Protect important weights while learning another task.",
     title: "EWC & Parameter Protection",
     tag: "advanced learning",
     summary: "Weight an old-task parameter anchor by estimated importance and inspect how the penalty changes new-task updates and retention.",
@@ -1388,6 +1535,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "task-parameter-isolation",
+    cardDescription: "Give different tasks their own sets of weights.",
     title: "Task-Specific Parameter Isolation",
     tag: "advanced learning",
     summary: "Route successive tasks through shared or isolated parameter branches and compare retained behavior with parameter growth.",
@@ -1397,6 +1545,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "regression-gradient-updates",
+    cardDescription: "Follow one gradient step as it moves a fitted line.",
     title: "From Regression Loss to Parameter Updates",
     tag: "optimization",
     summary: "Compute slope and intercept gradients from residuals and step the same line toward a revealed least-squares solution.",
@@ -1406,6 +1555,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "student-t-intervals",
+    cardDescription: "Estimate a mean when the population spread is unknown.",
     title: "Student-t Intervals & Estimated Spread",
     tag: "statistical inference",
     summary: "Replace known population spread with a sample estimate and compare t and normal interval widths under a disclosed normal sampling model.",
@@ -1415,6 +1565,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "feature-binning",
+    cardDescription: "Group continuous measurements into ranges.",
     title: "Feature Binning & Boundary Effects",
     tag: "data preparation",
     summary: "Move numeric values and bin edges to inspect discrete feature assignments and how a training-fitted binning rule handles new rows.",
@@ -1424,6 +1575,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "network-capacity-width-depth",
+    cardDescription: "Compare wider networks with deeper ones.",
     title: "Network Capacity: Width & Depth",
     tag: "neural networks",
     summary: "Change hidden-unit counts and layer composition on a tiny target function to inspect representable shapes separately from held-out performance.",
@@ -1433,6 +1585,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "distance-concentration",
+    cardDescription: "See why distances look more alike in many dimensions.",
     title: "Distance Concentration in High Dimensions",
     tag: "unsupervised learning",
     summary: "Add independent and irrelevant dimensions to the same point identities and compare distance distributions and nearest-neighbor contrasts.",
@@ -1442,6 +1595,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "stochastic-gradient-noise",
+    cardDescription: "Compare the directions suggested by different batches.",
     title: "Stochastic Gradient Descent & Mini-Batches",
     tag: "optimization",
     summary: "Sample mini-batches of regression examples and compare noisy SGD updates with full-data gradients at equal update budgets.",
@@ -1451,6 +1605,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "gradient-accumulation",
+    cardDescription: "Combine several small batches before updating weights.",
     title: "Gradient Accumulation & Effective Batches",
     tag: "optimization",
     summary: "Accumulate unequal-sized microbatches before one update and compare the weighted result with a single effective batch, exposing premature updates and stale gradients.",
@@ -1460,6 +1615,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "tokenization-choices",
+    cardDescription: "See how different tokenizers split the same text.",
     title: "Tokenization Choices & Unknown Words",
     tag: "language models",
     summary: "Tokenize the same text at character, word and subword levels and inspect vocabulary size, sequence length and unseen-word behavior.",
@@ -1469,6 +1625,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "floating-point-precision",
+    cardDescription: "Find which numbers survive rounding.",
     title: "Floating-Point Precision & Range",
     tag: "model efficiency",
     summary: "Encode the same values in disclosed floating-point formats and compare representable spacing, rounding and range boundaries.",
@@ -1478,6 +1635,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "binary-ternary-training",
+    cardDescription: "Train weights with just two or three possible values.",
     title: "Binary & Ternary Weight Training",
     tag: "model efficiency",
     summary: "Quantize latent weights to two or three levels and trace a surrogate-gradient update to distinguish trainable latent values from forward weights.",
@@ -1487,6 +1645,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "grouped-query-attention",
+    cardDescription: "Share keys and values across attention heads.",
     title: "Multi-Query & Grouped-Query Attention",
     tag: "llm systems",
     summary: "Assign query heads to shared key/value groups and inspect attention outputs and cache element counts without assuming equal quality across groupings.",
@@ -1496,6 +1655,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "query-rewriting-retrieval",
+    cardDescription: "Rewrite a question and compare the search results.",
     title: "Query Rewriting & Retrieval Failure",
     tag: "retrieval",
     summary: "Rewrite ambiguous queries and compare retrieved candidates against fixed relevance labels while checking whether the rewrite preserves the requested intent.",
@@ -1505,6 +1665,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "fixed-window-language-model",
+    cardDescription: "Predict a token from a fixed number of earlier words.",
     title: "Fixed-Window MLP Language Models",
     tag: "language models",
     summary: "Change a fixed context length and trace embedded characters through an MLP to compare learned next-token probabilities with a bigram baseline.",
@@ -1514,6 +1675,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "evidence-sufficiency-guardrails",
+    cardDescription: "Decide when the evidence is too thin to answer.",
     title: "Evidence Sufficiency & Answer Guardrails",
     tag: "llm evaluation",
     summary: "Vary a disclosed evidence-sufficiency rule and output checks to compare supported answers, unsupported answers and unnecessary abstentions on fixed cases.",
@@ -1523,6 +1685,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "denoising-autoencoders",
+    cardDescription: "Reconstruct clean inputs from noisy examples.",
     title: "Denoising Autoencoders & Corrupted Inputs",
     tag: "representation learning",
     summary: "Train or inspect a disclosed tiny denoiser with corrupted inputs and clean targets, then change corruption type to separate reconstruction learning from robustness guarantees.",
@@ -1532,6 +1695,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "edit-distance-error-rates",
+    cardDescription: "Count insertions, deletions and substitutions.",
     title: "Edit Distance, CER & WER",
     tag: "nlp applications",
     summary: "Edit a predicted transcript and trace a minimum-edit alignment into character and word error rates, including rates above one.",
@@ -1541,6 +1705,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "prioritized-planning",
+    cardDescription: "Choose which states to revisit first.",
     title: "Prioritized Planning Updates",
     tag: "reinforcement learning",
     summary: "Choose model backups by temporal-difference priority and trace how a changed reward propagates under a fixed planning budget.",
@@ -1550,6 +1715,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "n-step-return-targets",
+    cardDescription: "See how many rewards contribute to a learning target.",
     title: "n-Step Returns & Bootstrapping",
     tag: "reinforcement learning",
     summary: "Move the bootstrap endpoint along the same trajectory and reconstruct one-step, n-step and Monte Carlo return targets.",
@@ -1559,6 +1725,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "diffusion-sampling-budgets",
+    cardDescription: "Trace what changes when you take fewer denoising steps.",
     title: "Diffusion Samplers & Step Budgets",
     tag: "generative models",
     summary: "Hold a disclosed noise predictor and starting noise fixed while varying sampler steps and stochasticity to compare reverse trajectories.",
@@ -1568,6 +1735,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "linear-transformations-eigenvectors",
+    cardDescription: "Find directions a transformation leaves on the same line.",
     title: "Linear Transformations & Eigenvectors",
     tag: "math tools",
     summary: "Move a matrix’s basis images and compare transformed vectors to identify directions that are scaled without changing their line.",
@@ -1577,6 +1745,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "svd-low-rank-approximation",
+    cardDescription: "Rebuild a matrix using fewer components.",
     title: "SVD & Low-Rank Approximation",
     tag: "math tools",
     summary: "Remove singular components from a small matrix and compare stored factors and reconstruction error with its full-rank form.",
@@ -1586,6 +1755,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "backpropagation-through-time",
+    cardDescription: "Trace how earlier inputs affect a later error.",
     title: "Backpropagation Through Time",
     tag: "sequence models",
     summary: "Unroll a recurrent cell and sum shared-weight gradient contributions across timesteps, then truncate the backward horizon to inspect lost credit paths.",
@@ -1595,6 +1765,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "fine-tuning-memory-budgets",
+    cardDescription: "See what takes up memory during fine-tuning.",
     title: "Fine-Tuning Memory Budgets",
     tag: "llm adaptation",
     summary: "Vary adapter rank, numeric precision and batch/context dimensions in a disclosed memory ledger to separate weights, gradients, optimizer states and activations.",
@@ -1604,6 +1775,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "soft-prompts-prefix-tuning",
+    cardDescription: "Guide a frozen model with learned vectors.",
     title: "Soft Prompts & Prefix Tuning",
     tag: "llm adaptation",
     summary: "Insert learned input prompts or per-layer key/value prefixes and compare where trainable state enters a frozen transformer.",
@@ -1613,6 +1785,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "channel-attention-gates",
+    cardDescription: "Adjust the importance of each image feature channel.",
     title: "Channel Attention & Squeeze–Excitation",
     tag: "computer vision",
     summary: "Pool spatial features into channel summaries and change a small gating network to inspect how each channel is rescaled.",
@@ -1622,6 +1795,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "transposed-convolution-geometry",
+    cardDescription: "Trace how a small feature map expands.",
     title: "Transposed Convolution & Upsampling Geometry",
     tag: "computer vision",
     summary: "Scatter a small input through a transposed kernel and vary stride and output padding to reconstruct output geometry without treating the operation as an inverse convolution.",
@@ -1631,6 +1805,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "crf-sequence-decoding",
+    cardDescription: "Choose a sequence of labels that fits together.",
     title: "CRFs & Constrained Sequence Decoding",
     tag: "nlp applications",
     summary: "Change token emissions and tag-transition scores to compare independent labels with a highest-scoring valid sequence found by Viterbi decoding.",
@@ -1640,6 +1815,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "sparse-retrieval-bm25",
+    cardDescription: "Rank documents by their matching words.",
     title: "Sparse Retrieval & BM25 Scores",
     tag: "retrieval",
     summary: "Edit term counts, corpus frequencies and document length to trace how a disclosed BM25 scorer ranks documents for the same query.",
@@ -1649,6 +1825,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "stable-softmax-logsumexp",
+    cardDescription: "Avoid overflow when turning scores into probabilities.",
     title: "Stable Softmax & Log-Sum-Exp",
     tag: "math tools",
     summary: "Add a large shared offset to logits and compare direct and shifted computations to preserve probabilities while avoiding exponent overflow.",
@@ -1658,6 +1835,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "sequential-decisions-returns",
+    cardDescription: "See how waiting changes the value of a reward.",
     title: "Sequential Decisions & Discounted Returns",
     tag: "reinforcement learning",
     summary: "Change a fixed policy and discount factor in a small sequential environment to reconstruct trajectories and returns before introducing value-learning updates.",
@@ -1667,6 +1845,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "cost-sensitive-thresholds",
+    cardDescription: "Choose a cutoff based on the cost of mistakes.",
     title: "Cost-Sensitive Threshold Selection",
     tag: "evaluation",
     summary: "Hold validation scores fixed, vary false-positive and false-negative costs, and compare the observed-cost-minimizing cutoff with an F1-based choice without retraining.",
@@ -1676,6 +1855,7 @@ export const plannedPlaygroundDefinitions: PlannedPlayground[] = [
   },
   {
     slug: "candidate-reranking",
+    cardDescription: "Reorder results and see what the first search missed.",
     title: "Candidate Reranking & Recall Limits",
     tag: "retrieval",
     summary: "Keep a retrieved candidate set fixed and change disclosed query–document pair scores to inspect new rankings and failures that require changing first-stage retrieval.",

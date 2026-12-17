@@ -1,6 +1,24 @@
 {
   "headers": [
     {
+      "source": "/playgrounds/:slug",
+      "headers": [
+        { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/experimental/transformer-forward-pass",
+      "headers": [
+        { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/experimental/transformer-forward-pass.html",
+      "headers": [
+        { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
       "source": "/",
       "headers": [
         { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=86400" }

@@ -603,14 +603,14 @@ const activePlaygroundDefinitions = [
   },
   {
     slug: "mean-median-mode",
-    cardDescription: "Move one value and compare three ways to find the center.",
+    cardDescription: "Move a score, balance the class and compare AI response times.",
     layout: "guided-discovery",
     title: "Mean, Median & Mode Lab",
     tag: "statistics",
     kicker:
       "Drag data points and watch three definitions of typical tell different stories.",
     summary:
-      "Move values on a number line, switch between dataset shapes, and see how the mean, median, and mode respond when values repeat or an outlier appears.",
+      "Change one class of scores, solve four challenges and decide how to summarize AI response times.",
     estimatedDuration: "5 to 7 minutes",
     concepts: [
       "Mean",
@@ -620,8 +620,9 @@ const activePlaygroundDefinitions = [
     ],
     learningGoals: [
       "Understand mean as the balance point of all values.",
-      "See why the median resists extreme values after sorting.",
-      "Recognize mode as the most common value and when a dataset has no mode.",
+      "Locate the middle score or pair and explain when extremes change the median.",
+      "Identify the most frequent scores, including ties and no repeats.",
+      "Build scores that meet a goal and choose a summary for a real decision.",
     ],
   },
   {

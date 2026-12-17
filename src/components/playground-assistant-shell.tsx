@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { PlaygroundAssistantContext } from "@/lib/playground-assistant-context";
+import { LessonGuideContext, PlaygroundAssistantContext, type LessonGuide } from "@/lib/playground-assistant-context";
 import {
   useEffect,
   type FormEvent,
@@ -595,6 +595,7 @@ export function PlaygroundAssistantShell({
   const [screenshotActions, setScreenshotActions] = useState<
     ScreenshotAction[]
   >([]);
+  const [guide, setGuide] = useState<LessonGuide | null>(null);
   const [isTutorActive, setIsTutorActive] = useState(false);
   const [tutorStepIndex, setTutorStepIndex] = useState(0);
   const [tutorPhase, setTutorPhase] = useState<TutorPhase>("predict");
@@ -641,6 +642,11 @@ export function PlaygroundAssistantShell({
     const content = draft.trim();
 
     if (!content || isSending) {
+      return;
+    }
+
+    if (guide) {
+      await sendChatMessage(content);
       return;
     }
 
@@ -773,6 +779,15 @@ export function PlaygroundAssistantShell({
         (message) => message.id !== "welcome" && message.pathname === pathname,
       )
       .map(({ role, content }) => ({ role, content }));
+    // Keep lesson data in the learner message, out of the system instructions
+    // and chat history. Re-read the active task for each new request.
+    const last = requestMessages.at(-1);
+    if (guide && last?.role === "user") {
+      last.content = [
+        "Coach me on the current activity. Ask one question at a time. Give a hint before a solution. Do not restart the lesson or advance based on chat turns.",
+        guide.title, guide.snapshot, "My message", last.content,
+      ].join("\n");
+    }
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: {
@@ -785,7 +800,7 @@ export function PlaygroundAssistantShell({
         },
         screenshot,
         stream: true,
-        tutor: tutorContext,
+        tutor: guide ? undefined : tutorContext,
       }),
     });
 
@@ -939,14 +954,14 @@ export function PlaygroundAssistantShell({
     isAssistantOpen && !isDesktop
       ? "min-h-0 min-w-0 overflow-y-auto"
       : "min-w-0";
-  const tutorProgress =
+  const tutorProgress = guide?.title ?? (
     isTutorActive && tutorPlan && currentTutorStep
       ? `Guide ${tutorStepIndex + 1}/${tutorPlan.steps.length}: ${
           currentTutorStep.title
         }`
       : tutorPlan
         ? `${playgroundName} tutor`
-        : undefined;
+        : undefined);
   const scopedMessages = messages
     .filter(
       (message) => message.id === "welcome" || message.pathname === pathname,
@@ -955,9 +970,7 @@ export function PlaygroundAssistantShell({
       message.id === "welcome"
         ? {
             ...message,
-            content: tutorPlan
-              ? getTutorOpeningMessage(tutorPlan)
-              : welcomeMessage.content,
+            content: guide?.opening ?? (tutorPlan ? getTutorOpeningMessage(tutorPlan) : welcomeMessage.content),
           }
         : message,
     );
@@ -985,7 +998,7 @@ export function PlaygroundAssistantShell({
     <div className={shellClassName}>
       <PlaygroundAssistantContext.Provider value={() => setIsAssistantOpen(true)}>
       <div id="playground-capture-root" className={playgroundRootClassName}>
-        {children}
+        <LessonGuideContext value={setGuide}>{children}</LessonGuideContext>
       </div>
       </PlaygroundAssistantContext.Provider>
 

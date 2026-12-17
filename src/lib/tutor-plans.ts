@@ -131,53 +131,36 @@ export const playgroundTutorPlans = {
   "correlation-shape-outliers": shapeTutorPlan,
   "covariance-correlation": covarianceTutorPlan,
   "mean-median-mode": {
-    intro:
-      "Predict what happens when one student’s score changes. Test it on the scoreboard, then explain the result.",
-    whyItMatters:
-      "A teacher wants to describe a class with one score. The average, the middle score and the most common score can tell different stories.",
-    openingMessage:
-      "Each dot is one student’s quiz score. The scoreboard shows three ways to describe the class.\n\n- For the mean, add all nine scores and divide by nine.\n- The median is the fifth score when you sort these nine scores.\n- The mode is the most common score. Here, all different scores means no mode. Repeated scores can tie.\n- Outliers are far-away values that can pull some summaries more than others.\n\nStart with Balanced. If student I improves from 66 to 90, which summaries will change? Reply with your prediction first, or share the prediction you already chose in the Guided experiment.",
+    intro: "Predict one change, try it on the beam, then explain the evidence.",
+    whyItMatters: "The best summary depends on the question you need to answer.",
+    openingMessage: "Each dot is one student. If I improves from 66 to 90, how will the balance point move?",
     masteryCriteria: [
-      "Defines mean as the average that uses every value.",
-      "Defines median as the middle after sorting the values.",
-      "Defines mode as the most common value and recognizes when repeats matter.",
-      "Explains why mean and median often agree in a balanced dataset.",
-      "Explains why an outlier pulls the mean more than the median.",
-      "Chooses an appropriate typical-value summary for balanced, repeated, and outlier-heavy datasets.",
+      "Use the total and count to explain changes to the mean.",
+      "Identify the middle position or pair after sorting.",
+      "Identify all most frequent repeated scores, including ties and no repeats.",
+      "Build a dataset to meet a goal and select a summary for a new question.",
     ],
     steps: [
       {
-        title: "One student retakes the quiz",
-        experiment:
-          "Choose Balanced if it is not already selected. Compare the mean and median on the scoreboard. In Guided experiment, choose a prediction, then move point I from 66 to 90 using its dot or Point I value field. Check the scoreboard and the outlined middle in Sorted values. Open Show the math to see how the total changed.",
-        predictionQuestion:
-          "In Balanced, if you move I from 66 to 90, which summary values will change?",
-        observationPrompt:
-          "How did the mean and median compare before and after point I moved to 90?",
-        takeaway:
-          "The original Balanced dataset has equal mean and median. Moving I changes the sum and mean, while the fifth sorted value and median stay at 42.",
+        title: "Discover",
+        experiment: "Use Discover. Predict, then drag or edit the selected point or use the named action. Follow I from 66 to 90 to 33 to 30. Move H from 60 to 96 to 54 and finally remove I.",
+        predictionQuestion: "How will the mean change when I gains 24 points?",
+        observationPrompt: "What moved on the beam, in the gold middle seats and in the towers?",
+        takeaway: "A change in total moves the mean. Sorting determines the middle. Repeats determine the modes. The last eight scores have middle pair 36 and 42.",
       },
       {
-        title: "Another student scores 24",
-        experiment:
-          "Choose Repeated Peak. Predict what happens if A joins 24, then move point A to 24 using its dot or Point A value field. Compare the mode on the scoreboard with the count of students scoring 24. Check Sorted values.",
-        predictionQuestion:
-          "In Repeated Peak, if A joins the group at 24, what happens to the mode?",
-        observationPrompt:
-          "Did the mode's value change, or did its occurrence count change when A joined 24?",
-        takeaway:
-          "The most common score stays at 24 while its count rises from three to four.",
+        title: "Challenges",
+        experiment: "Edit scores and use Check my solution. Give a hint only when requested. A move means a distinct student changed from the starting set.",
+        predictionQuestion: "Which dot can move without changing the middle?",
+        observationPrompt: "How do you know the scores satisfy every part of your goal?",
+        takeaway: "Try a larger mean with the same median, a median below 40, two modes and a single value shared by all three summaries.",
       },
       {
-        title: "A score was entered wrong",
-        experiment:
-          "Choose Add Outlier. In Guided experiment, choose a prediction, then move point I from 92 to 28 using its dot or Point I value field. Compare the scoreboard with the starting values. Open Show the math to check the change in the total. Explain the result before trying another dataset.",
-        predictionQuestion:
-          "In Add Outlier, if you move I from 92 to 28, which summary values will change?",
-        observationPrompt:
-          "Which summary changed when I moved from 92 to 28, and why did the other two stay at 24?",
-        takeaway:
-          "The mean uses every score. Correcting 92 to 28 lowers the total by 64 while the fifth score stays at 24.",
+        title: "AI timing",
+        experiment: "Choose a summary for each decision. Ask about the current request times before explaining the choice.",
+        predictionQuestion: "Which statistic describes the middle request after sorting?",
+        observationPrompt: "Would that statistic also let you reconstruct the total?",
+        takeaway: "Use median for the middle, mean times count for total, and mode for the commonest response time. A longer last request raises only the mean here.",
       },
     ],
   },

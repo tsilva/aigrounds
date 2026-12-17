@@ -11,7 +11,7 @@
   "approvedRefinements": [
     "Use the homepage star, fonts and illustrated chalkboard. Show the selected path and current lesson in the navigation.",
     "Compute point positions, marker locations, collision lanes and statistics from the dataset. Raster coordinates are illustrative.",
-    "Keep the existing three experiments, keyboard shortcuts, reset, score editing, sorted values, math, test and Guide.",
+    "Use Discover, Challenges and AI timing. Keep the approved frame and quiz. Replace marker rows with the beam, sorted students and frequency towers. Group All lessons with the logo.",
     "Use the classroom variant only for the first lesson. Preserve the shared quiz and default lesson presentation."
   ],
   "quizMockupPath": "src/modules/mean-median-mode/design/accepted-quiz-mockup.png",

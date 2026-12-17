@@ -25,6 +25,52 @@ const average = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
 const median = xs => { const v = [...xs].sort((a, b) => a - b); return (v[Math.floor((v.length - 1) / 2)] + v[Math.floor(v.length / 2)]) / 2; };
 const modes = xs => { const counts = xs.map(v => [v, xs.filter(x => x === v).length]); const max = Math.max(...counts.map(([, n]) => n)); return [...new Set(counts.filter(([, n]) => n === max && max > 1).map(([v]) => v))]; };
 
+// The lab should teach the same statistics the quiz assesses. Recompute
+// independently across every one-student edit, including legal alternatives.
+{
+  const lab = load("src/modules/mean-median-mode/mean-median-mode-engine.ts");
+  const scenario = load("src/modules/mean-median-mode/scenario.ts", { require: () => lab });
+  const { discoveries, decisions } = load("src/modules/mean-median-mode/learning-experiments.ts", { require: () => scenario });
+  function verifyScores(values) {
+    const points = lab.makePoints(values);
+    const result = lab.analyzeTypicalValues(points);
+    equal([result.mean, result.median, result.modeValues],
+      [average(values), median(values), modes(values).sort((a,b) => a-b)], "mean, sorted middle and repeated maxima");
+    return points;
+  }
+  equal(discoveries.map(d => d.before), [scenario.original, ...discoveries.slice(0,-1).map(d => d.after)], "continuous class");
+  equal(discoveries.map(d => d.question.correct), [1,2,0,2,1,0], "predictions");
+  equal(discoveries.map(d => d.explain.correct), [0,1,1,0,2,1], "reasons");
+  for (const step of discoveries) {
+    const goal = verifyScores(step.after);
+    equal(step.before.filter((v, i) => v !== goal[i]?.value).length, 1, "one change per experiment");
+    for (const question of [step.question, step.explain]) {
+      ok(question.choices.every((_,i) => i === question.correct || question.feedback[i]), "wrong answer has feedback");
+    }
+  }
+  const solutions = [0,0,0,0];
+  scenario.challenges.forEach(({ start }, i) => {
+    ok(!scenario.checkChallenge(i, lab.makePoints(start)).solved, "cannot pass without editing");
+    for (let k = 0; k < start.length; k++) for (let v = 0; v <= 100; v++) {
+      const values = start.map((x, j) => j === k ? v : x);
+      const points = verifyScores(values);
+      const m = average(values), mid = median(values), peaks = modes(values);
+      const expected = [m > 42 && mid === 42, mid < 40, peaks.length === 2,
+        peaks.length === 1 && peaks[0] === m && m === mid][i];
+      const result = scenario.checkChallenge(i, points);
+      equal([result.solved, result.edits], [expected, Number(start[k] !== v)], "independent challenge grading");
+      if (expected) solutions[i]++;
+    }
+  });
+  ok(solutions.every(n => n > 0), "each task has at least one valid single edit");
+  ok(solutions.slice(0,3).every(n => n > 1), "multiple solutions are accepted");
+  const multi = scenario.checkChallenge(3, lab.makePoints([42,24,30,36,42,48,54,60,42]));
+  ok(multi.solved && multi.edits === 2, "multiple edits can solve the bonus goal");
+  equal(decisions.map(d => d.correct), [1,0,2,0], "AI timing answers");
+  equal([scenario.times, scenario.slower].map(xs => [average(xs),median(xs),modes(xs)]),
+    [[8,4,[2]], [121/9,4,[2]]], "response time example");
+}
+
 equal(bank.questions.length, 48, "48 authored items");
 equal(new Set(bank.questions.map(q => q.id)).size, 48, "unique question IDs");
 for (const o of bank.objectives) for (const level of ["foundation", "application"]) {

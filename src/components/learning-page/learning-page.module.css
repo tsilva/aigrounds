@@ -212,6 +212,7 @@
 
 /* The first lesson opts into the catalog's illustrated classroom. */
 .page.classroom {
+  container-name: classroom;
   --ink: #10152b;
   --muted: #474962;
   --line: #cccbd9;
@@ -428,3 +429,31 @@
   .classroom .presets { gap: 8px; }
   .classroom .presets button { min-width: 0; }
 }
+
+.classroom .rail .quietAction {
+  display: block;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 8px 0;
+  font-weight: 850;
+  color: #433775;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+.classroom .rail .quietAction:hover { background: transparent; color: var(--ink); }
+.classroom .experimentTitle + .exercise { margin-top: 20px; }
+.classroom .exercise .observation { font-size: 16px !important; color: var(--ink); }
+.classroom .jump { display: none; }
+@container classroom (max-width: 1099px) {
+  .classroom .jump {
+    display: block;
+    margin-top: 12px;
+    min-height: 40px;
+    font-weight: 850;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: #433775;
+  }
+}
+.classroom .experimentTitle { scroll-margin-block-start: 90px; }

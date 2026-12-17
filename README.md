@@ -22,6 +22,8 @@ behave.
 On the homepage, select **Try it** to predict the next word on the chalkboard,
 then **Open lesson** to see how a Transformer makes its prediction.
 
+In [Lesson 1](https://aigrounds.tsilva.eu/playgrounds/mean-median-mode), move quiz scores on a balance beam, solve four challenges and decide how to summarize AI response times.
+
 Choose **Foundations** for 60 lessons across eight phases, or pick a
 specialization. Turn on **Available now** to see published lessons. In [Fit a Line & Understand Its Loss](https://aigrounds.tsilva.eu/playgrounds/linear-regression-line-fitting),
 drag the line and compare your prediction errors with the best fit.

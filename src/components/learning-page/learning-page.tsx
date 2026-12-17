@@ -90,14 +90,16 @@ export function PointValueEditor({ label, value, helpId, onChange, inputRef, inp
 }
 
 // The lesson owns its experiment state and content; the shell owns placement.
-export function ExperimentRail({ label, title, phase, children }: {
+export function ExperimentRail({ label, title, phase, children, activityLabel, titleId }: {
+  titleId?: string;
+  activityLabel?: string;
   label: string;
   title: string;
   phase?: 0 | 1 | 2;
   children: ReactNode;
 }) {
-  return <aside className={styles.rail} aria-label={phase === undefined ? "Free exploration" : "Guided experiment"}>
-    <p className={styles.eyebrow}>{label}</p><h2 className={styles.experimentTitle}>{title}</h2>
+  return <aside className={styles.rail} aria-label={activityLabel ?? (phase === undefined ? "Free exploration" : "Guided experiment")}>
+    <p className={styles.eyebrow}>{label}</p><h2 id={titleId} tabIndex={titleId ? -1 : undefined} className={styles.experimentTitle}>{title}</h2>
     {phase !== undefined && <ExperimentProgress phase={phase} />}
     <div className={styles.exercise}>{children}</div>
     <GuideInvitation />

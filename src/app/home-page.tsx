@@ -20,8 +20,9 @@ import {
   type HomePlaygroundCard,
 } from "@/lib/home-catalogue";
 
-const body = localFont({ src: "./catalog/nunito.woff2", weight: "200 1000", variable: "--catalog-body" });
-const chalk = localFont({ src: "./catalog/caveat.woff2", weight: "700", variable: "--catalog-chalk" });
+// Production accepts 16-character content hashes for Next font names.
+const nunito = localFont({ src: "./catalog/fade5791d7a66f22.woff2", weight: "200 1000", variable: "--catalog-body" });
+const caveat = localFont({ src: "./catalog/1c1cfd990e0a8458.woff2", weight: "700", variable: "--catalog-chalk" });
 
 type HomePageProps = {
   catalogue: PackedHomeCatalogue;
@@ -192,7 +193,7 @@ export function HomePage({
   }
 
   return (
-    <main id="grounds" className={body.variable + " " + chalk.variable}>
+    <main id="grounds" className={nunito.variable + " " + caveat.variable}>
       <div className="catalog-wrap">
         <CatalogHeader available={totalAvailable} />
         <div className="catalog-layout">

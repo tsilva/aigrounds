@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
@@ -19,6 +20,15 @@ export function FeaturedLesson() {
   return (
     <section className="catalog-panel catalog-feature" aria-labelledby="featured-title">
       <div className="catalog-board">
+        <Image
+          className="catalog-board-art"
+          src="/lesson-assets/chalkboard.896320c7c4e30275.webp"
+          width={2172}
+          height={724}
+          alt=""
+          loading="eager"
+          unoptimized
+        />
         <div className="catalog-stage">
           <p className="catalog-chalk">Predict the next word</p>
           <div className="catalog-phrase">

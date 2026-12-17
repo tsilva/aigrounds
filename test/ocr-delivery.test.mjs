@@ -42,3 +42,18 @@ test("the owner receipt is scoped to this repository and the successful storage 
   assert.ok(workflow.includes('name="public-assets-$RELEASE-$attempt-$DIGEST"'));
   assert.doesNotMatch(workflow, /actions\/checkout|id-token: write/);
 });
+
+test("homepage assets use the supported Next font names and same-origin lesson artwork", () => {
+  const fonts = readFileSync("src/app/home-page.tsx", "utf8");
+  const names = [...fonts.matchAll(/src: "\.\/catalog\/([a-f0-9]{16})\.woff2"/g)];
+  assert.equal(names.length, 2);
+  for (const [, hash] of names) {
+    const bytes = readFileSync("src/app/catalog/" + hash + ".woff2");
+    assert.equal(createHash("sha256").update(bytes).digest("hex").slice(0, 16), hash);
+  }
+  const feature = readFileSync("src/app/catalog/featured-lesson.tsx", "utf8");
+  const art = feature.match(/src="(\/lesson-assets\/chalkboard\.([a-f0-9]{16})\.webp)"/);
+  assert.ok(art);
+  assert.equal(createHash("sha256").update(readFileSync("public" + art[1])).digest("hex").slice(0, 16), art[2]);
+  assert.doesNotMatch(readFileSync("src/app/catalog.css", "utf8"), /url\([^)]*chalkboard/);
+});

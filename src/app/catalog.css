@@ -281,12 +281,14 @@
   transform: rotate(-3deg);
   border-bottom: 3px solid #fff9bb;
 }
-#grounds .catalog-board:before {
-  content: "";
+#grounds .catalog-board-art {
   position: absolute;
-  inset: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
   z-index: -1;
-  background: url("./catalog/chalkboard.webp") center bottom/100% auto no-repeat;
+  pointer-events: none;
   mask-image: linear-gradient(to top, black 0, black 29cqw, transparent 33.33cqw);
 }
 #grounds .catalog-stage {

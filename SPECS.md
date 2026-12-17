@@ -6,6 +6,7 @@ AI Grounds helps people learn artificial intelligence concepts through interacti
 
 - Published playgrounds must let learners manipulate an AI concept and immediately observe how the relevant behavior or tradeoff changes.
 - At viewport widths below 768 pixels, learners can browse the catalog, read lesson summaries, and navigate between lessons. Interactive playgrounds, the AI Guide, and lesson tests require a viewport at least 768 pixels wide.
+- The homepage uses the Transformer Forward Pass lesson’s illustrated chalkboard style. It features a short prediction prompt and a learning path picker alongside the searchable catalog.
 - The home experience must present published and planned lessons in the intended learning sequence.
 - The home experience must clearly distinguish published lessons from planned lessons and let learners open every published lesson.
 - Secrets used by server-backed learning assistance must never be exposed to browser clients.

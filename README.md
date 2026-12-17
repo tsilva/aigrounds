@@ -19,6 +19,9 @@ behave.
 
 ## Learn by experimenting
 
+On the homepage, select **Try it** to predict the next word on the chalkboard,
+then **Open lesson** to see how a Transformer makes its prediction.
+
 Choose **Foundations** for 60 lessons across eight phases, or pick a
 specialization. Turn on **Available now** to see published lessons. In [Fit a Line & Understand Its Loss](https://aigrounds.tsilva.eu/playgrounds/linear-regression-line-fitting),
 drag the line and compare your prediction errors with the best fit.
@@ -51,4 +54,4 @@ Open the local URL printed by the server.
 
 ## License
 
-[MIT License](LICENSE).
+[MIT License](LICENSE). The homepage uses [Nunito and Caveat under the SIL Open Font License](src/app/catalog/OFL.txt).

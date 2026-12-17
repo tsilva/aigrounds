@@ -1,7 +1,7 @@
 import { experimentalLessons, selectExperiments } from "../src/lib/experimental-lessons.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { selectCatalogue, packHomeCatalogue, unpackHomeCatalogue } from "../src/lib/home-catalogue.ts";
+import { cataloguePage, selectCatalogue, packHomeCatalogue, unpackHomeCatalogue } from "../src/lib/home-catalogue.ts";
 
 const original = Array.from({ length: 12 }, (_, i) => ({
   step: i * 2 + 1, slug: `lesson-${i}`, title: `Title ${i}`, tag: "shared tag",
@@ -57,4 +57,20 @@ test("experiments remain searchable outside the numbered learning paths", () => 
   assert.deepEqual(selectExperiments("unrelated search", -1), []);
   assert.deepEqual(selectExperiments("", 0), []);
   assert.deepEqual(selectExperiments("transformer", 1), []);
+});
+
+test("catalogue pages keep the selected order, step gaps and all matching lessons", () => {
+  const { visible } = selectCatalogue(original, ["Test path", "Other path"], {
+    selectedPath: 0, query: "", availableOnly: false, sortOrder: "updated",
+  });
+  const first = cataloguePage(visible, 1);
+  const last = cataloguePage(visible, 2);
+  assert.equal(first.pages, 2);
+  assert.equal(first.items.length, 6);
+  assert.deepEqual([...first.items, ...last.items], visible);
+  assert.ok(first.items.every(card => card.status === "live"));
+  assert.deepEqual(cataloguePage(visible, 99), last);
+  assert.deepEqual(cataloguePage(visible, NaN), first);
+  assert.deepEqual(cataloguePage(visible.slice(0, 7), 2).items, [visible[6]]);
+  assert.deepEqual(cataloguePage([], 12), { page: 1, pages: 1, items: [] });
 });

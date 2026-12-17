@@ -90,3 +90,10 @@ export function selectCatalogue(
   });
   return { visible, pathIndex, pathCards };
 }
+
+export function cataloguePage(cards: HomePlaygroundCard[], requested: number) {
+  const size = 6;
+  const pages = Math.max(1, Math.ceil(cards.length / size));
+  const page = Number.isSafeInteger(requested) ? Math.min(pages, Math.max(1, requested)) : 1;
+  return { page, pages, items: cards.slice((page - 1) * size, page * size) };
+}

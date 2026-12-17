@@ -27,9 +27,9 @@ specialization. Turn on **Available now** to see published lessons. In [Fit a Li
 drag the line and compare your prediction errors with the best fit.
 
 For a different view, open **Transformer Forward Pass** under **Experimental
-lessons** at the bottom of **All playgrounds**. Choose a sentence and use
-**Next** and **Previous** to trace its prediction from tokenization to batch
-loss. Switch sentences at any step to compare the same tensor operation.
+lessons** at the bottom of **All playgrounds**. Choose a sentence, click a word,
+then use **Next** and **Previous** to trace its prediction from tokenization
+to batch loss. Switch sentences to compare the same position.
 
 Use a desktop or a wide screen for the interactive playgrounds. You can
 browse lessons and read summaries on a phone. No account is required.

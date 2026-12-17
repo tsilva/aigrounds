@@ -93,13 +93,25 @@ article{display:grid;grid-template-rows:auto auto 1fr auto;min-width:0}
 h2{font-size:clamp(23px,min(2.6vw,3.8vh),35px);line-height:1.2;font-weight:975;letter-spacing:-.035em}
 .intro p{font-size:clamp(15px,1.38vw,19px);line-height:1.38;margin-top:5px;max-width:92ch}
 #batchGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;padding:0 3% 1.5%}
-.sample{display:grid;grid-template-columns:minmax(0,1fr);text-align:left;justify-content:stretch;min-width:0;gap:6px;background:#f5f4fb;border-radius:10px;padding:7px 10px 10px;font-size:clamp(12px,1.13vw,16px);font-weight:770;white-space:nowrap;line-height:1.3}
-.sample[aria-pressed=true]{background:#fff5cb;box-shadow:inset 0 0 0 1.5px #ecc349}
+.sample{position:relative;align-content:center;display:grid;grid-template-columns:minmax(0,1fr);text-align:left;justify-content:stretch;min-width:0;gap:6px;background:#f5f4fb;border-radius:10px;padding:7px 10px 10px;font-size:clamp(12px,1.13vw,16px);font-weight:770;line-height:1.3}
+.sample[data-selected=true]{background:#fff5cb;box-shadow:inset 0 0 0 1.5px #ecc349}
 .sample b{display:inline-block;width:1.4em;background:#dad9e7;border-radius:50%;text-align:center;margin-right:3px}
-.sample[aria-pressed=true] b{background:var(--gold)}
-.sample[aria-pressed=false]:hover{background:#eeecfb;box-shadow:inset 0 0 0 1.5px #aaa4d1}
-.sample>span:first-child{white-space:normal}
-.sample mark{border-bottom:2px solid}
+.sample[data-selected=true] b{background:var(--gold)}
+.sample[data-selected=false]:hover{background:#eeecfb;box-shadow:inset 0 0 0 1.5px #aaa4d1}
+
+.sample[data-selected=false]{cursor:pointer}
+.chooseSentence,.token{display:inline;min-height:0;font:inherit;line-height:inherit;text-align:left}
+.chooseSentence:after{content:"";position:absolute;inset:0}
+.token{position:relative;min-height:1.55em;border-radius:4px;padding:0 .09em;margin:0 -.06em;vertical-align:baseline}
+.token:last-child{padding:0 .5em 0 .1em;margin-left:0}
+.token.tracked{background:var(--gold);font-weight:970;box-shadow:0 2px var(--ink)}
+.token.answer{background:#ffb9cf}
+.token.keyWord{background:#80ebcb}
+.token.answer,.token.keyWord{box-shadow:0 2px var(--ink)}
+.sample .token:hover,.sample .token:focus-visible{background:var(--ink);color:white;outline-offset:1px}
+.sample[data-selected=true] .tcol{cursor:pointer}
+.sample[data-selected=true] .tcol:hover{outline:2px solid var(--ink)}
+.sample:has(.token:focus-visible){z-index:1}
 #ops{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,2vh,25px) 2.5% 0;background:#194e4e;color:#fffdf0}
 #ops h3{margin:0 0 5px}
 .matLine{min-height:0;margin:6px 0 0}
@@ -138,7 +150,7 @@ footer{position:relative;display:flex;padding:clamp(11px,1.75vh,19px) 3%;gap:16p
 @media(max-width:960px){aside{display:none}main{grid-template-columns:100%}}
 @media(max-width:767px){
  header{grid-template-columns:1fr auto}.brand{display:none}h1{font-size:clamp(19px,4vw,27px);text-align:left}#count{font-size:12px;padding:4px 8px}
- .sample>span:first-child{white-space:normal}.sample{padding:4px}.tcol .lossCell,.tcol .idCell{font-size:0}.miniMap .tcol{min-height:15px}
+ .sample{padding:4px}.tcol .lossCell,.tcol .idCell{font-size:0}.miniMap .tcol{min-height:15px}
  footer{position:sticky;bottom:0;z-index:3}.preview{font-size:12px;display:grid;gap:2px}#hint{font-size:11px}
  #next{min-width:100px;padding:0 12px;font-size:17px}
  .stage{padding:20px 0}
@@ -194,7 +206,6 @@ footer{position:relative;display:flex;padding:clamp(11px,1.75vh,19px) 3%;gap:16p
  .dictionary dl{padding:6px 10px;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4cqw}
 }
 @container(max-width:355px){.dictionary dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.sample .answer{background:linear-gradient(transparent 62%,#ffb9cf 62%,#ffb9cf 91%,transparent 91%)}
 .shift{display:grid;gap:clamp(12px,2.7vh,24px);padding-bottom:1.6cqw}
 .slice{display:grid;grid-template-columns:12% 1fr;align-items:center;gap:1.5%}
 #ops .slice h3{margin:0;color:var(--tone);flex-direction:column;gap:5px;font-weight:900}
@@ -437,7 +448,6 @@ footer{position:relative;display:flex;padding:clamp(11px,1.75vh,19px) 3%;gap:16p
  .queryStrip,.queryAnswer{gap:1px}
  .queryStrip b,.queryAnswer b{font-size:clamp(8px,2.36cqw,13px)}
 }
-.sample .keyWord{background:linear-gradient(transparent 62%,#80ebcb 62%,#80ebcb 91%,transparent 91%)}
 .scoreBoard{--cols:8% 21% 4% 26% 8% 33%;--label:clamp(10px,1.26cqw,13px);--lane:clamp(88px,13.8vh,133px);--gap:clamp(7px,1.4vh,15px);padding-bottom:1.35cqw;font-variant-numeric:tabular-nums}
 .scoreTitles,.scoreLane{display:grid;grid-template-columns:var(--cols);align-items:center;text-align:center}
 .scoreTitles{margin-bottom:4px}
@@ -668,10 +678,10 @@ footer{position:relative;display:flex;padding:clamp(11px,1.75vh,19px) 3%;gap:16p
 <aside aria-label="Network topology"><h2>Forward pass ↓</h2><div id="netGraph"></div></aside>
 <article>
 <div class="intro" aria-live="polite" aria-atomic="true"><h2 id="title"></h2><p id="text"></p></div>
-<div id="batchGrid" role="group" aria-label="Choose a sentence to follow">
-<button type="button" class="sample" id="sample0"></button>
-<button type="button" class="sample" id="sample1"></button>
-<button type="button" class="sample" id="sample2"></button>
+<div id="batchGrid" role="group" aria-label="Choose a sentence, then a token to follow">
+<div class="sample" role="group" id="sample0"></div>
+<div class="sample" role="group" id="sample1"></div>
+<div class="sample" role="group" id="sample2"></div>
 </div>
 <div id="ops"></div>
 <footer><div id="progress"></div><div class="preview"><b id="hint"></b><span id="nextTopic"></span></div><button id="previous" type="button" hidden><span aria-hidden="true">←</span> Previous</button><button id="next" type="button">Next</button></footer>
@@ -774,7 +784,7 @@ function heat(p,idx,max){
  const op=f.op,values=tensor(p),w=values[0].length
  const cols=w===12?6:w===28?7:w===1?1:4
  const cells=values.map((v,n)=>{
-  const focus=(op===3||idx===selected)&&n===f.i&&op>1
+  const focus=idx===selected&&n===(op===0?tokenIndex:f.i)
   let body
   if(op<=1)body='<span class="idCell t'+n%4+'">'+v[0]+'</span>'
   else if(op>=20)body='<span class="lossCell" style="--fill:'+100*v[0]/max+'%">'+(v[0]>0&&v[0]<.01?'&lt;.01':fmt(v[0],2))+'</span>'
@@ -783,7 +793,7 @@ function heat(p,idx,max){
    const c=!Number.isFinite(x)?'#465460':'color-mix(in srgb,'+color+' '+(5+95*Math.sqrt(Math.abs(x)/max))+'%,#f5f4fc)'
    return '<i style="--c:'+c+'" title="'+p.input[n].word+' · '+(op>=5&&op<=9?'Head '+(j<w/2?1:2)+' · ':'')+fmt(x,5)+'"></i>'
   }).join('')
-  return '<span class="tcol '+(focus?'focused':'')+'">'+body+'</span>'
+  return '<span data-token="'+n+'" class="tcol '+(focus?'focused':'')+'">'+body+'</span>'
  }).join('')
  return '<span aria-hidden="true" class="miniMap" style="--t:'+values.length+';--w:'+cols+';--r:'+w/cols+'">'+cells+'</span>'
 }
@@ -866,7 +876,7 @@ function maskBoard(i,k){
   return '<div class="maskGrid" aria-label="'+name+'"><div class="maskRow"><b></b>'+words.map(w=>'<b>'+w+'</b>').join('')+'</div>'+
    rows.map((row,r)=>'<div class="maskRow" role="img" aria-label="'+words[r]+', '+caption(row)+'"><b class="'+(r===i?'tone0':'')+'">'+words[r]+'</b>'+
     row.map((v,c)=>{
-     const blocked=!Number.isFinite(v),focus=r===i&&c===k,keep=r===i&&c===1
+     const blocked=!Number.isFinite(v),focus=r===i&&c===i+1,keep=r===i&&c===k
      const bg=blocked?'#0c3437':mode==='mask'?'#c5eadd':featureColor(v,limit)
      const text=blocked?'−∞':mode==='mask'?'0':focus||keep?fmt(v):''
      return '<i class="'+(focus?'future':keep?'kept':blocked?'blocked':'')+'" style="--tile:'+bg+'">'+text+'</i>'
@@ -876,14 +886,15 @@ function maskBoard(i,k){
  const lanes=block[i].heads.map((h,n)=>'<section class="maskLane" style="--head:'+headColors[n]+'"><strong>Head '+(n+1)+'</strong>'+
   grid(block.map(r=>r.heads[n].scaled),'scores')+sign('+')+grid(mask,'mask')+sign('=')+grid(block.map(r=>r.heads[n].masked),'masked')+'</section>').join('')
  const h=block[i].heads[0]
+ const future=i+1<words.length?pink(words[i+1])+' &nbsp; '+fmt(h.scaled[i+1])+' + (−∞) = '+pink('−∞'):'No future inputs to mask'
  return '<div class="lessonBoard maskBoard"><div class="maskTitles">'+titles+'</div>'+lanes+
-  '<div class="formula"><strong>Head 1 · “to”</strong><span>'+teal(words[1])+' &nbsp; '+fmt(h.scaled[1])+' + 0 = '+teal(fmt(h.masked[1]))+'</span>'+
-  '<span>'+pink(words[k])+' &nbsp; '+fmt(h.scaled[k])+' + (−∞) = '+pink('−∞')+'</span></div></div>'
+  '<div class="formula"><strong>Head 1 · “'+pass.input[i].word+'”</strong><span>'+teal(words[k])+' &nbsp; '+fmt(h.scaled[k])+' + 0 = '+teal(fmt(h.masked[k]))+'</span>'+
+  '<span>'+future+'</span></div></div>'
 }
 function attentionBoard(i,k){
  const h=pass.blocks[0][i].heads[0],max=Math.max(...h.masked),shift=h.masked.map(v=>v-max)
  const exp=shift.map(Math.exp),total=sum(exp)
- return '<div class="lessonBoard softBoard">'+heading('Head 1 · “to” row','1 × 6',tone[0])+
+ return '<div class="lessonBoard softBoard">'+heading('Head 1 · “'+pass.input[i].word+'” row','1 × 6',tone[0])+
   '<div class="softRows">'+strip('Key',wordsOf(pass),tone[1],v=>v)+
    strip('Masked scores',h.masked,tone[0])+strip('Subtract '+fmt(max),shift,'#e1ece6')+
    strip('Exponentiate',exp,tone[1],v=>v===0?'0':fmt(v,4))+
@@ -899,7 +910,7 @@ function mixBoard(i,term){
    strip('',r.heads[0].v,tone[1])+sign('=')+strip('',head.terms[j],tone[2])+'</div>'
  }).join('')
  const foot=single?'<div class="formula"><strong>“'+pass.input[term].word+'” · feature 1</strong><span>'+amber(fmt(head.weights[term],4))+' × '+teal(fmt(block[term].heads[0].v[0],4))+' ≈ '+pink(fmt(head.terms[term][0],4))+'</span></div>':
-  '<div class="mixRow totals"><strong>Column sums → “to”</strong>'+strip('',head.mix,tone[2])+'</div>'
+  '<div class="mixRow totals"><strong>Column sums → “'+pass.input[i].word+'”</strong>'+strip('',head.mix,tone[2])+'</div>'
  return '<div class="lessonBoard mixBoard'+(single?' isolate':'')+'"><div class="mixTitles">'+heading('Head 1 weights','6 × 1',tone[0])+
   heading('Values','6 × 4',tone[1])+heading('Contributions','6 × 4',tone[2])+'</div>'+rows+foot+'</div>'
 }
@@ -908,7 +919,7 @@ function compareBoard(i,k){
  const panels=heads.map((head,h)=>{
   const bars=head.weights.map((v,j)=>'<div class="attentionBar'+(j===k?' chosen':'')+'"><strong>'+pass.input[j].word+'</strong>'+
    '<span><i style="width:'+100*v+'%"></i></span><b>'+pct(v)+'</b></div>').join('')
-  return '<section style="--head:'+headColors[h]+'">'+heading('Head '+(h+1)+' · “to”','1 × 6',headColors[h])+bars+
+  return '<section style="--head:'+headColors[h]+'">'+heading('Head '+(h+1)+' · “'+pass.input[i].word+'”','1 × 6',headColors[h])+bars+
    strip('Mix',head.mix,headColors[h])+'</section>'
  }).join('')
  return '<div class="lessonBoard compareBoard">'+panels+'</div>'
@@ -969,9 +980,9 @@ function linearBoard(op,i,term){
  const label=op===18?'“'+vocab[col]+'” · ID '+col:op===13?'Neuron 1':'Feature 1'
  const summary=first?amber(fmt(x[term]))+' × '+teal('('+fmt(w[term])+')')+' ≈ '+pink(fmt(products[term],4)):
   (bias===undefined?'Sum of products':'Sum '+fmt(sum(products),4)+' + bias ('+fmt(bias,4)+')')+' ≈ '+pink(fmt(value,4))
- const example=first?'<div class="wireExample"><div>'+strip('“to” row',x,tone[0])+strip('Column 1',w,tone[1])+'</div><div><strong>First product</strong><br>'+summary+'</div></div>':
+ const example=first?'<div class="wireExample"><div>'+strip('“'+pass.input[i].word+'” row',x,tone[0])+strip('Column 1',w,tone[1])+'</div><div><strong>First product</strong><br>'+summary+'</div></div>':
   '<div class="dotExample'+(join?' joined':'')+'">'+
-   '<div class="dotStrips">'+strip(join?'Joined row':'“to” row',x,tone[0])+strip(op===18?'“'+vocab[col]+'”':'Column 1',w,tone[1])+strip('Products',products,dark)+'</div>'+
+   '<div class="dotStrips">'+strip(join?'Joined row':'“'+pass.input[i].word+'” row',x,tone[0])+strip(op===18?'“'+vocab[col]+'”':'Column 1',w,tone[1])+strip('Products',products,dark)+'</div>'+
    '<div class="dotResult"><strong>'+label+'</strong><span>'+summary+'</span></div></div>'
  return '<div class="lessonBoard linearBoard'+(x.length===16?' longRow':'')+'"><div class="tensorFlow">'+panels+'</div>'+example+'</div>'
 }
@@ -992,19 +1003,26 @@ function reluBoard(i){
  return '<div class="lessonBoard reluBoard"><div class="tensorFlow">'+batchPanel('Before ReLU',before,tone[0],i,mark)+sign('→')+
   batchPanel('After ReLU',after,tone[1],i,filtered)+'</div><div class="formula">'+examples+'</div></div>'
 }
+// The first row has nearly tied predictions. Keep enough precision to see the winner.
+function predictionPercent(p,i){
+ return fmt(p*100,i===0?3:p>.99?2:1)+'%'
+}
 function predictionBoard(i){
- const {logits,probs}=pass.output[i],max=Math.max(...logits),denom=sum(logits.map(v=>Math.exp(v-max)))
+ const {logits,probs,target}=pass.output[i],max=Math.max(...logits),denom=sum(logits.map(v=>Math.exp(v-max)))
  const order=probs.map((_,j)=>j).sort((a,b)=>probs[b]-probs[a])
- const top=order.slice(0,3),rest=order.slice(3)
+ const top=order.slice(0,3)
+ if(!top.includes(target.id))top[2]=target.id
+ const rest=order.filter(j=>!top.includes(j))
+ const percent=p=>predictionPercent(p,i)
  const rows=top.concat(-1).map(j=>{
   const other=j<0,p=other?sum(rest.map(id=>probs[id])):probs[j]
-  return '<div class="rankRow"><b>'+(other?'Other '+rest.length:vocab[j])+'</b><span>'+(other?'':fmt(logits[j]))+'</span>'+
-   '<span>'+(other?'':fmt(Math.exp(logits[j]-max),4))+'</span><div><i style="width:'+100*p+'%"></i></div><strong>'+pct(p)+'</strong></div>'
+  return '<div class="rankRow"><b>'+(other?'Other '+rest.length:vocab[j]+(j===target.id?' ✓':''))+'</b><span>'+(other?'':fmt(logits[j],i===0?4:3))+'</span>'+
+   '<span>'+(other?'':fmt(Math.exp(logits[j]-max),4))+'</span><div><i style="width:'+100*p+'%"></i></div><strong>'+percent(p)+'</strong></div>'
  }).join('')
- return '<div class="lessonBoard forecast">'+heading('Next token after “to”','1 × '+logits.length,tone[0])+
-  '<div class="rankRow rankTitle"><b>Token</b><span>Logit</span><span>exp(logit − max)</span><strong>Probability</strong></div>'+rows+
-  '<div class="formula"><span>Max ≈ '+amber(fmt(max))+'</span><span>Sum of all '+logits.length+' exponentials ≈ '+teal(fmt(denom,4))+'</span>'+
-  '<span>“'+vocab[top[0]]+'” &nbsp; 1 ÷ '+fmt(denom,4)+' ≈ '+pink(pct(probs[top[0]]))+'</span></div></div>'
+ return '<div class="lessonBoard forecast">'+heading('Next token after “'+pass.input[i].word+'”','1 × '+logits.length,tone[0])+
+  '<div class="rankRow rankTitle"><b>✓ Target</b><span>Logit</span><span>exp(logit − max)</span><strong>Probability</strong></div>'+rows+
+  '<div class="formula"><span>Max ≈ '+amber(fmt(max,i===0?4:3))+'</span><span>Sum of all '+logits.length+' exponentials ≈ '+teal(fmt(denom,4))+'</span>'+
+  '<span>“'+vocab[top[0]]+'” &nbsp; 1 ÷ '+fmt(denom,4)+' ≈ '+pink(percent(probs[top[0]]))+'</span></div></div>'
 }
 function lossBoard(i,average){
  const losses=batch.map(p=>p.output.map(o=>o.loss)),sums=losses.map(sum),total=sum(sums),count=losses.flat().length
@@ -1020,59 +1038,61 @@ function lossBoard(i,average){
  }).join('')
  const sample=pass.output[i]
  const formula=average?'<span>Batch loss = total ÷ '+count+'</span><span>'+amber(fmt(total,4))+' ÷ '+count+' ≈ '+pink(fmt(total/count,4))+'</span>':
-  '<span>'+amber('to')+' → '+teal(sample.target.word)+'</span><span>Loss = −ln('+teal('target probability')+') ≈ −ln('+fmt(sample.p,6)+') ≈ '+pink(fmt(sample.loss,4))+'</span>'
+  '<span>'+amber(pass.input[i].word)+' → '+teal(sample.target.word)+'</span><span>Loss = −ln('+teal('target probability')+') ≈ −ln('+fmt(sample.p,6)+') ≈ '+pink(fmt(sample.loss,4))+'</span>'
  return '<div class="lessonBoard lossesBoard'+(average?' average':'')+'">'+heading(average?'Loss per token':'Input → target · probability · loss',dimsOf(losses),tone[0])+rows+'<div class="formula">'+formula+'</div></div>'
 }
 function sentenceBadge(n){
  return '<b class="sentenceNo"'+(selected===n?' style="background:var(--gold)"':'')+'>'+(n+1)+'</b>'
 }
-function makeStory(pass){
-const result=pass.output[3],target=result.target,animal=pass.input[1].word
-const prompt=wordsOf(pass).slice(0,4).join(' ')
-const attention=h=>pct(pass.blocks[0][3].heads[h].weights[1])
-return [
- {op:0,scene:'intro',title:'What comes after “to”?',text:'Choose a sentence below. Follow how a tiny trained Transformer uses <mark>“to”</mark> and the words before it to predict the next word. You can switch sentences at any step.'},
- {op:0,i:1,title:'Split each sentence into tokens',text:'A tokenizer can split text into characters, parts of words (subwords), or whole words. For simplicity, we use whole words and periods. These three sentences form one <mark>batch</mark>.'},
- {op:1,title:'Shift the answers by one place',text:'Drop the last token in each row to get the inputs. For the targets, drop the first token and slide the rest left. Now in column 4, <mark>“to” ('+id('to')+') pairs with “'+target.word+'” ('+target.id+')</mark>.'},
- {op:2,title:'Look up each token’s embedding',text:'Each ID selects a row of eight learned numbers called an <mark>embedding</mark>. The word “to” has ID '+id('to')+', so we copy row '+id('to')+' into position 4 of each sentence. The result has <mark>3 sentences × 6 tokens × 8 features</mark>.'},
- {op:3,i:1,c:3,title:'Add positional embeddings',text:'To encode word order, add the same learned 6 × 8 table to each sentence, cell by cell. This is <mark>broadcasting</mark>. At position 2, we add about '+fmt(pass.emb[1].pos[3],2)+' to feature 4 for “cat”, “dog” and “bird”.'},
- {op:4,i:1,title:'Normalize one token at a time',text:'LayerNorm treats each of the 18 rows <mark>independently</mark>. For “'+animal+'”, the mean is the average of its eight features. The variance is their average squared distance from that mean.'},
- {op:5,title:'Make a query for “to”',text:'A <mark>query</mark> says what a token looks for. For each normalized row, multiply matching values in each weight column and sum the products. Split the eight results into two heads of four.'},
- {op:5,i:1,qkv:'k',title:'Make a key for “'+animal+'”',text:'A <mark>key</mark> is what a query matches against. Multiply the same normalized rows by the key weights. For “'+animal+'”, columns 1–4 form the key for head 1 and columns 5–8 form the key for head 2.'},
- {op:5,i:1,qkv:'v',title:'Make the value that “'+animal+'” can send',text:'A <mark>value</mark> is the information a token can send. Multiply the same normalized rows by the value matrix. For “'+animal+'”, columns 1–4 produce head 1’s value and columns 5–8 produce head 2’s.'},
- {op:6,title:'Score every query against every key',text:'<mark>Transpose the keys</mark> so each key row becomes a column. Take the dot product of the “to” row and the “'+animal+'” column. Divide by √4 = 2 because each head uses four features.'},
- {op:7,k:4,title:'Hide future tokens with a causal mask',text:'When “to” predicts the next word, it can read only the first four tokens. Add <mark>0</mark> to keep a score or <mark>−∞</mark> to block it. Both heads use the same mask.'},
+function makeStory(pass,i,k){
+ const {word,id:tokenId}=pass.input[i],result=pass.output[i],target=result.target
+ const prompt=wordsOf(pass).slice(0,i+1).join(' '),key=pass.input[k].word
+ const attention=h=>pct(pass.blocks[0][i].heads[h].weights[k])
+ const visible=i===0?'can see only itself':i===pass.input.length-1?'can see all six inputs':'can see positions 1 through '+(i+1)
+ return [
+ {op:0,scene:'intro',title:'What comes after “'+word+'”?',text:'Choose a sentence, then click any word in the yellow card. See how the Transformer uses <mark>“'+word+'”</mark>'+(i?' and earlier tokens':' alone')+' to predict the next token. Switch at any step.'},
+ {op:0,title:'Split each sentence into tokens',text:'A tokenizer can split text into characters, parts of words (subwords), or whole words. We use words and periods. In this <mark>batch</mark> of three sentences, click a token to look up its fixed ID.'},
+ {op:1,title:'Shift the answers by one place',text:'Drop the last token in each row to get the inputs. For the targets, drop the first token and slide the rest left. Now in column '+(i+1)+', <mark>“'+word+'” ('+tokenId+') pairs with “'+target.word+'” ('+target.id+')</mark>.'},
+ {op:2,title:'Look up each token’s embedding',text:'Each ID selects a row of eight learned numbers called an <mark>embedding</mark>. For “'+word+'”, copy row '+tokenId+' into position '+(i+1)+'. The result has <mark>3 sentences × 6 tokens × 8 features</mark>.'},
+ {op:3,c:3,title:'Add positional embeddings',text:'To encode word order, add the same learned 6 × 8 table to each sentence, cell by cell. This is <mark>broadcasting</mark>. At position '+(i+1)+', we add '+fmt(pass.emb[i].pos[3],2)+' to feature 4 in all three sentences.'},
+ {op:4,title:'Normalize one token at a time',text:'LayerNorm treats each of the 18 rows <mark>independently</mark>. For “'+word+'”, the mean is the average of its eight features. The variance is their average squared distance from that mean.'},
+ {op:5,title:'Make a query for “'+word+'”',text:'A <mark>query</mark> says what a token looks for. For each normalized row, multiply matching values in each weight column and sum the products. Split the eight results into two heads of four.'},
+ {op:5,qkv:'k',title:'Make a key for “'+word+'”',text:'A <mark>key</mark> is what a query matches against. Multiply the same normalized rows by the key weights. For “'+word+'”, columns 1–4 form the key for head 1 and columns 5–8 form the key for head 2.'},
+ {op:5,qkv:'v',title:'Make the value that “'+word+'” can send',text:'A <mark>value</mark> is the information a token can send. Multiply the same normalized rows by the value matrix. For “'+word+'”, columns 1–4 produce head 1’s value and columns 5–8 produce head 2’s.'},
+ {op:6,title:'Score every query against every key',text:'<mark>Transpose the keys</mark> so each key row becomes a column. Take the dot product of the “'+word+'” query row and the “'+key+'” key column. Divide by √4 = 2 because each head uses four features.'},
+ {op:7,title:'Hide future tokens with a causal mask',text:'At position '+(i+1)+', “'+word+'” '+visible+'. Add <mark>0</mark> to keep a score or <mark>−∞</mark> to block it. Both heads use the same mask.'},
  {op:8,title:'Turn scores into attention weights',text:'Apply <mark>softmax</mark> across each row. Subtract the largest score for numerical stability, raise e to each result, then divide by the sum. Blocked positions get zero weight.'},
- {op:9,term:1,title:'What does “'+animal+'” contribute?',text:'Turn the six weights for “to” into a column. Head 1 gives “'+animal+'” <mark>'+attention(0)+'</mark> of its attention. Multiply all four “'+animal+'” values by that weight.'},
- {op:9,title:'Mix the visible values',text:'Repeat for every value, then <mark>add down each column</mark>. The two future tokens contribute zero. This gives “to” four new features in head 1.'},
- {op:9,h:1,compare:true,title:'Compare the two attention heads',text:'Each head uses its own queries, keys and values. Head 1 gives “'+animal+'” '+attention(0)+' of its attention. Head 2 gives it <mark>'+attention(1)+'</mark>. Compare how each head distributes the remaining weight.'},
+ {op:9,term:k,title:'What does “'+key+'” contribute?',text:'Turn the six weights for “'+word+'” into a column. Head 1 gives “'+key+'” <mark>'+attention(0)+'</mark> of its attention. Multiply all four “'+key+'” values by that weight.'},
+ {op:9,title:'Mix the visible values',text:'Multiply each value by its attention weight, then <mark>add down each column</mark>. '+(i===pass.input.length-1?'All six inputs are visible.':'Future tokens contribute zero.')+' This gives “'+word+'” four new features in head 1.'},
+ {op:9,h:1,compare:true,title:'Compare the two attention heads',text:'Each head uses its own queries, keys and values. For “'+word+'”, head 1 gives “'+key+'” '+attention(0)+' of its attention. Head 2 gives it <mark>'+attention(1)+'</mark>. '+(i===0?'Only the first token is visible, but the values differ.':'Compare the two mixes below.')},
  {op:10,title:'Join both heads and project',text:'Place the two four-number mixes side by side. Multiply the <mark>eight joined features</mark> by the output matrix. This lets each feature of the attention update use both heads.'},
- {op:11,title:'Add the first shortcut',text:'The <mark>residual connection</mark> saved the block input before LayerNorm. Add the attention update to it, one cell at a time. Follow the eight features of “to” across the three tensors.'},
+ {op:11,title:'Add the first shortcut',text:'The <mark>residual connection</mark> saved the block input before LayerNorm. Add the attention update to it, one cell at a time. Follow the eight features of “'+word+'” across the three tensors.'},
  {op:12,title:'Normalize the updated rows',text:'Each row now carries context from attention. A second <mark>LayerNorm</mark> uses its own learned scale and bias. The feed-forward network (MLP) will process each row independently.'},
- {op:13,term:0,title:'Follow one feature into a neuron',text:'The MLP expands each row from 8 features to 16 neurons. One connection uses <mark>one learned weight</mark>. Multiply feature 1 of “to” by the first weight for neuron 1.'},
+ {op:13,term:0,title:'Follow one feature into a neuron',text:'The MLP expands each row from 8 features to 16 neurons. One connection uses <mark>one learned weight</mark>. Multiply feature 1 of “'+word+'” by the first weight for neuron 1.'},
  {op:13,title:'Compute all 16 neurons',text:'Add all eight products and the neuron’s <mark>bias</mark>, a learned number. Each of the 16 neurons has its own weight column and bias. All 18 token rows share them.'},
- {op:14,c:1,title:'Pass the result through ReLU',text:'<mark>ReLU</mark> keeps positive numbers and replaces negative ones with zero. Compare neurons 1 and 2 for “to”. This nonlinear step lets the MLP learn more complex patterns.'},
+ {op:14,c:1,title:'Pass the result through ReLU',text:'<mark>ReLU</mark> keeps positive numbers and replaces negative ones with zero. Compare neurons 1 and 2 for “'+word+'”. This nonlinear step lets the MLP learn more complex patterns.'},
  {op:15,title:'Project back to eight features',text:'Each output feature combines all 16 activations using a new weight column and bias. The <mark>MLP update</mark> now has the same shape as the saved row.'},
  {op:16,title:'Add the second shortcut',text:'Add the MLP update to the rows saved after the first shortcut. That completes <mark>one Transformer block</mark>. In a deeper model these rows would enter the next block.'},
- {op:17,title:'Normalize the final rows',text:'This model has one block. A <mark>final LayerNorm</mark> prepares each row for prediction. The row for “to” now reflects the context in “'+prompt+'”.'},
- {op:18,title:'Give each possible next token a score',text:'Each vocabulary token has a weight column. Its dot product with the “to” row gives a raw score called a <mark>logit</mark>. Follow the target “'+target.word+'”, token ID '+target.id+'.'},
- {op:19,title:'Which token comes next?',text:'Now <mark>softmax</mark> runs across the 28 vocabulary tokens in a row. At “to”, the highest probability goes to “'+result.best+'”. All 28 probabilities together add up to 100%.'},
+ {op:17,title:'Normalize the final rows',text:'This model has one block. A <mark>final LayerNorm</mark> prepares each row for prediction. The row for “'+word+'” now reflects the context in “'+prompt+'”.'},
+ {op:18,title:'Give each possible next token a score',text:'Each vocabulary token has a weight column. Its dot product with the “'+word+'” row gives a raw score called a <mark>logit</mark>. Follow the target “'+target.word+'”, token ID '+target.id+'.'},
+ {op:19,title:'Which token comes next?',text:'Now <mark>softmax</mark> runs across the 28 vocabulary tokens in a row. After “'+word+'”, “'+result.best+'” has the highest probability. '+(result.best===target.word?'All 28 probabilities together add up to 100%.':'The actual target is “'+target.word+'”. Its probability determines the loss.')},
  {op:20,title:'Measure the error with cross-entropy',text:'Look up each <mark>true target</mark> from step 3, even when the model guessed wrong. Take the negative natural log of its probability. Higher probability means smaller loss.'},
  {op:21,title:'Average the 18 token losses',text:'Every input position has a next-token target. Add all six losses per sentence, then divide the combined total by <mark>3 × 6 = 18</mark>. This gives one loss for the batch.'},
- {op:21,scene:'end',title:'You’ve completed a forward pass',text:'The model used “'+prompt+'” to predict <mark>“'+result.best+'”</mark>. '+(result.best===target.word?'That matches the target.':'The target was “'+target.word+'”, so its probability determines the loss.')+' During training, backpropagation computes gradients from the batch loss and an optimizer updates the weights.'}
+ {op:21,scene:'end',title:'You’ve completed a forward pass',text:'The model used “'+prompt+'” to predict <mark>'+(result.best==='.'?'a period':'“'+result.best+'”')+'</mark>. '+(result.best===target.word?'That matches the target.':'The target was “'+target.word+'”, so its probability determines the loss.')+' During training, backpropagation computes gradients from the batch loss and an optimizer updates the weights.'}
 ]
 }
 function illustration(end){
- const result=pass.output[3],prefix=wordsOf(pass).slice(0,3).join(' ')
- const prediction=pct(Math.max(...result.probs))
- const actual=result.best===result.target.word?'':' · Target “'+result.target.word+'” '+pct(result.p)
- return '<div class="stage"><div class="chalk">'+(end?'The model’s prediction':'Predict the next word')+'</div>'+
- '<div class="phrase">'+prefix+' <b>to</b> <strong>'+(end?result.best:'?')+'</strong></div>'+
+ const result=pass.output[f.i],prefix=wordsOf(pass).slice(0,f.i).join(' ')
+ const word=pass.input[f.i].word
+ const prediction=predictionPercent(Math.max(...result.probs),f.i)
+ const actual=result.best===result.target.word?'':' · Target “'+result.target.word+'” '+predictionPercent(result.p,f.i)
+ return '<div class="stage"><div class="chalk">'+(end?'The model’s prediction':'Predict the next token')+'</div>'+
+ '<div class="phrase">'+(prefix?prefix+' ':'')+'<b>'+word+'</b> <strong>'+(end?result.best:'?')+'</strong></div>'+
  (end?'<p>'+prediction+' probability'+actual+'</p><p>Token loss '+num(result.loss)+' &nbsp; · &nbsp; Batch loss '+num(avgBatch())+'</p>':'<p>3 sentences &nbsp; · &nbsp; 1 block &nbsp; · &nbsp; 2 heads</p>')+'</div>'
 }
 function dictionary(column){
  const focus=batch.map(p=>p.raw[column].word)
- const words=[...focus,'eat','likes','to'].sort()
+ const words=[...new Set([...focus,'eat','likes','to','bird','cat','dog'])].slice(0,6).sort()
  const rows=words.map(word=>'<div class="entry'+(word===focus[selected]?' match':'')+'">'+
   '<dt>'+word+'</dt><dd>'+id(word)+'</dd></div>').join('')
  return '<section class="dictionary"><h3>Dictionary</h3><dl>'+rows+'</dl></section>'
@@ -1317,7 +1337,7 @@ function lookupBoard(i){
 }
 function board({op,i,k,c,qkv,term,compare}){
  switch(op){
-  case 0:return lookupBoard(i)
+  case 0:return lookupBoard(tokenIndex)
   case 1:return shiftBoard(i)
   case 2:return embeddingBoard(i)
   case 3:return positionBoard(i,c)
@@ -1337,28 +1357,43 @@ function board({op,i,k,c,qkv,term,compare}){
 function ribbon(intro){
  const max=Math.max(.0001,...batch.flatMap(p=>tensor(p).flat()).filter(Number.isFinite).map(Math.abs))
  batch.forEach((p,n)=>{
-  const card=el('sample'+n)
-  card.setAttribute('aria-pressed',String(n===selected))
-  const words=p.input.map(({word},i)=>{
-   if(f.op>=6&&f.op<=9&&n===selected&&i===f.k)return '<mark class="keyWord">'+word+'</mark>'
-   if((f.op===1||f.op>=20)&&n===selected&&i===f.i+1)return '<mark class="answer">'+word+'</mark>'
-   if(n===selected&&i===f.i)return '<mark>'+word+'</mark>'
-   return word
-  })
-  const phrase=intro?words.slice(0,4).join(' ')+' …':words.join(' ')+'.'
-  card.innerHTML='<span><b>'+(n+1)+'</b> '+phrase+'</span>'+(intro?'':heat(p,n,max))
+  const card=el('sample'+n),active=n===selected
+  card.setAttribute('data-selected',String(active))
+  card.setAttribute('aria-label','Sentence '+(n+1)+(active?', choose a token':''))
+  const number='<b aria-hidden="true">'+(n+1)+'</b> '
+  const map=intro?'':heat(p,n,max)
+  if(!active){
+   card.innerHTML='<button type="button" class="chooseSentence">'+number+wordsOf(p).join(' ')+'.</button>'+map
+   return
+  }
+  const tokens=p.raw.map(({word},j)=>{
+   const period=j===p.input.length
+   const target=(f.op===1||f.op>=20||tokenIndex===p.input.length)&&j===f.i+1
+   const key=f.op>=6&&f.op<=9&&j===f.k
+   const style=j===f.i?'tracked':target?'answer':key?'keyWord':''
+   const label=period?' aria-label="Period, target of '+p.input[j-1].word+'"':''
+   return (j&&!period?' ':'')+'<button type="button" class="token '+style+'" data-token="'+j+'" aria-pressed="'+(j===tokenIndex)+'"'+label+'>'+word+'</button>'
+  }).join('')
+  card.innerHTML='<span class="words">'+number+tokens+'</span>'+map
  })
 }
-const stories=batch.map(makeStory)
-let index=0,selected=0,f,pass
+let index=0,selected=0,tokenIndex=3,f,pass,story
 function draw(){
  pass=batch[selected]
- const story=stories[selected],page=story[index],end=index===story.length-1
- f={i:3,h:0,k:1,c:0,qkv:'q',...page}
+ // The period is the last target, so its prediction comes from the last input.
+ const i=Math.min(tokenIndex,pass.input.length-1)
+ const weights=pass.blocks[0][i].heads[0].weights
+ const k=weights.indexOf(Math.max(...weights))
+ story=makeStory(pass,i,k)
+ const page=story[index],end=index===story.length-1
+ f={i,k,h:0,c:0,qkv:'q',...page}
  el('count').textContent='Step '+(index+1)+' of '+story.length
  el('progress').style.width=(index+1)/story.length*100+'%'
  el('title').textContent=page.title
  el('text').innerHTML=page.text
+ if(tokenIndex===pass.input.length){
+  el('text').innerHTML+=' The period is a target only, predicted from <mark>“'+pass.input[i].word+'”</mark>.'
+ }
  el('ops').className=page.scene?'blackboard':''
  el('ops').innerHTML=page.scene?illustration(end):board(f)
  ribbon(page.scene==='intro')
@@ -1369,14 +1404,22 @@ function draw(){
  el('next').innerHTML=(end?'Start again':'Next')+' <span aria-hidden="true">'+(end?'↻':'→')+'</span>'
  if(parent!==window)parent.postMessage({type:'transformer-lesson-progress',finished:end},location.origin)
 }
-batch.forEach((_,n)=>el('sample'+n).addEventListener('click',()=>{
- if(selected===n)return
- selected=n
- draw()
-}))
+batch.forEach((_,n)=>{
+ const card=el('sample'+n)
+ card.addEventListener('click',event=>{
+  if(n===selected){
+   const token=event.target.closest('[data-token]')
+   if(!token||Number(token.dataset.token)===tokenIndex)return
+   tokenIndex=Number(token.dataset.token)
+  }else{
+   selected=n
+  }
+  draw()
+  card.querySelector('button[aria-pressed="true"]').focus({preventScroll:true})
+ })
+})
 function move(delta){
- const count=stories[selected].length
- index=Math.max(0,index+delta)%count
+ index=Math.max(0,index+delta)%story.length
  draw()
  if(index===0&&delta<0)el('next').focus({preventScroll:true})
  if(document.documentElement.scrollTop>0)window.scrollTo(0,0)

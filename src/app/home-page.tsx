@@ -5,7 +5,7 @@ import { memo, useEffect, useMemo, useState, useSyncExternalStore } from "react"
 import { experimentalLessons, selectExperiments } from "@/lib/experimental-lessons";
 import { useLearningProgress } from "@/lib/learning-progress-store";
 
-import localFont from "next/font/local";
+import { groundsFonts } from "./grounds-brand";
 import { ArrowRightIcon, ChevronDownIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { CatalogFooter, CatalogHeader } from "./catalog/header";
 import { FeaturedLesson } from "./catalog/featured-lesson";
@@ -17,10 +17,6 @@ import {
   type PackedHomeCatalogue,
   type HomePlaygroundCard,
 } from "@/lib/home-catalogue";
-
-// Production accepts 16-character content hashes for Next font names.
-const nunito = localFont({ src: "./catalog/fade5791d7a66f22.woff2", weight: "200 1000", variable: "--catalog-body" });
-const caveat = localFont({ src: "./catalog/1c1cfd990e0a8458.woff2", weight: "700", variable: "--catalog-chalk" });
 
 type HomePageProps = {
   catalogue: PackedHomeCatalogue;
@@ -161,7 +157,7 @@ export function HomePage({
   }
 
   return (
-    <main id="grounds" className={nunito.variable + " " + caveat.variable}>
+    <main id="grounds" className={groundsFonts}>
       <div className="catalog-wrap">
         <CatalogHeader available={totalAvailable} />
         <div className="catalog-layout">

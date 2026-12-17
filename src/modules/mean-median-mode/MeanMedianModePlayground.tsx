@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { groundsFonts, GroundsStar } from "@/app/grounds-brand";
 import { LessonTest, TestInvitation } from "@/components/lesson-test/lesson-test";
 import { meanMedianModeTestBank } from "./test-bank";
 import { NumberLinePoint, useNumberLineLayout } from "@/components/learning-page/number-line-controls";
@@ -30,7 +31,7 @@ function DatasetChart({ points, analysis, selectedId, onSelect, onMove, target }
   onSelect: (id: string) => void; onMove: (id: string, value: number) => void;
 }) {
   const { trackRef, width, lanes, laneHeight } = useNumberLineLayout(points, 46, 800);
-  const chartHeight = Math.max(100, lanes.count * laneHeight + 16);
+  const chartHeight = Math.max(86, lanes.count * laneHeight + 16);
   const markers = [
     { label: "Mean", values: [analysis.mean], color: colors.mean },
     { label: "Median", values: [analysis.median], color: colors.median },
@@ -38,7 +39,7 @@ function DatasetChart({ points, analysis, selectedId, onSelect, onMove, target }
   ];
   return (
     <section aria-label="Interactive dataset and summary number lines">
-      <DatasetHeading />
+      <DatasetHeading showHand />
       <div className={styles.plotFrame}>
         <div ref={trackRef} className={styles.plot} style={{ height: chartHeight + (target !== undefined ? 24 : 0) }}>
           <div className={styles.axis} />
@@ -102,7 +103,7 @@ function TypicalExperiment({ experiment, points, preset, prediction, explanation
       </>}
       {complete && <ExperimentResult>{experiment.takeaway}</ExperimentResult>}
       {complete && <ExperimentButton arrow onClick={onNext}>Try another dataset</ExperimentButton>}
-      <TestInvitation bank={meanMedianModeTestBank} onOpen={onTest} appearance="secondary" />
+      <TestInvitation bank={meanMedianModeTestBank} onOpen={onTest} appearance="classroom" />
     </ExperimentRail>;
 }
 
@@ -133,35 +134,37 @@ export function MeanMedianModePlayground() {
     window.history.pushState(null, "", url.pathname + url.search + url.hash);
     window.dispatchEvent(new Event(testNavigationEvent));
   }
-  return <><LearningPage title="Mean, Median & Mode" subtitle="Nine students took a quiz. How much can one score change the class average?"
-    eyebrow="Lesson 1 · Guided discovery"
+  return <><LearningPage title={<>Mean, Median &amp; <span>Mode</span></>} subtitle="Nine students took a quiz. How much can one score change the class average?"
+    classroom={{ fonts: groundsFonts, mark: <GroundsStar /> }}
     rail={<TypicalExperiment experiment={experiment} points={points} preset={preset} prediction={prediction} explanation={explanation} onPredict={(id) => {
       setPrediction(id); setExplanation(null); setPoints(pointsForPreset(preset)); setSelectedId(preset.id === "repeated-peak" ? "point-1" : "point-9");
     }} onExplain={setExplanation} onNext={() => reset(typicalPresets[(typicalPresets.findIndex((item) => item.id === preset.id) + 1) % typicalPresets.length]!)} onTest={() => showTest(true)} />}>
         <LessonToolbar scenarios={typicalPresets} selectedId={preset.id}
-      onSelect={(id) => reset(typicalPresets.find((item) => item.id === id)!)} onReset={() => reset()} />
-        <div className={styles.chart}>
+          onSelect={(id) => reset(typicalPresets.find((item) => item.id === id)!)} onReset={() => reset()} />
+        <div className={styles.workspace}>
           <Scoreboard points={points} start={start} current={analysis} startingScores={preset.values}
             prompt={prediction ? `Move ${experiment.pointLabel} to ${experiment.target}` : "What’s a typical score?"} />
+        </div>
+        <div className={styles.dataset}>
           <DatasetChart target={prediction && !isExperimentDataset(points, preset, experiment) ? experiment.target : undefined}
             points={points} analysis={analysis} selectedId={selectedId} onSelect={setSelectedId} onMove={move} />
+          <PointValueEditor label={selected.label} value={selected.value} helpId="dataset-keyboard-help" onChange={(value) => move(selectedId, value)} />
+          <section className={styles.sorted} aria-label="Sorted values">
+            <h2>Sorted values</h2>
+            <ol>{sorted.map((point, index) => <li key={point.id} data-middle={index === Math.floor(points.length / 2)} data-mode={analysis.modeValues.includes(point.value)} aria-label={`${point.label}: ${point.value}${index === Math.floor(points.length / 2) ? ", middle value" : ""}`}>{point.value}</li>)}</ol>
+          </section>
+          <details key={preset.id} className={sharedStyles.evidence}>
+            <summary>Show the math</summary>
+            <p className={sharedStyles.math}>{points.map(point => point.value).join(" + ")} = {analysis.sum}</p>
+            <Summaries analysis={analysis} />
+            {start.sum !== analysis.sum && <p>
+              The total {analysis.sum > start.sum ? "rose" : "fell"} by {Math.abs(analysis.sum - start.sum)}.
+              {" "}Spread that change across {analysis.count} students and the mean {analysis.sum > start.sum ? "rises" : "falls"} by{" "}
+              {Math.abs(analysis.sum - start.sum) % analysis.count !== 0 && "about "}
+              {formatValue(Math.abs(start.mean - analysis.mean))} {Math.abs(analysis.sum - start.sum) === analysis.count ? "point" : "points"}.
+            </p>}
+          </details>
         </div>
-        <PointValueEditor label={selected.label} value={selected.value} helpId="dataset-keyboard-help" onChange={(value) => move(selectedId, value)} />
-        <section className={styles.sorted} aria-label="Sorted values">
-          <div><h2>Sorted values <span>({analysis.count} points)</span></h2><p>The outline marks the middle score.</p></div>
-          <ol>{sorted.map((point, index) => <li key={point.id} data-middle={index === Math.floor(points.length / 2)} data-mode={analysis.modeValues.includes(point.value)} aria-label={`${point.label}: ${point.value}${index === Math.floor(points.length / 2) ? ", middle value" : ""}`}><span>{point.value}</span><small>{point.label}</small></li>)}</ol>
-        </section>
-        <details key={preset.id} className={sharedStyles.evidence}>
-          <summary>Show the math</summary>
-          <p className={sharedStyles.math}>{points.map(point => point.value).join(" + ")} = {analysis.sum}</p>
-          <Summaries analysis={analysis} />
-          {start.sum !== analysis.sum && <p>
-            The total {analysis.sum > start.sum ? "rose" : "fell"} by {Math.abs(analysis.sum - start.sum)}.
-            {" "}Spread that change across {analysis.count} students and the mean {analysis.sum > start.sum ? "rises" : "falls"} by{" "}
-            {Math.abs(analysis.sum - start.sum) % analysis.count !== 0 && "about "}
-            {formatValue(Math.abs(start.mean - analysis.mean))} {Math.abs(analysis.sum - start.sum) === analysis.count ? "point" : "points"}.
-          </p>}
-        </details>
         <p className={sharedStyles.liveUpdate} role="status" aria-live="polite" aria-atomic="true">Mean {analysis.mean.toFixed(1)}; median {formatValue(analysis.median)}; {analysis.modeValues.length ? `mode ${analysis.modeValues.join(", ")}, each appearing ${analysis.modeFrequency} times` : "no mode: no values repeat"}.</p>
   </LearningPage>{testing && <LessonTest bank={meanMedianModeTestBank} onClose={() => showTest(false)} />}</>;
 }

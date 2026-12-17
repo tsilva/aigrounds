@@ -19,12 +19,13 @@ export function LessonJourneyProvider({ lessons, children }: { lessons: readonly
   return <JourneyContext value={{ slug, pathId: path?.id, lessons }}>{children}</JourneyContext>;
 }
 
-export function LessonJourneyIntro() {
+export function LessonJourneyIntro({ compact = false }: { compact?: boolean }) {
   const journey = useContext(JourneyContext);
   if (!journey) return null;
   const { slug, lessons, pathId } = journey;
   const group = getLessonGroup(slug);
   const path = getLessonPath(slug, pathId);
+  if (compact) return path && <span>{path.title} · Lesson {path.lessons.indexOf(canonicalLessonSlug(slug)) + 1} of {path.lessons.length}</span>;
   const prerequisites = lessonPrerequisites[slug] ?? lessonPrerequisites[canonicalLessonSlug(slug)] ?? [];
   const chapter = group?.chapters.findIndex(item => item === slug) ?? -1;
   return <section aria-label="Your learning path" className="mb-6 border-b border-[#dfe4f4] pb-5 text-sm text-[#536487]">

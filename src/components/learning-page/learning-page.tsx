@@ -1,32 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowPathIcon, ArrowRightIcon, ChatBubbleLeftRightIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
+import { ArrowPathIcon, ArrowRightIcon, ChatBubbleLeftRightIcon, CheckCircleIcon, HandRaisedIcon } from "@heroicons/react/24/outline";
 import { useId, useState, type CSSProperties, type ReactNode, type Ref } from "react";
 import { useOpenPlaygroundAssistant } from "@/lib/playground-assistant-context";
 import { LessonJourneyIntro, TransferCompletion } from "@/components/curriculum/lesson-journey";
 import styles from "./learning-page.module.css";
 
-export function LearningPage({ title, subtitle, children, rail, eyebrow = "Guided discovery" }: {
-  title: string;
+export function LearningPage({ title, subtitle, children, rail, classroom, eyebrow = "Guided discovery" }: {
+  title: ReactNode;
+  classroom?: { fonts: string; mark: ReactNode };
   subtitle: string;
   children: ReactNode;
   rail: ReactNode;
   eyebrow?: string;
 }) {
-  return <main className={styles.page}>
+  return <main className={classroom ? `${styles.page} ${styles.classroom} ${classroom.fonts}` : styles.page}>
     <nav className={styles.nav} aria-label="Playground navigation">
-      <Link href="/" aria-label="AI Grounds home">AI Grounds</Link>
+      <Link href="/" aria-label="AI Grounds home">{classroom?.mark}AI Grounds</Link>
+      {classroom && <LessonJourneyIntro compact />}
       <Link href="/" className={styles.allLessons}>← All lessons</Link>
     </nav>
     <div className={styles.layout}>
       <div className={styles.workbench}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>{eyebrow}</p>
+          {!classroom && <p className={styles.eyebrow}>{eyebrow}</p>}
           <h1>{title}</h1><p>{subtitle}</p>
         </header>
         {children}
-        <div className={styles.journey}><LessonJourneyIntro /></div>
+        {!classroom && <div className={styles.journey}><LessonJourneyIntro /></div>}
       </div>
       {rail}
     </div>
@@ -61,8 +63,8 @@ export function LessonToolbar({ scenarios, selectedId, onSelect, onReset, disabl
   </div>;
 }
 
-export function DatasetHeading() {
-  return <div className={styles.chartHeading}><h2>Your dataset</h2><span>Drag a dot to change its value</span></div>;
+export function DatasetHeading({ showHand = false }: { showHand?: boolean }) {
+  return <div className={styles.chartHeading}><h2>Your dataset</h2><span>{showHand && <HandRaisedIcon aria-hidden="true" />}Drag a dot to change its value</span></div>;
 }
 
 export function PointValueEditor({ label, value, helpId, onChange, inputRef, inputId }: {

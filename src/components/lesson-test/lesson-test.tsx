@@ -14,13 +14,21 @@ function subscribeDesktop(notify: () => void) {
   media.addEventListener("change", notify);
   return () => media.removeEventListener("change", notify);
 }
-export function TestInvitation({ bank, onOpen, appearance = "secondary" }: { bank: TestBank; onOpen: () => void; appearance?: "primary" | "secondary" }) {
+export function TestInvitation({ bank, onOpen, appearance = "secondary" }: { bank: TestBank; onOpen: () => void; appearance?: "primary" | "secondary" | "classroom" }) {
   const { history } = useTestProgress(bank);
   return <section className={styles.invitation} data-appearance={appearance} aria-label="Lesson test">
-    <h3>{history.passedAt ? <><CheckCircleIcon aria-hidden="true" />Test passed · 100%</> : appearance === "secondary" ? "Ready to check your understanding?" : "Take the test"}</h3>
-    <p>{bank.objectives.length * questionsPerObjective} questions · Get every first answer correct to pass.</p>
+    {appearance === "classroom" && (
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="5" y="7" width="31" height="37" rx="5" fill="#fff" />
+        <path d="M12 4v6m8-6v6m8-6v6M12 17h15m-15 7h10m-10 7h5" />
+        <path d="m22 33 17-18q2-2 4 0l2 2q2 2 0 4L28 39l-9 3Z" fill="#ffdf64" />
+        <path d="m36 18 6 6M22 33l6 6" />
+      </svg>
+    )}
+    <h3>{history.passedAt ? <><CheckCircleIcon aria-hidden="true" />Test passed · 100%</> : appearance !== "primary" ? "Ready to check your understanding?" : "Take the test"}</h3>
+    <p>{bank.objectives.length * questionsPerObjective} questions{appearance !== "classroom" && " · Get every first answer correct to pass."}</p>
     <button type="button" className={styles.primary} onClick={onOpen}>
-      {history.passedAt ? "Take test again" : appearance === "secondary" ? "Take lesson test" : "Take the test"}<ArrowRightIcon aria-hidden="true" />
+      {history.passedAt ? "Take test again" : appearance !== "primary" ? "Take lesson test" : "Take the test"}<ArrowRightIcon aria-hidden="true" />
     </button>
   </section>;
 }

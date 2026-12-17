@@ -24,14 +24,6 @@ test("OCR worker pins the exact WASM binary only in R2 builds", t => {
   }
 });
 
-test("the optimized classroom illustration uses the hash of its source", () => {
-  const view = readFileSync("src/modules/mean-median-mode/Scoreboard.tsx", "utf8");
-  const match = view.match(/src="(\/lesson-assets\/classroom\.([a-f0-9]{16})\.png)"/);
-  assert.ok(match, "expected the same-origin classroom illustration");
-  const contents = readFileSync("public" + match[1]);
-  assert.equal(createHash("sha256").update(contents).digest("hex").slice(0, 16), match[2]);
-});
-
 test("the owner receipt is scoped to this repository and the successful storage attempt", () => {
   const workflow = readFileSync(".github/workflows/public-asset-receipt.yml", "utf8");
   assert.ok(workflow.includes('run-name: R2 ${{ inputs.run_id }}-${{ inputs.attempt }} ${{ inputs.manifest }}'));
@@ -43,16 +35,18 @@ test("the owner receipt is scoped to this repository and the successful storage 
   assert.doesNotMatch(workflow, /actions\/checkout|id-token: write/);
 });
 
-test("homepage assets use the supported Next font names and same-origin lesson artwork", () => {
-  const fonts = readFileSync("src/app/home-page.tsx", "utf8");
-  const names = [...fonts.matchAll(/src: "\.\/catalog\/([a-f0-9]{16})\.woff2"/g)];
+test("the homepage and first lesson share hashed fonts and same-origin chalkboard artwork", () => {
+  const brand = readFileSync("src/app/grounds-brand.tsx", "utf8");
+  const names = [...brand.matchAll(/src: "\.\/catalog\/([a-f0-9]{16})\.woff2"/g)];
   assert.equal(names.length, 2);
   for (const [, hash] of names) {
     const bytes = readFileSync("src/app/catalog/" + hash + ".woff2");
     assert.equal(createHash("sha256").update(bytes).digest("hex").slice(0, 16), hash);
   }
-  const feature = readFileSync("src/app/catalog/featured-lesson.tsx", "utf8");
-  const art = feature.match(/src="(\/lesson-assets\/chalkboard\.([a-f0-9]{16})\.webp)"/);
+  for (const view of ["src/app/catalog/featured-lesson.tsx", "src/modules/mean-median-mode/Scoreboard.tsx"]) {
+    assert.match(readFileSync(view, "utf8"), /<ChalkboardArt\b/);
+  }
+  const art = brand.match(/src="(\/lesson-assets\/chalkboard\.([a-f0-9]{16})\.webp)"/);
   assert.ok(art);
   assert.equal(createHash("sha256").update(readFileSync("public" + art[1])).digest("hex").slice(0, 16), art[2]);
   assert.doesNotMatch(readFileSync("src/app/catalog.css", "utf8"), /url\([^)]*chalkboard/);

@@ -1,6 +1,10 @@
 # Learning-page design system
 
-This is the canonical visual and layout scheme for curriculum playgrounds and material playground redesigns. Experimental lessons may use their own layouts and interactions in a separate section at the bottom of the catalog. The approved playful lesson and matching quiz references are in `src/modules/mean-median-mode/design/accepted-mockup.png` and `accepted-quiz-mockup.png`. They establish the visual language for every lesson and quiz; mathematical geometry must always come from the engine, not raster references.
+This is the canonical visual and layout scheme for curriculum playgrounds and material playground redesigns. Experimental lessons may use their own layouts and interactions in a separate section at the bottom of the catalog. The default playful lesson and matching quiz references are in `src/modules/mean-median-mode/design/playful-mockup.png` and `accepted-quiz-mockup.png`. They establish the visual language for every lesson and quiz; mathematical geometry must always come from the engine, not raster references.
+
+## Lesson 1 classroom variant
+
+Mean, Median & Mode opts into the shared classroom presentation in `LearningPage`. Its reference is `src/modules/mean-median-mode/design/accepted-mockup.png`. Use the homepage’s Nunito and Caveat, star, warm ivory canvas, yellow actions and illustrated chalkboard. Show the current learning path and position in the navigation. The white dataset panel groups the number line, value editor, sorted scores and optional math. Keep the dotted lavender experiment rail, outlined test action and one yellow Guide action. Other lessons and the quiz keep the default presentation below.
 
 ## Shared implementation
 

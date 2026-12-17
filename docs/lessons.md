@@ -18,9 +18,9 @@ In **Transformer Forward Pass**, choose a sentence at the top, then click a word
 
 ## Guided experiments
 
-The Mean, Median & Mode lab pairs a live dataset workspace with guided predict → try → explain experiments. Its playful presentation uses larger type and drag handles, raised scenario controls, and clear selected predictions; the number line and summary markers still share the exact 0–100 scale. Learning-path context follows the workspace, and the AI Guide remains in the experiment rail. Drag individual points, use the keyboard or an exact value field, and compare aligned summary markers, sorted values, and calculations. The built-in experiments work independently of the optional AI Guide.
+The Mean, Median & Mode lab pairs a live dataset workspace with guided predict → try → explain experiments. The illustrated chalkboard shows the class statistics. The title bar shows your position in the selected learning path. The number line and summary markers share the same 0–100 scale, and the AI Guide remains in the experiment rail. Drag individual points, use the keyboard or an exact value field, and compare aligned summary markers, sorted values, and calculations. The built-in experiments work independently of the optional AI Guide.
 
-All published curriculum lessons use the approved playful shared shell: right-aligned lesson navigation, larger headings and summaries, raised scenario and exercise controls, and a lavender experiment rail. Learning-path context follows the workspace. Shared number-line controls use wider collision spacing and taller lanes for the larger handles, preserving each numeric position and lesson-specific evidence. Quiz presentation uses the same design; the first curriculum lesson and the experimental Transformer lesson have question banks.
+All published curriculum lessons use the approved playful shared shell: right-aligned lesson navigation, larger headings and summaries, raised scenario and exercise controls, and a lavender experiment rail. Outside Lesson 1, learning-path context follows the workspace. Shared number-line controls use wider collision spacing and taller lanes for the larger handles, preserving each numeric position and lesson-specific evidence. Quiz presentation uses the same design; the first curriculum lesson and the experimental Transformer lesson have question banks.
 
 ### Lesson tests
 

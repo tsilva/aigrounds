@@ -7,15 +7,16 @@
   "promptPath": "src/modules/mean-median-mode/design/imagegen-prompt.md",
   "sourceGeneratedImagePath": "src/modules/mean-median-mode/design/accepted-mockup.png",
   "designSystem": "DESIGN_SYSTEM.md",
-  "approval": "User selected the first number-line playground mockup and requested implementation for the ground and matching quiz.",
+  "approval": "The second classroom mockup was selected for Lesson 1. The existing quiz remains unchanged.",
   "approvedRefinements": [
-    "Use the first number-line version; do not substitute the later vertical-drag tile proposal.",
-    "Exact chart positions, endpoint bounds and collision packing come from the existing engine, not raster coordinates.",
-    "Opt into the shared playful presentation for this lesson; preserve other lessons and all existing experiments.",
-    "Keep one Guide CTA in the experiment rail; use a secondary outlined lesson-test action.",
-    "Use the matching quiz visual style while retaining authored question content, rotation, native inputs, first-answer scoring and saved progress.",
-    "Preserve learning-path context below the workbench. Per the subsequent user annotation, remove the continuation footer below the Guide from all lessons."
+    "Use the homepage star, fonts and illustrated chalkboard. Show the selected path and current lesson in the navigation.",
+    "Compute point positions, marker locations, collision lanes and statistics from the dataset. Raster coordinates are illustrative.",
+    "Keep the existing three experiments, keyboard shortcuts, reset, score editing, sorted values, math, test and Guide.",
+    "Use the classroom variant only for the first lesson. Preserve the shared quiz and default lesson presentation."
   ],
   "quizMockupPath": "src/modules/mean-median-mode/design/accepted-quiz-mockup.png",
-  "quizSourceGeneratedImagePath": "src/modules/mean-median-mode/design/accepted-quiz-mockup.png"
+  "quizSourceGeneratedImagePath": "src/modules/mean-median-mode/design/accepted-quiz-mockup.png",
+  "generator": "OpenAI ImageGen",
+  "sha256": "0c1b78061ab995ee2ddf48483922d63fe2fbb36a8c06ef45f337f9d0cd4820cc",
+  "sharedDefaultReference": "src/modules/mean-median-mode/design/playful-mockup.png"
 }

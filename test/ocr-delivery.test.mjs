@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, symlinkSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -24,15 +24,16 @@ test("OCR worker pins the exact WASM binary only in R2 builds", t => {
   }
 });
 
-test("the owner receipt is scoped to this repository and the successful storage attempt", () => {
-  const workflow = readFileSync(".github/workflows/public-asset-receipt.yml", "utf8");
-  assert.ok(workflow.includes('run-name: R2 ${{ inputs.run_id }}-${{ inputs.attempt }} ${{ inputs.manifest }}'));
-  assert.ok(workflow.includes('"$GITHUB_REPOSITORY_ID" == 1176162073'));
-  assert.ok(workflow.includes('api="repos/tsilva/aigrounds/actions/runs/$RELEASE"'));
-  assert.ok(workflow.includes('"$attempt" == "$EXPECTED_ATTEMPT"'));
-  assert.match(workflow, /Publish and verify immutable storage"[\s\S]*?\.conclusion == "success"/);
-  assert.ok(workflow.includes('name="public-assets-$RELEASE-$attempt-$DIGEST"'));
-  assert.doesNotMatch(workflow, /actions\/checkout|id-token: write/);
+test("the hosted publisher is bound to the AIGrounds release and its cache checks", () => {
+  const workflow = readFileSync(".github/workflows/production-delivery.yml", "utf8");
+  const publish = workflow.split("\n  publish:\n")[1].split("\n  invalidate:")[0];
+  assert.match(publish, /uses: tsilva\/\.github\/\.github\/workflows\/next-release\.yml@[a-f0-9]{40}\s/);
+  assert.ok(publish.includes("needs.eligibility.outputs.publish == 'true'"));
+  assert.ok(publish.includes("project_name: aigrounds"));
+  assert.ok(publish.includes('production_domains: \'["aigrounds.tsilva.eu"]\''));
+  assert.ok(publish.includes("cache-contract: true"));
+  assert.ok(publish.includes("purge-homepage: true"));
+  assert.equal(existsSync(".github/workflows/public-asset-receipt.yml"), false);
 });
 
 test("the homepage and first lesson share hashed fonts and same-origin chalkboard artwork", () => {

@@ -3,12 +3,14 @@
     {
       "source": "/playgrounds/:slug",
       "headers": [
+        { "key": "Link", "value": "<https://assets-aigrounds.tsilva.eu>; rel=preconnect" },
         { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=86400" }
       ]
     },
     {
       "source": "/experimental/transformer-forward-pass",
       "headers": [
+        { "key": "Link", "value": "<https://assets-aigrounds.tsilva.eu>; rel=preconnect" },
         { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=86400" }
       ]
     },
@@ -21,6 +23,7 @@
     {
       "source": "/",
       "headers": [
+        { "key": "Link", "value": "<https://assets-aigrounds.tsilva.eu>; rel=preconnect" },
         { "key": "Cloudflare-CDN-Cache-Control", "value": "public, max-age=86400" }
       ]
     }

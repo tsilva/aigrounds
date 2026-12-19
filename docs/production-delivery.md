@@ -115,7 +115,11 @@ at the new edge. A stale response blocks this fallback. The browser revalidates 
 and range requests and Next.js data and router prefetch requests must bypass shared caching.
 Anonymous browser GETs with `Sec-Purpose: prefetch` can reuse warm HTML.
 Cloudflare can return HTTP 503 for cold prefetches without contacting the origin.
-Keep the separate live bundle check enabled.
+Keep the live bundle check enabled. It runs after the cache probe confirms
+promotion, the homepage purge and the hostname purge. The probe allows
+25 minutes for those jobs to finish. A queued browser job cannot hold up
+the hostname purge. If a release stops after promotion, check the release
+marker on the homepage and both sample lessons before declaring recovery.
 
 For a read-only check, run **Production delivery** on main with only
 `cache_audit` enabled. The scheduled check runs daily and validates the

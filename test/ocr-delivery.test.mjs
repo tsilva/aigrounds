@@ -27,7 +27,8 @@ test("OCR worker pins the exact WASM binary only in R2 builds", t => {
 test("the hosted publisher is bound to the AIGrounds release and its cache checks", () => {
   const workflow = readFileSync(".github/workflows/production-delivery.yml", "utf8");
   const publish = workflow.split("\n  publish:\n")[1].split("\n  invalidate:")[0];
-  assert.match(publish, /uses: tsilva\/\.github\/\.github\/workflows\/next-release\.yml@[a-f0-9]{40}\s/);
+  assert.match(publish, /uses: tsilva\/\.github\/\.github\/workflows\/broker-next\.yml@[a-f0-9]{40}\s/);
+  assert.doesNotMatch(workflow, /VERCEL_TOKEN|secrets:\s*inherit/);
   assert.ok(publish.includes("needs.eligibility.outputs.publish == 'true'"));
   assert.ok(publish.includes("project_name: aigrounds"));
   assert.ok(publish.includes('production_domains: \'["aigrounds.tsilva.eu"]\''));

@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   test:
-    uses: tsilva/.github/.github/workflows/node-pnpm-ci.yml@8468b0aef6c14481de3a1b9eeb54731ee19e177c
+    uses: tsilva/.github/.github/workflows/node-pnpm-ci.yml@0fe5660cbfb9aa3b9f701ea30fbdc08b6e043416
     with:
       reuse-hosted-node: true
       node-version: '24'

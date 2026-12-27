@@ -134,3 +134,9 @@ when the scope and exclusions match.
 Keep the public asset origin in the HTML response’s preconnect `Link` header.
 Cloudflare can send it in an HTTP 103 response while the page loads. A cached
 response may arrive first.
+
+## Static page packaging
+
+The homepage, experimental Transformer wrapper and every published playground are immutable within a release. The playground registry supplies the allowed slugs. Keep the extensionless experiment wrapper separate from the independently served iframe document at `/experimental/transformer-forward-pass.html`. Preserve the server-side chat API.
+
+The page entry points reject request-time rendering during the build. Production needs a reviewed shared packaging revision that also converts the Vercel prerenders to static HTML and React navigation files. A successful Next.js build alone does not establish that conversion. Verify the staged file inventory, canonical URLs, client navigation, missing-path behavior and Cloudflare cache bypasses before promotion. Preserve the previous deployment and its immutable assets for rollback.

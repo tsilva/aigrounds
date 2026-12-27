@@ -5,6 +5,9 @@ import type { ReactNode } from "react";
 import { getLessonGroup, lessonHref } from "@/lib/curriculum";
 import { activePlaygrounds, getActivePlayground, type ActivePlayground } from "@/lib/playgrounds";
 
+export const dynamic = "error";
+export const dynamicParams = false;
+
 type PlaygroundPageProps = {
   params: Promise<{
     slug: string;

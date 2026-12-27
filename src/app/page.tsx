@@ -6,6 +6,8 @@ import { dashboardLessonPlanOrder, getLessonGroup, learningPaths, referenceSlugs
 import playgroundUpdates from "@/lib/playground-updates.json";
 import packageJson from "../../package.json";
 
+export const dynamic = "error";
+
 export default function Home() {
   const live = new Map<string, (typeof activePlaygroundMetadata)[number]>(activePlaygroundMetadata.map(item => [item.slug, item]));
   const planned = new Map(upcomingPlaygrounds.map(item => [item.slug, item]));

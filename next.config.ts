@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
   ...(process.env.NEXT_R2 === "true"
     ? { assetPrefix: "https://assets-aigrounds.tsilva.eu/site-assets/next" }
     : {}),
+  // The prebuilt chat function must retain the build's release ID at startup.
+  experimental: { runtimeServerDeploymentId: false },
   productionBrowserSourceMaps: handoffSourceMaps,
   ...(handoffSourceMaps ? { compiler: { runAfterProductionCompile: injectServerDebugIds } } : {}),
   turbopack: {

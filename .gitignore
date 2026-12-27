@@ -75,3 +75,5 @@ next-env.d.ts
 
 # Private working reports and QA evidence
 /.internal/
+
+/src/lib/home-catalogue.generated.json

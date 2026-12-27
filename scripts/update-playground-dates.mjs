@@ -1,5 +1,6 @@
+import { generateHomeCatalogue } from "./generate-home-catalogue.mjs";
 import { execFileSync } from "node:child_process";
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,7 +28,8 @@ try {
   history = git("log", "--format=commit:%H:%cI", "--name-only", "--", "src/modules");
 } catch {
   console.warn("Git history unavailable; keeping saved playground update dates.");
-  process.exit(0);
+  history = "";
+  shallowCommits = new Set();
 }
 
 const dates = { ...savedDates };
@@ -55,3 +57,7 @@ const output = JSON.stringify(Object.fromEntries(
   modules.filter((slug) => dates[slug]).map((slug) => [slug, dates[slug]]),
 ), null, 2) + "\n";
 if (output !== readFileSync(datesFile, "utf8")) writeFileSync(datesFile, output);
+
+const cardsFile = new URL("../src/lib/home-catalogue.generated.json", import.meta.url);
+const cards = JSON.stringify(await generateHomeCatalogue(JSON.parse(output))) + "\n";
+if (!existsSync(cardsFile) || readFileSync(cardsFile, "utf8") !== cards) writeFileSync(cardsFile, cards);

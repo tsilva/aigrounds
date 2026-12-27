@@ -75,3 +75,17 @@ test("the full path shows every matching lesson in update order with planned les
   const liveCount = original.filter(card => card.status === "live").length;
   assert.ok(visible.slice(0, liveCount).every(card => card.status === "live"));
 });
+
+test("the public build contains live and planned cards, dates and no tutor records", async () => {
+  const { generateHomeCatalogue } = await import("../scripts/generate-home-catalogue.mjs");
+  const dates = { "mean-median-mode": "2026-01-03T00:00:00Z" };
+  const wire = JSON.parse(JSON.stringify(await generateHomeCatalogue(dates)));
+  const cards = unpackHomeCatalogue(wire);
+  const first = cards.find(card => card.slug === "mean-median-mode");
+  assert.equal(first.status, "live");
+  assert.equal(first.lastUpdated, dates[first.slug]);
+  assert.ok(cards.some(card => card.status === "coming-soon"));
+  assert.equal(new Set(cards.map(card => card.slug)).size, cards.length);
+  assert.deepEqual(packHomeCatalogue(cards), wire);
+  assert.doesNotMatch(JSON.stringify(wire), /"tutorPlan"|"learningGoals"/);
+});

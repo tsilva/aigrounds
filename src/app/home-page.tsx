@@ -18,8 +18,12 @@ import {
   type HomePlaygroundCard,
 } from "@/lib/home-catalogue";
 
+import catalogue from "@/lib/home-catalogue.generated.json";
+
+// A hashed homepage chunk supplies the same cards to prerendering and hydration.
+const playgrounds = unpackHomeCatalogue(catalogue as PackedHomeCatalogue);
+
 type HomePageProps = {
-  catalogue: PackedHomeCatalogue;
   learningPathIds: string[];
   learningPathTitles: string[];
   phaseQuestions: string[];
@@ -55,13 +59,11 @@ function updateFilters(changes: {
 }
 
 export function HomePage({
-  catalogue,
   learningPathIds,
   learningPathTitles,
   phaseQuestions,
   version,
 }: HomePageProps) {
-  const playgrounds = useMemo(() => unpackHomeCatalogue(catalogue), [catalogue]);
   const search = useSyncExternalStore(
     subscribeToFilters,
     () => window.location.search,
@@ -79,7 +81,7 @@ export function HomePage({
       ...filters,
       selection: selectCatalogue(playgrounds, learningPathTitles, filters),
     };
-  }, [search, learningPathIds, learningPathTitles, playgrounds]);
+  }, [search, learningPathIds, learningPathTitles]);
   const { visible: visiblePlaygrounds, pathIndex, pathCards } = selection;
   const [now, setNow] = useState<number | null>(null);
   const [recallGoals, setRecallGoals] = useState<Record<string, string> | null>(null);
@@ -190,7 +192,7 @@ export function HomePage({
                       <p>
                         From memory: {goal ?? "Explain what you changed, what changed as a result, and why."}
                       </p>
-                      <Link href={`/playgrounds/${slug}`}>Revisit the experiment →</Link>
+                      <Link prefetch={false} href={`/playgrounds/${slug}`}>Revisit the experiment →</Link>
                     </div>
                   );
                 })}
@@ -327,7 +329,7 @@ const PlaygroundTile = memo(function PlaygroundTile({
             playground.title
           ) : (
             <Link
-              prefetch={playground.slug === "mean-median-mode" ? null : false}
+              prefetch={false}
               href={pathId ? { pathname: href, query: { path: pathId } } : href}
             >
               {playground.title}

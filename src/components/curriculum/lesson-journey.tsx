@@ -33,7 +33,7 @@ export function LessonJourneyIntro({ compact = false }: { compact?: boolean }) {
     {group && <div className="mb-3">
       <p className="font-semibold text-[#0c1230]">{group.title} · Chapter {chapter + 1} of {group.chapters.length}</p>
       <nav aria-label="Lesson chapters" className="mt-2 flex flex-wrap gap-3">
-        {group.chapters.map((item, index) => <Link key={item} href={lessonHref(item, pathId)} aria-current={item === slug ? "page" : undefined} className="text-indigo-700! underline! underline-offset-2">
+        {group.chapters.map((item, index) => <Link prefetch={false} key={item} href={lessonHref(item, pathId)} aria-current={item === slug ? "page" : undefined} className="text-indigo-700! underline! underline-offset-2">
           {index + 1}. {lessons.find(lesson => lesson.slug === item)?.title}
         </Link>)}
       </nav>
@@ -42,7 +42,7 @@ export function LessonJourneyIntro({ compact = false }: { compact?: boolean }) {
       <summary className="cursor-pointer">Before you start: {prerequisites.map(item => item.concept).join("; ")}</summary>
       <ul className="mt-2 list-disc space-y-1 pl-5">{prerequisites.map(item => <li key={item.concept}>{item.concept}{item.lesson && <>
         {" — "}{lessons.find(lesson => lesson.slug === item.lesson)?.live
-          ? <Link className="text-indigo-700! underline! underline-offset-2" href={lessonHref(item.lesson)}>{lessons.find(lesson => lesson.slug === item.lesson)?.title}</Link>
+          ? <Link prefetch={false} className="text-indigo-700! underline! underline-offset-2" href={lessonHref(item.lesson)}>{lessons.find(lesson => lesson.slug === item.lesson)?.title}</Link>
           : <span>{lessons.find(lesson => lesson.slug === item.lesson)?.title ?? item.lesson} (coming soon)</span>}
       </>}</li>)}</ul>
       <p className="mt-2">Use these refreshers when needed. Earlier step numbers do not restrict access.</p>

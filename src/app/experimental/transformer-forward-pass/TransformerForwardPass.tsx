@@ -33,7 +33,7 @@ export function TransformerForwardPass() {
   return (
     <main className={styles.page}>
       <nav className={styles.nav} aria-label="Lesson navigation">
-        <Link href="/#experimental-lessons">← All lessons</Link>
+        <Link prefetch={false} href="/#experimental-lessons">← All lessons</Link>
         <span>Experimental lesson</span>
         {desktop && finished && <TestButton />}
       </nav>

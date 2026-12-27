@@ -16,8 +16,8 @@ export function LearningPage({ title, subtitle, children, rail, classroom, eyebr
   eyebrow?: string;
 }) {
   const homeLinks = <>
-    <Link href="/" aria-label="AI Grounds home">{classroom?.mark}AI Grounds</Link>
-    <Link href="/" className={styles.allLessons}>← All lessons</Link>
+    <Link prefetch={false} href="/" aria-label="AI Grounds home">{classroom?.mark}AI Grounds</Link>
+    <Link prefetch={false} href="/" className={styles.allLessons}>← All lessons</Link>
   </>;
   return <main className={classroom ? `${styles.page} ${styles.classroom} ${classroom.fonts}` : styles.page}>
     <nav className={styles.nav} aria-label="Playground navigation">

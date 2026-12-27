@@ -1,3 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /api/chat$
+Disallow: /api/chat?
+Disallow: /?q=
+Disallow: /?sort=
+Disallow: /?available=
+Disallow: /?path=
+Disallow: /?page=
 Sitemap: https://aigrounds.tsilva.eu/sitemap.xml

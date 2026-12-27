@@ -148,3 +148,9 @@ deployment ID must match the delivery job's `VERCEL_DEPLOYMENT_ID`
 (`gha-<run>-<attempt>`). A failed check stops the build before staging.
 
 After promotion, verify that a GET to `/api/chat` returns 405 and an empty JSON POST returns 400 without contacting the model provider. Both responses must bypass shared caching.
+
+### Catalogue transfer and crawl scope
+
+The dev and build preparation scripts generate the packed public cards from the curriculum and saved update dates. Next.js prerenders the lesson links and bundles the same cards into a hashed homepage chunk for R2 delivery. Regenerate after editing metadata by restarting the dev server. Keep the card data out of React page props and keep lesson navigation on demand. Check search, ordering, mobile restrictions and the first published lesson after a release.
+
+The sitemap contains canonical lessons and the homepage. Robots directives discourage crawling duplicate dashboard filters and the chat endpoint. They leave lesson links, framework resources, icons and verification paths crawlable. These directives have no role in access control.

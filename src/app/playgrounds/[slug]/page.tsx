@@ -83,7 +83,7 @@ function MobileLessonSummary({ playground }: { playground: ActivePlayground }) {
     <main className="min-h-dvh bg-[#f7faff] px-4 py-5 text-slate-950 md:hidden">
       <div className="mx-auto max-w-xl">
         <nav aria-label="Lesson navigation" className="border-b border-blue-100 pb-4">
-          <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-indigo-700! underline! underline-offset-4">
+          <Link prefetch={false} href="/" className="inline-flex min-h-11 items-center font-semibold text-indigo-700! underline! underline-offset-4">
             ← All lessons
           </Link>
         </nav>
@@ -116,7 +116,7 @@ function MobileLessonSummary({ playground }: { playground: ActivePlayground }) {
                   {chapter.slug === slug ? (
                     <span aria-current="page" className="inline-flex min-h-11 items-center py-2 font-semibold">{chapter.title}</span>
                   ) : (
-                    <Link href={lessonHref(chapter.slug)} className="inline-flex min-h-11 items-center py-2 text-indigo-700! underline! underline-offset-4">
+                    <Link prefetch={false} href={lessonHref(chapter.slug)} className="inline-flex min-h-11 items-center py-2 text-indigo-700! underline! underline-offset-4">
                       {chapter.title}
                     </Link>
                   )}
@@ -137,7 +137,7 @@ function PlaygroundPageWithHomeButton({
 }) {
   return (
     <div className="playground-page-with-home">
-      <Link
+      <Link prefetch={false}
         href="/"
         aria-label="Go to landing page"
         className="fixed top-3 left-3 z-50 inline-flex size-11 items-center justify-center rounded-lg border border-blue-100 bg-white/92 text-[#071024] shadow-[0_12px_30px_rgba(26,38,80,0.16)] backdrop-blur transition hover:border-indigo-200 hover:text-[#352cff] focus:outline-none focus:ring-4 focus:ring-indigo-100 sm:top-4 sm:left-4"

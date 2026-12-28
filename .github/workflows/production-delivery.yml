@@ -114,7 +114,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/broker-next.yml@d2a716e102a5a808fba4b668e515537f44246bc1
+    uses: tsilva/.github/.github/workflows/broker-next.yml@2847031508ac85758de6089ba3f90c90989c29b7
     with:
       cache-contract: true
       purge-homepage: true

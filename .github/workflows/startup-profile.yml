@@ -27,7 +27,7 @@ jobs:
         run: python3 -B scripts/startup_profile.py configure --output "$RUNNER_TEMP/startup-profile.json" --guard "$RUNNER_TEMP/startup-profile-guard.json"
       - name: Collect three diagnostic samples
         id: profile
-        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
+        uses: treosh/lighthouse-ci-action@f7fbad214a576787230bb9581f4137bc3cbef008 # v13.9.0
         env:
           LHCI_BUILD_CONTEXT__CURRENT_HASH: ${{ github.sha }}
         with:

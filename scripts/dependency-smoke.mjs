@@ -23,11 +23,11 @@ assert.doesNotMatch(lock, /^\s+brace-expansion@1\./m, "retired brace-expansion b
 
 for (const expected of [
   "'@babel/core@7.29.7':",
-  "brace-expansion@5.0.12:",
+  "brace-expansion@5.1.6:",
   "fast-uri@3.1.9:",
-  "glob@14.0.6:",
-  "minimatch@11.0.10:",
-  "js-yaml@4.3.2:",
+  "glob@15.0.14:",
+  "minimatch@11.0.26:",
+  "js-yaml@4.3.3:",
   "nanoid@3.3.19:",
   "postcss@8.5.23:",
   "postcss@8.5.26:",
@@ -45,7 +45,7 @@ for (const maliciousUri of [
   assert.match(fastUri.parse(maliciousUri).error, /literal backslash/i);
 }
 
-const braceV5Module = exactRequire("brace-expansion@5.0.12/node_modules/brace-expansion")("brace-expansion");
+const braceV5Module = exactRequire("brace-expansion@5.1.6/node_modules/brace-expansion")("brace-expansion");
 const braceV5 = braceV5Module.expand ?? braceV5Module;
 const expansionStarted = Date.now();
 assert.equal(braceV5("{}".repeat(40), { max: 1_000 }).length, 1);
@@ -53,7 +53,7 @@ assert.equal(braceV5("{1..1000000000}", { max: 1_000 }).length, 1_000);
 assert.ok(Date.now() - expansionStarted < 1_000, "brace expansion limits were not applied promptly");
 assert.deepEqual(braceV5("lesson-{train,test}"), ["lesson-train", "lesson-test"]);
 
-const yaml = exactRequire("js-yaml@4.3.2/node_modules/js-yaml")("js-yaml");
+const yaml = exactRequire("js-yaml@4.3.3/node_modules/js-yaml")("js-yaml");
 const orderedMap = `!!omap\n${Array.from({ length: 20_000 }, (_, index) => `- key${index}: ${index}`).join("\n")}\n`;
 const yamlStarted = Date.now();
 assert.equal(yaml.load(orderedMap).length, 20_000);
